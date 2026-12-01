@@ -5299,6 +5299,18 @@ html:has(body.o3-present) { scroll-padding-top: 0; }
 <style id="rx3-meter-anim">.rx3-meter i{transition:background-color .12s,border-color .12s,box-shadow .12s}.rx3-meter i.peak{box-shadow:0 0 10px rgba(226,56,43,.8)}</style>
 <style id="rx-drag-hint">.rx-drag{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 0;font:500 10px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(244,241,234,.8)}.rx-drag svg{width:22px;height:22px;animation:rxDrag 2.4s ease-in-out infinite}@keyframes rxDrag{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@media (prefers-reduced-motion:reduce){.rx-drag svg{animation:none}}</style>
 <style id="rx-head-nav">.site-head .nav a[aria-current="page"],.menu-links a[aria-current="page"]{color:#e2382b}</style>
+<style id="rx-hero-cta">
+.hx12-ctas .rxh{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:200px;min-height:52px;padding:0 18px;border:0;border-radius:4px;background:#e2382b;color:#0b0b0b;text-decoration:none;overflow:hidden;isolation:isolate;cursor:pointer;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 16px rgba(226,56,43,.55);transition:background-color .2s,color .2s,box-shadow .3s,transform .3s cubic-bezier(.16,1,.3,1),translate .35s cubic-bezier(.16,1,.3,1),scale .15s cubic-bezier(.16,1,.3,1)}
+.hx12-ctas .rxh svg{width:16px;height:16px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.hx12-ctas .rxh::before{content:"";position:absolute;inset:0;z-index:-1;background:#f4f1ea;transform:translateY(101%);transition:transform .2s cubic-bezier(.4,0,1,1)}
+.hx12-ctas .rxh:hover::before,.hx12-ctas .rxh:focus-visible::before{transform:none;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.hx12-ctas .rxh:hover svg,.hx12-ctas .rxh:focus-visible svg{transform:translateX(4px)}
+.hx12-ctas .rxh:active{scale:.97}
+.hx12-ctas .rxh-line{background:transparent;color:#f4f1ea;box-shadow:inset 0 0 0 1px rgba(244,241,234,.22)}
+.hx12-ctas .rxh-line:hover,.hx12-ctas .rxh-line:focus-visible{color:#0b0b0b}
+.hx12-ctas{gap:16px}
+@media (max-width:520px){.hx12-ctas .rxh{flex:1 1 100%}}
+</style>
 </head><body class="pg-home"><script>window.REELY_ROUTE={}</script><script>!function(){var r=document.documentElement,d=function(){r.classList.remove("fw")};r.classList.add("fw");try{Promise.all(["400 1em Anton","400 1em Inter","500 1em \"IBM Plex Mono\"","800 1em Doto"].map(function(f){return document.fonts.load(f,"AZ09$")})).then(d,d)}catch(e){d()}setTimeout(d,900)}()</script>
 <div class="cursor" aria-hidden="true"><i></i></div>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -5338,7 +5350,7 @@ html:has(body.o3-present) { scroll-padding-top: 0; }
   <div class="wrap hx12-head">
     <h1 class="dj-h1 hx12-h1 ofr-hx-h1" id="hx-title"><span class="dj-line">YOUR META CREATIVE TEAM.</span> <span class="dj-line"><em>UP TO 75 NEW ADS A MONTH.</em></span></h1>
     <p class="hx-sub hx12-sub ofr-hx-sub">A dedicated strategist plus our editors and AI, shipping 10 or 25 new concepts a month as statics, videos and VSLs.</p>
-    <div class="hx-ctas hx12-ctas"><a class="btn btn-red rx-cta reely-book-call" href="#contact"><span class="btn-label"><span class="span-wrapper"><span class="span-text">BOOK A CALL</span></span></span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-ghost rx-cta" href="#work"><span class="btn-label"><span class="span-wrapper"><span class="span-text">SEE OUR WORK</span></span></span></a></div>
+    <div class="hx-ctas hx12-ctas"><a class="rxh reely-book-call" data-magnet href="#contact">Book a call <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rxh rxh-line" data-magnet href="#work">See our work</a></div>
     <ul class="ofr-ticks" aria-label="Why Reely"><li><i class="ofr-dot" aria-hidden="true"></i>Full strategy included</li><li><i class="ofr-dot" aria-hidden="true"></i>Videos, statics, VSLs</li><li><i class="ofr-dot" aria-hidden="true"></i>Optimized for performance</li></ul>
   </div>
   <div class="tt8-strip hero-reel" data-hero-reel tabindex="0" aria-description="Drag or use the arrow keys to move the reel." role="group" aria-label="Recent work: creator videos, ad edits and AI UGC">
