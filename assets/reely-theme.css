@@ -57,43 +57,6 @@
 }
 .o3-progress i { background: var(--reely-dock-gradient); }
 
-#contact.s-contact {
-  padding: clamp(3.5rem, 7vw, 7rem) 0 0;
-  background: var(--reely-hero-low-glow);
-}
-#contact .contact-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 29rem);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
-  margin-top: 0;
-}
-#contact .contact-title {
-  max-width: 18ch;
-  margin: 0 0 1.25rem;
-  font-size: clamp(2.35rem, 4.45vw, 4.25rem);
-}
-#contact .contact-title span + span { color: #ff6658; }
-#contact .contact-intro { margin-top: 0; }
-#contact .rx-cal { min-width: 0; min-height: 0; }
-#contact .rx-cal-stage {
-  position: relative;
-  max-height: clamp(24rem, 54svh, 29rem);
-  overflow: auto;
-  background: #1c1c1c;
-  color-scheme: dark;
-  scrollbar-color: #575454 #1c1c1c;
-}
-#contact .rx-cal-inline { min-height: clamp(21rem, 46svh, 25.5rem); }
-#contact .rx-cal-inline iframe { display: block; clip-path: inset(0 round 12px 12px 0 0); }
-#contact .rx-cal-wait { z-index: 1; inset: 0; }
-#contact .foot-led { background: transparent; }
-#contact .wm-base { background: rgb(244 241 234 / .24); }
-
-@media (max-width: 820px) {
-  #contact .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  #contact .rx-cal { width: 100%; max-width: 29rem; }
-  #contact .foot-led { height: clamp(7.5rem, 25vw, 12rem); }
-}
 
 /* Curved glass for the offer comparison tables. */
 .crt-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
