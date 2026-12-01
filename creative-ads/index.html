@@ -5218,7 +5218,43 @@ html:has(body.o3-present) { scroll-padding-top: 0; }
 <link rel="stylesheet" href="/assets/reely-motion.css">
 <script src="/assets/reely-motion.js" defer></script>
 <script src="/assets/reely-hero-reel.js" defer></script>
-<style id="hero-ghost-outline">.hx12-ctas .btn-ghost{box-shadow:inset 0 0 0 1px rgba(244,241,234,.55)}.hx12-ctas .btn-ghost:hover,.hx12-ctas .btn-ghost:focus-visible{box-shadow:inset 0 0 0 1px rgba(244,241,234,.9)}</style></head><body class="pg-home"><script>window.REELY_ROUTE={}</script><script>!function(){var r=document.documentElement,d=function(){r.classList.remove("fw")};r.classList.add("fw");try{Promise.all(["400 1em Anton","400 1em Inter","500 1em \"IBM Plex Mono\"","800 1em Doto"].map(function(f){return document.fonts.load(f,"AZ09$")})).then(d,d)}catch(e){d()}setTimeout(d,900)}()</script>
+<style id="hero-ghost-outline">.hx12-ctas .btn-ghost{box-shadow:inset 0 0 0 1px rgba(244,241,234,.55)}.hx12-ctas .btn-ghost:hover,.hx12-ctas .btn-ghost:focus-visible{box-shadow:inset 0 0 0 1px rgba(244,241,234,.9)}</style><style id="rx3-pricing">
+.rx3{--rx3-hair:rgba(20,20,20,.13);--rx3-ink:#141414;--rx3-ink2:#4a4a4a;--rx3-red:#e2382b;--rx3-ivory:#f4f1ea;--rx3-beige:#e6dfd0}
+.rx3-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:56px 0 0;padding:0;list-style:none;text-align:left}
+.rx3-plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--rx3-hair);border-radius:6px;box-shadow:0 8px 12px rgba(20,20,20,.06);transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s cubic-bezier(.16,1,.3,1)}
+.rx3-plan:hover{transform:translateY(-6px);box-shadow:0 26px 44px -18px rgba(20,20,20,.35)}
+.rx3-pop{border-color:var(--rx3-red)}
+.rx3-top{height:32px;margin:0;padding:9px 13px 0;border-bottom:1px solid var(--rx3-hair);font:500 10px/14px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--rx3-ink2)}
+.rx3-tag{position:absolute;right:23px;top:-1px;margin:0;padding:5px 12px 4px;background:var(--rx3-red);color:#0b0b0b;border-radius:0 0 4px 4px;font:500 10px/14px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+.rx3-sec{padding:26px 23px 28px;border-bottom:1px solid var(--rx3-hair)}
+.rx3-plan .rx3-sec:nth-last-child(2){border-bottom:0}
+.rx3-name{margin:0;font:700 30px/32px Inter,system-ui,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--rx3-ink)}
+.rx3-desc{margin:8px 0 0;min-height:48px;font:500 16px/24px Inter,system-ui,sans-serif;color:var(--rx3-ink2)}
+.rx3-price{display:flex;align-items:center;gap:12px;margin:20px 0 0}
+.rx3-price small,.rx3-how dt{font:500 10px/14px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--rx3-ink2)}
+.rx3-led{display:inline-flex;align-items:center;justify-content:center;min-width:176px;height:56px;padding:0 10px;border:1px solid var(--rx3-hair);border-radius:4px;background:var(--rx3-ivory);font:800 40px/1 Doto,"IBM Plex Mono",monospace;letter-spacing:.02em;color:var(--rx3-red);text-shadow:0 0 8px rgba(226,56,43,.22)}
+.rx3-k{margin:0;font:500 10px/14px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cf2e22}
+.rx3-k2{margin-top:20px}
+.rx3-how{display:flex;gap:24px;margin:12px 0 0}
+.rx3-how div{display:flex;flex-direction:column-reverse}
+.rx3-how dd{margin:0;font:500 30px/40px Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--rx3-ink);white-space:nowrap}
+.rx3-how dt{margin-top:4px}
+.rx3-meter{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:18px}
+.rx3-meter i{height:12px;border:1px solid var(--rx3-hair);background:var(--rx3-beige)}
+.rx3-meter i.lit{background:var(--rx3-red);border-color:var(--rx3-red);box-shadow:0 0 6px rgba(226,56,43,.45)}
+.rx3-list{margin:12px 0 0;padding:0;list-style:none}
+.rx3-list li{display:flex;gap:10px;font:400 14px/27px Inter,system-ui,sans-serif;color:var(--rx3-ink)}
+.rx3-list li::before{content:"+";font:500 13px/27px "IBM Plex Mono",ui-monospace,monospace;color:var(--rx3-red)}
+.rx3-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:auto 23px 23px;padding:0 18px;border-radius:4px;text-decoration:none;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;transition:background-color .2s,color .2s,box-shadow .3s}
+.rx3-ic{width:16px;height:16px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.rx3-cta:hover .rx3-ic,.rx3-cta:focus-visible .rx3-ic{transform:translateX(4px)}
+.rx3-line{background:#fff;color:var(--rx3-ink);box-shadow:inset 0 0 0 1px var(--rx3-hair)}
+.rx3-line:hover,.rx3-line:focus-visible{background:var(--rx3-ink);color:var(--rx3-ivory)}
+.rx3-glow{background:var(--rx3-red);color:#0b0b0b;box-shadow:0 0 14px rgba(226,56,43,.55)}
+.rx3-glow:hover,.rx3-glow:focus-visible{background:#f04a3c}
+@media (max-width:1100px){.rx3-led{min-width:150px;font-size:34px}}
+@media (max-width:900px){.rx3-plans{grid-template-columns:minmax(0,1fr);gap:16px;max-width:520px;margin:40px auto 0}.rx3-desc{min-height:0}.rx3-cta{margin-top:8px}.rx3-plan:hover{transform:none}}
+</style></head><body class="pg-home"><script>window.REELY_ROUTE={}</script><script>!function(){var r=document.documentElement,d=function(){r.classList.remove("fw")};r.classList.add("fw");try{Promise.all(["400 1em Anton","400 1em Inter","500 1em \"IBM Plex Mono\"","800 1em Doto"].map(function(f){return document.fonts.load(f,"AZ09$")})).then(d,d)}catch(e){d()}setTimeout(d,900)}()</script>
 <div class="cursor" aria-hidden="true"><i></i></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="grain" aria-hidden="true"></div>
@@ -5271,7 +5307,6 @@ html:has(body.o3-present) { scroll-padding-top: 0; }
 
 <section class="tt7-logos" aria-label="Brands we work with">
   <div class="wrap">
-    <p class="tt7-trust"><b>30+</b> brands trust Reely, including these.</p>
     <div class="s-logos dj-logos hx-logos"><div class="logos" data-marquee-logos><ul class="logo-set"><li><img src="/assets/img/9c3b50c260.svg" alt="Coca-Cola" style="--w:112px" loading="lazy" decoding="async"></li><li><img src="/assets/img/3f84be1a10.svg" alt="Red Bull" style="--w:62px" loading="lazy" decoding="async"></li><li><img src="/assets/img/d497f138ee.webp" alt="Athleta" style="--w:208px" loading="lazy" decoding="async"></li><li><img src="/assets/img/9b5fb08ccc.svg" alt="Aesop" style="--w:92px" loading="lazy" decoding="async"></li><li><img src="/assets/img/69cadc97c2.svg" alt="Smoothie King" style="--w:182px" loading="lazy" decoding="async"></li><li><img src="/assets/img/a731d109cc.svg" alt="Oakberry" style="--w:179px" loading="lazy" decoding="async"></li><li><img src="/assets/img/90a3fda628.svg" alt="Roofus" style="--w:152px" loading="lazy" decoding="async"></li><li><img src="/assets/img/a84721f21b.svg" alt="Body Restore" style="--w:183.66px" loading="lazy" decoding="async"></li><li><img src="/assets/img/c28ffc5abe.png" alt="Luna Naturals" style="--w:150px" loading="lazy" decoding="async"></li><li><img src="/assets/img/62156c4e8b.png" alt="PixelPop" style="--w:150px" loading="lazy" decoding="async"></li><li><img src="/assets/img/2d163ba65a.svg" alt="Henson Shaving" style="--w:99px" loading="lazy" decoding="async"></li><li><img src="/assets/img/99d84d873d.png" alt="Bluffworks" style="--w:156px" loading="lazy" decoding="async"></li><li><img src="/assets/img/63cba04178.webp" alt="Ash &amp; Erie" style="--w:158px" loading="lazy" decoding="async"></li><li><img src="/assets/img/95a6d9b3a6.png" alt="Monti" style="--w:150px" loading="lazy" decoding="async"></li><li><img src="/assets/img/91b4953e91.webp" alt="Craft Hero" style="--w:85px" loading="lazy" decoding="async"></li></ul></div></div>
   </div>
 </section>
@@ -5714,29 +5749,37 @@ html:has(body.o3-present) { scroll-padding-top: 0; }
   </div>
 </section>
 
-<section id="pricing" class="ap ap12 ofr-pricing o3-pricing" aria-labelledby="ap-title">
+<section id="pricing" class="ap ap12 ofr-pricing rx3" aria-labelledby="ap-title">
   <div class="wrap">
-    <h2 class="dj-h2 is-center" id="ap-title"><span class="dj-line">10 CONCEPTS OR 25.</span> <span class="dj-line is-red">EVERY MONTH.</span></h2>
-    <p class="dj-lead is-center">Both plans include a dedicated strategist, research, every placement size and a monthly report.</p>
-    <div class="ca-pr o3-pr" data-o3-plans="[{&quot;name&quot;: &quot;Growth&quot;, &quot;price&quot;: &quot;$3,499&quot;, &quot;d&quot;: &quot;10 new concepts a month: 30 statics, 5 videos and 3 VSLs.&quot;, &quot;stats&quot;: [&quot;10&quot;, &quot;38&quot;, &quot;$350&quot;]}, {&quot;name&quot;: &quot;Scale&quot;, &quot;price&quot;: &quot;$5,000&quot;, &quot;d&quot;: &quot;25 new concepts a month: 60 statics, 10 animated videos and 5 VSLs, launched in your account to a test plan.&quot;, &quot;stats&quot;: [&quot;25&quot;, &quot;75&quot;, &quot;$200&quot;]}]">
-      <article class="ca-pod o3-plan" data-rv aria-labelledby="o3-plan-h">
-        <div class="ca-grain" aria-hidden="true"></div>
-        <p class="ca-pod-top"><span>Creative Ads</span><b data-pf="tag">Plan 1 of 2</b></p>
-        <div class="o3-seg" role="radiogroup" aria-label="Plan"><i class="o3-seg-ind" aria-hidden="true"></i><button type="button" role="radio" aria-checked="true" tabindex="0" data-plan="0">Growth</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-plan="1">Scale</button></div>
-        <h3 id="o3-plan-h" data-pf="name">Growth</h3>
-        <p class="ca-pod-d" data-pf="d">10 new concepts a month: 30 statics, 5 videos and 3 VSLs.</p>
-        <p class="ca-pod-price" aria-live="polite"><span class="rx-led" data-pf="price">$3,499</span><small>/MO</small></p>
-        <dl class="o3-stats"><div><dt>New concepts</dt><dd data-pf="s0">10</dd></div><div><dt>Ads a month</dt><dd data-pf="s1">38</dd></div><div><dt>Per concept</dt><dd data-pf="s2">$350</dd></div></dl>
-        <div class="ca-pod-cta"><a class="btn btn-ghost rx-cta ofr-btn-cream" href="#contact" data-magnet><span class="btn-label"><span class="span-wrapper"><span class="span-text">BOOK A CALL</span></span></span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-      </article>
-      <div class="o3-cmp" data-rv>
-        <table class="o3-table"><caption class="sr-only">What each plan includes</caption>
-          <thead><tr><th scope="col"><span>What you get</span></th><th scope="col" data-col="0" class="is-sel"><b>Growth</b><small>$3,499/mo</small></th><th scope="col" data-col="1"><b>Scale</b><small>$5,000/mo</small></th></tr></thead>
-          <tbody><tr><th scope="row">New ad concepts a month</th><td data-col="0" class="is-sel">10</td><td data-col="1">25</td></tr><tr><th scope="row">Static ads</th><td data-col="0" class="is-sel">30</td><td data-col="1">60</td></tr><tr><th scope="row">Video ads</th><td data-col="0" class="is-sel">5</td><td data-col="1">10 animated</td></tr><tr><th scope="row">VSLs (video sales letters)</th><td data-col="0" class="is-sel">3</td><td data-col="1">5</td></tr><tr><th scope="row">Total ads a month</th><td data-col="0" class="is-sel">38</td><td data-col="1">75</td></tr><tr><th scope="row">Hook variations per video</th><td data-col="0" class="is-sel">3</td><td data-col="1">5</td></tr><tr><th scope="row">AI UGC and avatar videos</th><td data-col="0" class="is-sel">4</td><td data-col="1">10</td></tr><tr><th scope="row">Every placement size (1:1, 4:5, 9:16)</th><td data-col="0" class="is-sel"><svg class="o3-yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg><span class="sr-only">Included</span></td><td data-col="1"><svg class="o3-yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Dedicated creative strategist</th><td data-col="0" class="is-sel"><svg class="o3-yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg><span class="sr-only">Included</span></td><td data-col="1"><svg class="o3-yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Customer review and competitor ad research</th><td data-col="0" class="is-sel"><svg class="o3-yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg><span class="sr-only">Included</span></td><td data-col="1"><svg class="o3-yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Monthly creative performance report</th><td data-col="0" class="is-sel"><svg class="o3-yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg><span class="sr-only">Included</span></td><td data-col="1"><svg class="o3-yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Strategy call</th><td data-col="0" class="is-sel">Every 2 weeks</td><td data-col="1">Weekly</td></tr><tr><th scope="row">Shared Slack, 48-hour revisions</th><td data-col="0" class="is-sel"><svg class="o3-yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg><span class="sr-only">Included</span></td><td data-col="1"><svg class="o3-yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Testing plan for your ad account</th><td data-col="0" class="is-sel"><i class="o3-no" aria-hidden="true"></i><span class="sr-only">Not included</span></td><td data-col="1"><svg class="o3-yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Advertorial or landing page copy</th><td data-col="0" class="is-sel"><i class="o3-no" aria-hidden="true"></i><span class="sr-only">Not included</span></td><td data-col="1">1 a month</td></tr><tr><th scope="row">Uploaded and launched in your Meta account</th><td data-col="0" class="is-sel"><i class="o3-no" aria-hidden="true"></i><span class="sr-only">Not included</span></td><td data-col="1"><svg class="o3-yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg><span class="sr-only">Included</span></td></tr></tbody>
-        </table>
-        <p class="o3-notes">You pay your ad spend directly.</p>
-      </div>
-    </div>
+    <h2 class="dj-h2 is-center" id="ap-title"><span class="dj-line">CHOOSE YOUR PLAN.</span> <span class="dj-line is-red">NEW ADS EVERY MONTH.</span></h2>
+    <p class="dj-lead is-center">Every plan comes with a dedicated strategist, research, every placement size and a monthly report.</p>
+    <ol class="rx3-plans">
+      <li class="rx3-plan">
+        <p class="rx3-top">Plan</p>
+        <div class="rx3-sec"><h3 class="rx3-name">Growth</h3><p class="rx3-desc">10 new ad concepts a month, at $350 per concept.</p>
+          <p class="rx3-price"><span class="rx3-led" aria-hidden="true">$3,499</span><span class="sr-only">$3,499 a month</span><small aria-hidden="true">/mo</small></p></div>
+        <div class="rx3-sec"><p class="rx3-k">How it works</p><dl class="rx3-how"><div><dt>New concepts</dt><dd>10</dd></div><div><dt>Ads a month</dt><dd>38</dd></div><div><dt>Per concept</dt><dd>$350</dd></div></dl><div class="rx3-meter" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="rx3-sec"><p class="rx3-k">What you get</p><ul class="rx3-list"><li>30 static ads</li><li>5 video ads</li><li>3 VSLs</li><li>3 hook variations per video</li><li>4 AI UGC and avatar videos</li><li>Strategy call every 2 weeks</li></ul></div>
+        <a class="rx3-cta rx3-line reely-book-call" href="#contact">Book a call<span class="sr-only"> about Growth</span><svg class="rx3-ic" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="rx3-plan rx3-pop">
+        <p class="rx3-top">Plan</p><p class="rx3-tag">Popular</p>
+        <div class="rx3-sec"><h3 class="rx3-name">Scale</h3><p class="rx3-desc">25 new ad concepts a month, at $200 per concept.</p>
+          <p class="rx3-price"><span class="rx3-led" aria-hidden="true">$4,999</span><span class="sr-only">$4,999 a month</span><small aria-hidden="true">/mo</small></p></div>
+        <div class="rx3-sec"><p class="rx3-k">How it works</p><dl class="rx3-how"><div><dt>New concepts</dt><dd>25</dd></div><div><dt>Ads a month</dt><dd>75</dd></div><div><dt>Per concept</dt><dd>$200</dd></div></dl><div class="rx3-meter" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i></div></div>
+        <div class="rx3-sec"><p class="rx3-k">What you get</p><ul class="rx3-list"><li>60 static ads</li><li>10 animated video ads</li><li>5 VSLs</li><li>5 hook variations per video</li><li>10 AI UGC and avatar videos</li><li>Weekly strategy call</li></ul>
+          <p class="rx3-k rx3-k2">Scale adds</p><ul class="rx3-list"><li>A testing plan for your ad account</li><li>1 advertorial or landing page copy a month</li><li>Ads uploaded and launched in your Meta account</li></ul></div>
+        <a class="rx3-cta rx3-glow reely-book-call" href="#contact">Book a call<span class="sr-only"> about Scale</span><svg class="rx3-ic" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="rx3-plan">
+        <p class="rx3-top">Plan</p>
+        <div class="rx3-sec"><h3 class="rx3-name">Enterprise</h3><p class="rx3-desc">Custom plan from the best of the best.</p>
+          <p class="rx3-price"><span class="rx3-led rx3-led-txt" aria-hidden="true">CUSTOM</span><span class="sr-only">Custom pricing</span></p></div>
+        <div class="rx3-sec"><p class="rx3-k">How it works</p><dl class="rx3-how"><div><dt>Concepts and ads a month</dt><dd>Custom</dd></div></dl><div class="rx3-meter" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></div></div>
+        <a class="rx3-cta rx3-line reely-book-call" href="#contact">Let’s talk<span class="sr-only"> about Enterprise</span><svg class="rx3-ic" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+    </ol>
+    <p class="rx3-note" style="margin-top:20px;text-align:center;font:500 11px/14px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#4a4a4a">You pay your ad spend directly.</p>
   </div>
 </section>
 
