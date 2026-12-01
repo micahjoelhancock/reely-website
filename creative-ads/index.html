@@ -9552,8 +9552,8 @@ void main(){
               box.classList.add('o3-synced');
               root._pts.forEach((li, i) => {
                 li.tabIndex = 0; li.dataset.beat = i;
-                const go = () => { if (root._warp) root._warp(i * BT + .05); };
-                li.addEventListener('click', go);
+                const go = () => { if (root._warp) root._warp(i * BT + 1.6); };
+                li.addEventListener('click', go); li.addEventListener('pointerenter', go); li.addEventListener('focus', go);
                 li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
               });
             }
@@ -9588,6 +9588,7 @@ void main(){
       const fit = () => { const sW = stage.clientWidth, ar = innerWidth < 700 ? 760 / 560 : 760 / 480; stage.style.aspectRatio = String(ar); const base = sW / W; boost = Math.min(sp.maxBoost || 1.6, Math.max(1, 13 / (21 * base))); world.style.scale = base * boost; VHt = (W / ar) / boost; };
       new ResizeObserver(fit).observe(stage); fit();
       root._clip = makeClip(root, sp.D, seek, sp.start ?? sp.D * .55); root._warp = (to) => warpTo(root._clip, to);
+      if (root.dataset.scene === 'w0') { const c = root._clip; c.paused = true; c.rate = 0; c.t = 1.6; seek(1.6); }
     });
   })();
 
