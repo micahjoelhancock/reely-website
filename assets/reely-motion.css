@@ -1,0 +1,143 @@
+.ms[data-scene="w0"] :is(.k-ball, .k-trail, .k-ring) { display:none; }
+.reely-motion {
+  --cream:#f4f1ea;
+  --stroke:#bd7062;
+  --numerals:Doto,"IBM Plex Mono",monospace;
+  --ease:cubic-bezier(.24,.69,.24,1);
+  --travel:cubic-bezier(.46,.04,.22,1);
+  --blend:cubic-bezier(.37,0,.33,1);
+  --mono:"IBM Plex Mono",monospace;
+  --dot-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='3' cy='3' r='.85'/%3E%3C/svg%3E");
+  --dot-size:2.3076923% 3.75%;
+  position:relative; display:block; min-width:0; margin:0; overflow:hidden;
+  background:radial-gradient(ellipse at 79% 1%, #33251e, #1a1614); color:var(--cream);
+}
+.reely-motion--feature {
+  border:1px solid #8a746945; border-radius:13px; box-shadow:0 24px 45px -28px #1c130bc0;
+}
+.reely-motion::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:rgb(244 241 234 / .13);
+  mask:var(--dot-mask) 0 0 / var(--dot-size);
+}
+.reely-motion > .scene { position:relative; display:block; width:100%; height:auto; }
+.tt7-sc .reely-motion { border-bottom:1px solid #f4f1ea1d; }
+.htv-screen {
+  --dot-mask:radial-gradient(circle, #000 .7px, transparent 1.05px);
+  --dot-size:8px 8px;
+  background:radial-gradient(ellipse at 78% 4%, #33251f, #1b1715);
+}
+.ms-stage .mg-grid {
+  --dot-mask:radial-gradient(circle, #000 1.8px, transparent 2.3px);
+  --dot-size:28px 28px;
+}
+#top.ca-hx > .reely-panel-glow {
+  --dot-mask:radial-gradient(circle, #000 1.15px, transparent 1.65px);
+  --dot-size:6px 6px;
+  position:absolute; z-index:0; opacity:.26;
+}
+
+.reely-panel-glow {
+  position:absolute; inset:0; pointer-events:none;
+}
+.reely-panel-glow::before, .reely-panel-glow::after {
+  content:""; position:absolute; inset:0; background:#f04a3c;
+  mask-image:
+    radial-gradient(circle var(--radius) at var(--x) var(--y), #000, #000c 35%, transparent 100%),
+    var(--dot-mask);
+  mask-size:auto, var(--dot-size);
+  mask-composite:intersect;
+  opacity:var(--glow, 0);
+}
+.reely-panel-glow::after {
+  --radius: var(--trail-radius);
+  --x: var(--trail-x);
+  --y: var(--trail-y);
+  opacity:calc(var(--glow, 0) * .55);
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .reely-panel-glow { display:none; }
+}
+.reely-preview-defs { position:absolute; width:0; height:0; overflow:hidden; }
+.reely-motion .scene text {font:500 21px Inter,system-ui,sans-serif;fill:var(--cream)}
+.reely-motion .scene .label {font:400 15px var(--mono);letter-spacing:.045em;fill:#d3c8bc}
+.reely-motion .scene .small {font:550 18px Inter,system-ui,sans-serif}
+.reely-motion .scene .body {font:600 23px Inter,system-ui,sans-serif}
+.reely-motion .scene .number {font:800 37px var(--numerals);font-variant-numeric:tabular-nums}
+.reely-motion .scene .number.compact {font-size:29px}
+.reely-motion .scene .number.money {font-size:34px}
+.reely-motion .scene .scan-beam {stroke:#efad9c;stroke-width:1.8;stroke-linecap:round}
+.reely-motion .scene .check-mark {fill:none;stroke:#e89b8e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
+.reely-motion.playing .check-mark {animation:motion-preview-trim-check .46s var(--travel) var(--check-at) both}
+.reely-motion .scene .trim-outline {fill:none;stroke:#f04a3c;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1 2}
+.reely-motion.playing .trim-outline {animation:motion-preview-trim-check .56s var(--travel) var(--check-at) both}
+@keyframes motion-preview-trim-check {
+  0% {stroke-dashoffset:1;opacity:0}
+  8% {opacity:1}
+  100% {stroke-dashoffset:0;opacity:1}
+}
+.reely-motion .scene .accent {fill:#ff7969}
+.reely-motion .scene .panel {fill:#29231f;stroke:#52463e;stroke-width:1.5}
+.reely-motion .scene .pill {fill:#33221e;stroke:var(--stroke);stroke-opacity:.72;stroke-width:1}
+.reely-motion .scene .line {fill:none;stroke:#62554a;stroke-width:1.5}
+.reely-motion .scene .link {fill:none;stroke:var(--stroke);stroke-opacity:.85;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round}
+.reely-motion.playing .in {animation:motion-preview-reveal .58s var(--ease) var(--delay,0ms) both}
+.reely-motion.playing .pop {animation:motion-preview-pop .48s var(--ease) var(--delay,0ms) both;transform-box:fill-box;transform-origin:center}
+.reely-motion.playing .out {animation:motion-preview-dismiss .35s var(--blend) var(--delay,0ms) both}
+.reely-motion.playing .draw {animation:motion-preview-draw var(--length,.74s) var(--travel) var(--delay,0ms) both}
+.reely-motion.playing .fade {animation:motion-preview-fade .65s var(--blend) var(--delay,0ms) both}
+.reely-motion.playing .copy {animation:motion-preview-copy-photo .95s var(--travel) var(--delay,0ms) both;transform-origin:center;transform-box:fill-box}
+.reely-motion .scene .chart {fill:none;stroke:#c99485;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.reely-motion .scene .track {fill:#4b3d35}
+.reely-motion .scene .meter {fill:#c38274}
+.reely-motion .scene .focus {fill:#bd706218;stroke:var(--stroke);stroke-width:1;stroke-opacity:.62}
+.reely-motion .scene .signal {fill:#e79786}
+.reely-motion .scene .guide {fill:none;stroke:#c6bcb1;stroke-opacity:.23;stroke-width:1;stroke-dasharray:2 5}
+.reely-motion .scene .tag {fill:#2d2521;stroke:#695144;stroke-width:1}
+.reely-motion .scene [data-to] {font-variant-numeric:tabular-nums}
+.reely-motion .clip-window {width:100%;height:100%;overflow:hidden;border-radius:7px;background:#1b1714}
+.reely-motion .clip-window video {display:block;width:100%;height:100%;object-fit:cover}
+.reely-motion.playing .step-dot {animation:motion-preview-step-dot 3.95s var(--blend) var(--delay) both}
+.reely-motion.playing .route-node {animation:motion-preview-route-node 1.08s var(--travel) var(--delay) both}
+.reely-motion.playing .transfer {animation:motion-preview-transfer .54s var(--travel) var(--delay) both}
+.reely-motion .route-node, .reely-motion .transfer {opacity:0}
+@keyframes motion-preview-step-dot {
+  0%{opacity:0;transform:translateY(0)}
+  5%,16%{opacity:1;transform:translateY(0)}
+  23%,36%{transform:translateY(47px)}
+  43%,56%{transform:translateY(94px)}
+  63%,76%{transform:translateY(141px)}
+  83%,100%{transform:translateY(188px)}
+}
+@keyframes motion-preview-route-node {
+  0%{opacity:0;transform:translate(0,0)}
+  28%{opacity:1;transform:translate(0,31px)}
+  72%{opacity:1;transform:translate(var(--route),31px)}
+  100%{opacity:0;transform:translate(var(--route),66px)}
+}
+@keyframes motion-preview-transfer {0%{opacity:0;transform:translateX(0)}30%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateX(35px)}}
+.reely-motion.playing .fill-meter {animation:motion-preview-fill-meter var(--length,820ms) var(--ease) var(--delay,0ms) both;transform-box:fill-box;transform-origin:left center}
+.reely-motion.playing .pass {animation:motion-preview-pass 1.25s var(--blend) var(--delay,0ms) both}
+.reely-motion.playing .settle {animation:motion-preview-settle .8s var(--ease) var(--delay,0ms) both;transform-box:fill-box;transform-origin:center}
+.reely-motion.playing .signal-in {animation:motion-preview-signal-in 1s var(--blend) var(--delay,0ms) both}
+.reely-motion.paused svg * {animation-play-state:paused!important}
+.reely-motion .pass {opacity:0}
+@keyframes motion-preview-fill-meter {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes motion-preview-pass {
+  0%{opacity:0;transform:translateX(0)}
+  12%,86%{opacity:1}
+  100%{opacity:0;transform:translateX(146px)}
+}
+@keyframes motion-preview-settle {0%{opacity:.12;transform:translateY(10px) scale(.92)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes motion-preview-signal-in {0%{opacity:0}45%{opacity:1}66%{opacity:.5}100%{opacity:1}}
+.reely-motion .out {opacity:0}
+@keyframes motion-preview-reveal {
+  0%{opacity:0;transform:translateY(11px)}
+  48%{opacity:.92}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes motion-preview-pop {from{opacity:0;transform:scale(.83)}to{opacity:1;transform:scale(1)}}
+@keyframes motion-preview-dismiss {from{opacity:1}to{opacity:0}}
+@keyframes motion-preview-draw {from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes motion-preview-fade {from{opacity:0}to{opacity:1}}
+@keyframes motion-preview-copy-photo {from{opacity:.12;transform:translate(var(--copy-x,-160px),var(--copy-y,0)) scale(.74)}to{opacity:1;transform:translate(0,0) scale(1)}}
