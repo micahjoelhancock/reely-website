@@ -5296,6 +5296,7 @@ html:has(body.o3-present) { scroll-padding-top: 0; }
 @media (max-width:520px){.rxi-grid{grid-template-columns:minmax(0,1fr)}.rxi-tile:last-child{grid-column:auto}}
 .dj-faq-head{position:static}
 </style>
+<style id="rx3-meter-anim">.rx3-meter i{transition:background-color .12s,border-color .12s,box-shadow .12s}.rx3-meter i.peak{box-shadow:0 0 10px rgba(226,56,43,.8)}</style>
 </head><body class="pg-home"><script>window.REELY_ROUTE={}</script><script>!function(){var r=document.documentElement,d=function(){r.classList.remove("fw")};r.classList.add("fw");try{Promise.all(["400 1em Anton","400 1em Inter","500 1em \"IBM Plex Mono\"","800 1em Doto"].map(function(f){return document.fonts.load(f,"AZ09$")})).then(d,d)}catch(e){d()}setTimeout(d,900)}()</script>
 <div class="cursor" aria-hidden="true"><i></i></div>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -9748,4 +9749,18 @@ function count(to){if(!num)return;cancelAnimationFrame(raf);if(rm){num.textConte
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){sec.classList.add('is-in');if(num){cur=0;num.textContent='0';count(11);}io.disconnect();}})},{threshold:.25});io.observe(sec);
 tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===b;x.classList.toggle('is-on',on);x.setAttribute('aria-pressed',on)});const f=b.dataset.f;if(f==='all')sec.removeAttribute('data-f');else sec.dataset.f=f;count(+b.querySelector('b').textContent);}));
 grid.addEventListener('pointermove',e=>{const r=grid.getBoundingClientRect();grid.style.setProperty('--mx',(e.clientX-r.left)+'px');grid.style.setProperty('--my',(e.clientY-r.top)+'px');grid.classList.add('is-hot');});grid.addEventListener('pointerleave',()=>grid.classList.remove('is-hot'));
-if(rm)sec.classList.add('is-in');})();</script></body></html>
+if(rm)sec.classList.add('is-in');})();</script><script id="rx3-meter-js">(()=>{const plans=[...document.querySelectorAll('.rx3-plan')];if(!plans.length)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const sp=[.55,1.1,2.2];
+const st=plans.map((p,k)=>{const segs=[...p.querySelectorAll('.rx3-meter i')];return{p,segs,L:segs.filter(i=>i.classList.contains('lit')).length||1,sp:sp[k]||1,ph:Math.random()*6,amp:0,boost:1,hover:false,t0:0,lit:-1}});
+const paint=(s,n,peak)=>{s.lit=n;s.segs.forEach((g,i)=>{g.classList.toggle('lit',i<n);g.classList.toggle('peak',!!peak&&i===n-1)})};
+if(rm)return;let raf=0,last=0,started=false,t0=0;
+const tick=now=>{const dt=Math.min(50,now-(last||now));last=now;let busy=false;
+st.forEach(s=>{const e=now-s.t0;if(e<0){paint(s,0);busy=true;return}if(e<s.L*70){paint(s,Math.floor(e/70)+1);busy=true;return}
+const run=s.hover||e<s.L*70+3200;s.amp+=((run?1:0)-s.amp)*(run?.1:.04);s.boost+=((s.hover?2.2:1)-s.boost)*.08;s.ph+=.004*s.sp*s.boost*dt;
+const sw=Math.max(1,Math.round(s.L*.3));const v=s.L-(.5+.5*Math.sin(s.ph))*sw*s.amp-(Math.random()<.06*s.sp*s.amp?1:0);
+if(s.amp>.02){busy=true;paint(s,Math.max(1,Math.min(s.L,Math.round(v))),true)}else if(s.lit!==s.L||s.segs.some(g=>g.classList.contains('peak')))paint(s,s.L,false)});
+raf=busy?requestAnimationFrame(tick):0;if(!busy)last=0};
+const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+st.forEach(s=>{s.p.addEventListener('pointerenter',()=>{s.hover=true;go()});s.p.addEventListener('pointerleave',()=>{s.hover=false;go()})});
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!started){started=true;const t=performance.now();st.forEach((s,k)=>s.t0=t+k*140);go();io.disconnect()}},{threshold:.3});io.observe(plans[0].closest('.rx3-plans')||plans[0]);
+})();</script>
+</body></html>
