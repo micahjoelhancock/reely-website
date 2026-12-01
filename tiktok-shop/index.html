@@ -6632,7 +6632,7 @@ void main(){
     const tick = (now, dt) => {
       if (!seen || !motion) return false;
       slow = lerp(slow, slowT, .08);
-      x -= (34 + Math.min(260, Math.abs(S.vy) * .12)) * slow * dt;
+      x -= (18 + Math.min(80, Math.abs(S.vy) * .04)) * slow * dt;
       if (w && x <= -w) x += w;
       row.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
     };
