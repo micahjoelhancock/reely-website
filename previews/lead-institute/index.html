@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Lead × Reely Proposal</title>
+<meta name="description" content="Design subscription proposal for Lead | ROLFS Global Institute from Reely Studio.">
+<meta name="theme-color" content="#151515">
+<link rel="preload" href="/assets/fonts/b9beea0804.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bb87500e32.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Anton";src:url(/assets/fonts/b9beea0804.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/assets/fonts/bb87500e32.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/assets/fonts/d32f0e0701.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(/assets/fonts/adbdfd9a78.woff2) format("woff2");font-weight:400 600;font-display:swap}
+
+:root {
+  --bg: #151515;
+  --panel: #0b0b0b;
+  --ink: #141414;
+  --ivory: #f4f1ea;
+  --parch: #f2e8d8;
+  --parch-78: rgba(242, 232, 216, .78);
+  --parch-55: rgba(242, 232, 216, .55);
+  --parch-16: rgba(242, 232, 216, .16);
+  --rule: rgba(244, 241, 234, .16);
+  --red: #e2382b;
+  --red-hi: #f04a3c;
+  --red-text: #ec4c3f;
+  --dock: linear-gradient(105deg, #291a17, #6e211a 46%, #ae3e30);
+  --glow: url("/assets/img/reely-hero-glow.webp");
+  --f-anton: "Anton", Impact, "Haettenschweiler", sans-serif;
+  --f-body: "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk Display Pro", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-nav: "Instrument Sans", system-ui, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --pad-x: clamp(20px, 6vw, 96px);
+  --bar: clamp(56px, 8vh, 72px);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ivory);
+  font: 400 16px/1.55 var(--f-body);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow: hidden; overscroll-behavior: none;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+::selection { background: var(--red); color: var(--panel); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+.grain { position: fixed; inset: -50%; z-index: 40; pointer-events: none; background-image: var(--grain); background-size: 200px; opacity: .05; animation: grain 1.2s steps(6) infinite; }
+@keyframes grain { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-4%); } 60% { transform: translate(-4%,-1%); } 80% { transform: translate(3%,3%); } }
+
+/* ---------- Chrome: top bar, controls, progress ---------- */
+.bar {
+  position: fixed; inset: 0 0 auto; z-index: 30; height: var(--bar);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+  padding: env(safe-area-inset-top) var(--pad-x) 0;
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(180deg, #151515 0%, #151515e6 100%);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.logo { width: 88px; color: var(--parch); justify-self: start; }
+.bar-title { font: 500 11px/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--parch-55); white-space: nowrap; }
+.bar-title b { color: var(--red-text); font-weight: 500; }
+.count { justify-self: end; font: 500 12px/1 var(--f-mono); letter-spacing: .14em; color: var(--parch-55); font-variant-numeric: tabular-nums; }
+.count b { color: var(--ivory); font-weight: 500; }
+
+.progress { position: fixed; left: 0; right: 0; top: var(--bar); z-index: 31; height: 2px; background: transparent; }
+.progress i { display: block; height: 100%; width: 0; background: var(--dock); transition: width .6s var(--ease); box-shadow: 0 0 12px #e2382b80; }
+
+.ctrl {
+  position: fixed; z-index: 30; right: var(--pad-x); bottom: calc(clamp(16px, 3.5vh, 32px) + env(safe-area-inset-bottom));
+  display: flex; gap: 8px;
+}
+.ctrl button {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border: 1px solid var(--rule); background: #0b0b0bcc; color: var(--ivory);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background-color .25s, border-color .25s, opacity .25s;
+}
+.ctrl button:hover { background: var(--red); border-color: var(--red); }
+.ctrl button:disabled { opacity: .3; pointer-events: none; }
+.ctrl svg { width: 18px; height: 18px; }
+.hint { position: fixed; z-index: 30; left: var(--pad-x); bottom: calc(clamp(16px, 3.5vh, 32px) + 16px + env(safe-area-inset-bottom)); font: 500 10px/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--parch-55); transition: opacity .6s; }
+.hint kbd { font: inherit; padding: 4px 6px; border: 1px solid var(--rule); margin-right: 2px; }
+.hint.gone { opacity: 0; }
+
+/* ---------- Slides ---------- */
+.deck { position: fixed; inset: 0; }
+.slide {
+  position: absolute; inset: 0;
+  padding: calc(var(--bar) + clamp(28px, 6vh, 72px)) var(--pad-x) calc(clamp(96px, 14vh, 128px) + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; justify-content: center;
+  overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  opacity: 0; visibility: hidden; transform: translateX(3%);
+  transition: opacity .55s var(--ease), transform .8s var(--ease), visibility 0s .8s;
+}
+.slide.is-prev { transform: translateX(-3%); }
+.slide.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .55s var(--ease), transform .8s var(--ease), visibility 0s; }
+.slide > .in { width: 100%; max-width: 1240px; margin: auto; }
+
+/* Staggered content reveal */
+.slide [data-r] { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 70ms + 120ms); }
+.slide.is-active [data-r] { opacity: 1; transform: none; }
+
+.glow::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, #151515 0%, #151515d9 40%, #15151570 72%, #15151540 100%),
+    var(--glow) center bottom / cover no-repeat;
+}
+.slide { isolation: isolate; }
+
+/* Type */
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--parch-78); }
+.eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--red); flex: none; }
+.h1 { font: 400 clamp(64px, 13vw, 200px)/.88 var(--f-anton); text-transform: uppercase; letter-spacing: -.005em; color: var(--ivory); }
+.h2 { font: 400 clamp(40px, 6.4vw, 96px)/.92 var(--f-anton); text-transform: uppercase; color: var(--ivory); }
+.h3 { font: 400 clamp(26px, 2.6vw, 36px)/1 var(--f-anton); text-transform: uppercase; color: var(--ivory); }
+.red { color: var(--red); }
+.lede { max-width: 640px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.55; color: var(--parch-78); }
+.mono { font: 500 12px/1.4 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); }
+.eyebrow + .h2, .eyebrow + .h1 { margin-top: clamp(14px, 2.2vh, 22px); }
+.stack > * + * { margin-top: clamp(16px, 2.6vh, 28px); }
+
+/* ---------- 01 Cover ---------- */
+.cover .in { text-align: center; }
+.cover .h1 { margin-top: clamp(20px, 3vh, 32px); }
+.cover .h1 .x { display: inline-block; color: var(--red); font-size: .6em; vertical-align: .32em; margin: 0 .08em; }
+.cover .lede { margin: clamp(20px, 3.5vh, 36px) auto 0; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: clamp(28px, 5vh, 48px); padding-top: clamp(18px, 3vh, 28px); border-top: 1px solid var(--rule); }
+.chips li { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--parch-78); }
+.chips li::before { content: ""; width: 6px; height: 6px; background: var(--red); }
+.chips b { color: var(--ivory); font-weight: 500; }
+
+/* ---------- 02 Agenda ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.agenda li { border-top: 1px solid var(--rule); }
+.agenda li:last-child { border-bottom: 1px solid var(--rule); }
+.agenda button { width: 100%; display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 16px; padding: clamp(14px, 2.2vh, 22px) 0; text-align: left; transition: color .25s, padding .35s var(--ease); }
+.agenda .n { font: 500 12px/1 var(--f-mono); letter-spacing: .14em; color: var(--red-text); }
+.agenda .q { font-size: clamp(16px, 1.45vw, 19px); line-height: 1.35; color: var(--parch); }
+.agenda .go { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; color: var(--parch-55); text-transform: uppercase; display: inline-flex; gap: 8px; align-items: center; }
+.agenda button:hover { padding-left: 10px; }
+.agenda button:hover .go { color: var(--ivory); }
+
+/* ---------- Month slides ---------- */
+.month { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.price-block { position: relative; }
+.big-num { font: 400 clamp(120px, 20vw, 300px)/.8 var(--f-anton); color: transparent; -webkit-text-stroke: 1.5px var(--parch-16); letter-spacing: -.02em; }
+.price-block .h2 { margin-top: -0.55em; position: relative; }
+.price { display: flex; align-items: baseline; gap: 14px; margin-top: clamp(20px, 3vh, 32px); flex-wrap: wrap; }
+.price strong { font: 400 clamp(44px, 5vw, 72px)/1 var(--f-anton); color: var(--red); letter-spacing: .01em; }
+.tag { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid var(--rule); font: 500 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--parch-78); }
+.tag.hot { background: var(--dock); border-color: transparent; color: var(--ivory); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 8px 22px -8px rgba(174,62,48,.7); }
+.items { counter-reset: it; }
+.items li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 8px 16px; padding: clamp(18px, 3vh, 30px) 0; border-top: 1px solid var(--rule); }
+.items li:last-child { border-bottom: 1px solid var(--rule); }
+.items .n { font: 500 12px/1.9 var(--f-mono); letter-spacing: .14em; color: var(--red-text); }
+.items h3 { font: 400 clamp(24px, 2.4vw, 34px)/1.05 var(--f-anton); text-transform: uppercase; color: var(--ivory); }
+.items p { grid-column: 2; font-size: clamp(15px, 1.2vw, 17px); color: var(--parch-55); }
+
+/* ---------- Dev fee (inside Month 2) ---------- */
+.devfee { margin-top: clamp(14px, 2.4vh, 24px); padding: clamp(16px, 2.2vw, 24px) clamp(18px, 2.4vw, 28px); }
+.devfee-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.devfee-top .mono { color: var(--red-text); }
+.devfee-top strong { font: 400 clamp(36px, 3.6vw, 52px)/1 var(--f-anton); color: var(--ivory); }
+.devfee p { margin-top: 8px; color: var(--parch-55); font-size: clamp(14px, 1.15vw, 16px); line-height: 1.5; }
+.m2-right .items li { padding: clamp(14px, 2.2vh, 24px) 0; }
+.fee { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+.fee-num { font: 400 clamp(110px, 17vw, 260px)/.82 var(--f-anton); color: var(--ivory); letter-spacing: -.01em; }
+.fee-num sup { font-size: .38em; vertical-align: .95em; color: var(--red); margin-right: .04em; }
+.panel { position: relative; padding: clamp(22px, 3vw, 36px); border: 1px solid var(--rule); background: linear-gradient(160deg, #1d1b1a, #0e0d0d); }
+.panel::after { content: ""; position: absolute; left: -1px; top: -1px; width: 28px; height: 3px; background: var(--red); }
+.checks li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 12px 0; color: var(--parch); font-size: clamp(15px, 1.3vw, 18px); line-height: 1.45; }
+.checks li + li { border-top: 1px solid var(--rule); }
+.checks svg { width: 16px; height: 16px; margin-top: 4px; color: var(--red); }
+.note { display: grid; grid-template-columns: 22px 1fr; gap: 12px; color: var(--parch-55); }
+.note svg { width: 16px; height: 16px; margin-top: 3px; color: var(--parch-55); }
+
+/* ---------- Investment ---------- */
+.ledger { margin-top: clamp(24px, 4vh, 44px); border-top: 1px solid var(--rule); }
+.ledger .row { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: center; padding: clamp(16px, 2.6vh, 26px) 0; border-bottom: 1px solid var(--rule); }
+.ledger .n { font: 500 12px/1 var(--f-mono); letter-spacing: .14em; color: var(--red-text); }
+.ledger .what { font: 400 clamp(22px, 2.4vw, 34px)/1 var(--f-anton); text-transform: uppercase; }
+.ledger .what small { display: block; margin-top: 8px; font: 500 11px/1.3 var(--f-mono); letter-spacing: .14em; color: var(--parch-55); }
+.ledger .amt { font: 400 clamp(26px, 3vw, 44px)/1 var(--f-anton); font-variant-numeric: tabular-nums; }
+.ledger .total { position: relative; border-bottom: 0; margin-top: 10px; padding-inline: clamp(16px, 2vw, 28px); background: var(--dock); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 18px 40px -18px rgba(174,62,48,.8); }
+.ledger .total .n { color: var(--ivory); }
+.ledger .total .amt { font-size: clamp(40px, 5vw, 76px); }
+.below { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: clamp(18px, 3vh, 28px); }
+.below li { display: inline-flex; align-items: center; gap: 10px; font: 500 11px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-78); }
+.below li::before { content: ""; width: 6px; height: 6px; background: var(--red); flex: none; }
+
+/* ---------- Timeline ---------- */
+.tl { margin-top: clamp(28px, 5vh, 56px); --cols: 7; }
+.tl-head, .tl-row { display: grid; grid-template-columns: minmax(200px, 2.2fr) repeat(var(--cols), minmax(0, 1fr)); }
+.tl-head span { padding: 0 0 12px; font: 500 11px/1 var(--f-mono); letter-spacing: .14em; color: var(--parch-55); text-transform: uppercase; border-left: 1px solid var(--rule); padding-left: 10px; }
+.tl-head span:first-child { border-left: 0; padding-left: 0; }
+.tl-row { position: relative; border-top: 1px solid var(--rule); }
+.tl-row:last-child { border-bottom: 1px solid var(--rule); }
+.tl-row .lbl { display: flex; align-items: center; gap: 14px; padding: clamp(12px, 1.9vh, 18px) 16px clamp(12px, 1.9vh, 18px) 0; font-size: clamp(14px, 1.2vw, 17px); color: var(--parch); line-height: 1.3; }
+.tl-row .lbl .n { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; color: var(--red-text); flex: none; width: 22px; }
+.tl-row .lbl { grid-column: 1; grid-row: 1; }
+.tl-row .cell { grid-row: 1; border-left: 1px solid var(--rule); }
+.tl-row .cell:nth-of-type(1) { grid-column: 2; }
+.tl-row .cell:nth-of-type(2) { grid-column: 3; }
+.tl-row .cell:nth-of-type(3) { grid-column: 4; }
+.tl-row .cell:nth-of-type(4) { grid-column: 5; }
+.tl-row .cell:nth-of-type(5) { grid-column: 6; }
+.tl-row .cell:nth-of-type(6) { grid-column: 7; }
+.tl-row .cell:nth-of-type(7) { grid-column: 8; }
+.tl-row .span { position: relative; z-index: 1; }
+.tl-row .span { grid-row: 1; align-self: center; height: clamp(22px, 3.4vh, 30px); margin: 0 6px; background: var(--dock); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 8px 22px -10px rgba(174,62,48,.8);
+  display: flex; align-items: center; padding: 0 10px; font: 500 10px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ivory); white-space: nowrap; overflow: hidden;
+  transform-origin: left center; transform: scaleX(0); transition: transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 90ms + 300ms); }
+.slide.is-active .tl-row .span { transform: none; }
+.tl-months { display: grid; grid-template-columns: minmax(200px, 2.2fr) repeat(var(--cols), minmax(0, 1fr)); margin-top: 14px; }
+.tl-months span { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); padding: 10px; border-top: 2px solid var(--red); }
+.tl-months span.m2 { border-top-color: #ae3e30; }
+
+/* ---------- Video ---------- */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(28px, 5vh, 52px); }
+.tile { position: relative; padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--rule); background: linear-gradient(170deg, #1e1c1b, #0d0c0c); min-height: clamp(190px, 28vh, 280px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; overflow: hidden; }
+.tile .ico { width: 44px; height: 44px; display: grid; place-items: center; background: var(--dock); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+.tile .ico svg { width: 22px; height: 22px; color: var(--ivory); }
+.tile h3 { font: 400 clamp(26px, 2.6vw, 38px)/1 var(--f-anton); text-transform: uppercase; }
+.tile p { margin-top: 10px; color: var(--parch-55); font-size: clamp(14px, 1.15vw, 16px); }
+.tile .k { position: absolute; right: clamp(16px, 2vw, 26px); top: clamp(18px, 2vw, 28px); font: 500 11px/1 var(--f-mono); letter-spacing: .14em; color: var(--parch-55); }
+.callout { display: flex; gap: 16px; align-items: flex-start; margin-top: clamp(20px, 3vh, 28px); padding: 16px 18px; border: 1px solid #e2382b55; background: #e2382b12; color: var(--parch); max-width: 820px; font-size: clamp(14px, 1.2vw, 16px); }
+.callout b { font: 500 11px/1.7 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--red-text); flex: none; }
+
+/* ---------- Platforms ---------- */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(28px, 5vh, 52px); }
+.plat { position: relative; padding: clamp(22px, 3vw, 40px); border: 1px solid var(--rule); background: linear-gradient(170deg, #1e1c1b, #0d0c0c); }
+.plat.a { background: linear-gradient(160deg, #2a1916 0%, #1a1312 45%, #0e0c0c 100%); border-color: #e2382b55; }
+.plat-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.plat h3 { margin-top: clamp(28px, 5vh, 56px); font: 400 clamp(48px, 6vw, 92px)/.9 var(--f-anton); text-transform: uppercase; }
+.plat .checks { margin-top: clamp(16px, 3vh, 28px); }
+
+/* ---------- Work ---------- */
+.work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(28px, 5vh, 52px); }
+.card { display: block; text-decoration: none; }
+.frame { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--rule); background: #0b0b0b; overflow: hidden; }
+.frame::before { content: ""; position: absolute; inset: 0 0 auto; height: 22px; background: #1c1b1a; border-bottom: 1px solid var(--rule); z-index: 1; }
+.frame::after { content: ""; position: absolute; left: 10px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #5a5652; box-shadow: 10px 0 #5a5652, 20px 0 #5a5652; z-index: 2; }
+.frame img { position: absolute; inset: 22px 0 0; width: 100%; height: calc(100% - 22px); object-fit: cover; object-position: top center; transition: transform 1s var(--ease); }
+.card:hover .frame img { transform: scale(1.04); }
+.frame .type { position: absolute; inset: 22px 0 0; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 120%, #6e211a 0%, #291a17 45%, #0e0c0c 80%); }
+.frame .type span { font: 400 clamp(30px, 3.4vw, 52px)/.9 var(--f-anton); text-transform: uppercase; text-align: center; color: var(--ivory); letter-spacing: .01em; }
+.card-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; }
+.card-meta h3 { font: 400 clamp(22px, 2vw, 28px)/1 var(--f-anton); text-transform: uppercase; }
+.card-meta .go { display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); transition: color .25s; white-space: nowrap; }
+.card:hover .go { color: var(--red-text); }
+.card .mono { margin-top: 8px; }
+
+/* ---------- Good to know ---------- */
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(28px, 5vh, 52px); }
+.notes li { padding: clamp(20px, 2.4vw, 32px); border-top: 3px solid var(--red); background: linear-gradient(180deg, #1c1a19, #121111); }
+.notes .mono { color: var(--red-text); }
+.notes h3 { margin-top: clamp(28px, 6vh, 64px); font: 400 clamp(28px, 3vw, 44px)/.95 var(--f-anton); text-transform: uppercase; }
+.notes p { margin-top: 12px; color: var(--parch-55); font-size: clamp(14px, 1.15vw, 16px); }
+
+/* ---------- Close ---------- */
+.close .in { text-align: center; }
+.close .h1 { font-size: clamp(56px, 11vw, 168px); }
+.ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(28px, 5vh, 48px); }
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-width: 200px; height: 52px; padding: 0 28px;
+  font: 500 12px/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
+  border: 1px solid var(--rule); color: var(--ivory); transition: color .3s;
+}
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ivory); transform: translateY(101%); transition: transform .45s var(--ease); }
+.btn:hover { color: var(--ink); }
+.btn:hover::before { transform: none; }
+.btn-red { background: var(--red); border-color: var(--red); box-shadow: 0 10px 30px -8px #e2382baa; }
+.btn svg { width: 14px; height: 14px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; margin: clamp(32px, 6vh, 64px) auto 0; border-top: 1px solid var(--rule); text-align: left; }
+.steps li { padding: 18px 18px 0 0; }
+.steps li + li { padding-left: 18px; border-left: 1px solid var(--rule); }
+.steps .n { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; color: var(--red-text); }
+.steps p { margin-top: 10px; color: var(--parch-78); font-size: 15px; line-height: 1.45; }
+
+/* ---------- Phones & small screens ---------- */
+@media (max-width: 900px) {
+  .split, .month, .fee { grid-template-columns: 1fr; gap: 28px; }
+  .fee { align-items: start; }
+  .trio, .work, .notes { grid-template-columns: 1fr; }
+  .duo { grid-template-columns: 1fr; }
+  .tile { min-height: 0; }
+  .big-num { font-size: clamp(110px, 32vw, 200px); }
+  .work { gap: 24px; }
+  /* Timeline becomes a vertical list */
+  .tl-head, .tl-months { display: none; }
+  .tl-row { grid-template-columns: 1fr auto; align-items: center; }
+  .tl-row .cell { display: none; }
+  .tl-row .span { grid-column: 2 !important; grid-row: 1; margin: 0; min-width: 96px; justify-content: center; }
+  .tl-row .lbl { padding-right: 12px; }
+}
+@media (max-width: 640px) {
+  :root { --pad-x: 16px; }
+  .bar-title { display: none; }
+  .bar { grid-template-columns: 1fr 1fr; }
+  .logo { width: 76px; }
+  .slide { justify-content: flex-start; padding-top: calc(var(--bar) + 28px); }
+  .slide > .in { margin: 0 auto; }
+  .cover, .close { justify-content: center; }
+  .cover .in, .close .in { margin: auto; }
+  .h1 { font-size: clamp(56px, 19vw, 96px); }
+  .cover .h1 .x { display: block; font-size: .5em; margin: .08em 0; }
+  .h2 { font-size: clamp(38px, 11.5vw, 56px); }
+  .chips { flex-direction: column; align-items: center; gap: 12px; }
+  .agenda button { grid-template-columns: 40px 1fr; }
+  .agenda .go { display: none; }
+  .items li { grid-template-columns: 44px 1fr; }
+  .ledger .row { grid-template-columns: 36px 1fr auto; gap: 10px; }
+  .ledger .total { padding-inline: 12px; }
+  .ledger .total .amt { font-size: 40px; }
+  .steps { grid-template-columns: 1fr; }
+  .steps li, .steps li + li { padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .ctas .btn { width: 100%; }
+  .hint { display: none; }
+  .ctrl button { width: 44px; height: 44px; }
+  .big-num { font-size: 104px; margin-bottom: 6px; }
+  .price-block .h2 { margin-top: -0.9em; }
+  .chips { align-items: flex-start; width: max-content; margin-inline: auto; }
+  .deck::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: calc(88px + env(safe-area-inset-bottom)); z-index: 5; pointer-events: none; background: linear-gradient(180deg, transparent, #151515 70%); }
+  .deck:has(.glow.is-active)::after { display: none; }
+}
+@media (max-height: 560px) and (min-width: 641px) {
+  .slide { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+  .slide, .slide [data-r], .tl-row .span, .progress i { transition: none !important; }
+  .slide { transform: none !important; }
+}
+
+/* ---------- Print / Save as PDF: one slide per page ---------- */
+@media print {
+  @page { size: 1600px 1000px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: var(--bg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bar, .progress, .ctrl, .hint, .grain { display: none !important; }
+  .deck { position: static; }
+  .slide { position: relative; inset: auto; width: 1600px; height: 1000px; opacity: 1; visibility: visible; transform: none; overflow: hidden; page-break-after: always; break-after: page; padding-top: 72px; }
+  .slide [data-r], .tl-row .span { opacity: 1; transform: none; transition: none; }
+}
+
+/* ================= Lead Institute deck additions ================= */
+.cover .lead-mark { display: inline-block; height: .8em; color: var(--ivory); vertical-align: baseline; }
+.cover .lead-mark svg { display: inline-block; height: 100%; width: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Email concepts: tall emails that scroll themselves inside a frame */
+.emails { --fh: clamp(300px, 50vh, 540px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(24px, 4vh, 44px); }
+.mail .frame { aspect-ratio: auto; height: var(--fh); background: #fff; }
+.mail .frame img { inset: 22px 0 auto; height: auto; object-fit: initial; transform: translateY(0); animation: mailscroll var(--dur, 26s) ease-in-out infinite alternate; animation-play-state: paused; }
+.slide.is-active .mail .frame img { animation-play-state: running; }
+.mail .frame:hover img { animation-play-state: paused; }
+@keyframes mailscroll { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(calc(-100% + var(--fh) - 22px)); } }
+.mail .card-meta { padding-top: 12px; }
+
+/* Social posts */
+.socials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(24px, 4vh, 44px); }
+.socials figure { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--rule); background: #0b0b0b; }
+.socials img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.socials figure:hover img { transform: scale(1.04); }
+@media (min-width: 901px) { .socials { max-width: min(100%, calc((100vh - var(--bar) - 380px) * 1.6 + 42px)); } }
+.made { margin-top: clamp(14px, 2.4vh, 22px); }
+
+/* Offer slide */
+.offer .price-block .h2 { margin-top: clamp(14px, 2.2vh, 22px); }
+.offer .price strong small { font: 500 14px/1 var(--f-mono); letter-spacing: .14em; color: var(--parch-55); margin-left: 6px; }
+.proj { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; grid-column: 2; }
+.proj span { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border: 1px solid var(--rule); background: #ffffff08; font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-78); }
+.proj b { font: 400 22px/1 var(--f-anton); color: var(--ivory); letter-spacing: 0; }
+
+/* Included grid */
+.incl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(28px, 5vh, 52px); }
+.incl .panel h3 { font: 400 clamp(24px, 2.4vw, 34px)/1 var(--f-anton); text-transform: uppercase; margin: 14px 0 6px; }
+
+/* Services */
+.svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); margin-top: clamp(24px, 4vh, 44px); }
+.svc li { position: relative; padding: clamp(16px, 1.8vw, 24px); border: 1px solid var(--rule); background: linear-gradient(170deg, #1e1c1b, #0d0c0c); min-height: clamp(120px, 17vh, 170px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.svc li.on { background: linear-gradient(160deg, #2a1916 0%, #1a1312 45%, #0e0c0c 100%); border-color: #e2382b55; }
+.svc .n { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; color: var(--red-text); display: flex; justify-content: space-between; gap: 8px; }
+.svc .n i { font-style: normal; color: var(--parch-55); }
+.svc h3 { font: 400 clamp(20px, 1.9vw, 28px)/1 var(--f-anton); text-transform: uppercase; }
+.svc p { margin-top: 6px; color: var(--parch-55); font-size: clamp(13px, 1.05vw, 15px); line-height: 1.4; }
+
+/* Plans + programs */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(24px, 4vh, 44px); }
+.plans .plat h3 { margin-top: clamp(18px, 3vh, 32px); font-size: clamp(36px, 4vw, 60px); }
+.plans .amt { margin-top: 10px; font: 400 clamp(28px, 2.6vw, 40px)/1 var(--f-anton); color: var(--red); }
+.plans .amt small { font: 500 12px/1 var(--f-mono); letter-spacing: .14em; color: var(--parch-55); margin-left: 4px; }
+.plans .checks li { font-size: clamp(14px, 1.15vw, 16px); padding: 9px 0; }
+.progs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(14px, 2.4vh, 20px); }
+.progs a { display: block; padding: 16px 18px; border-top: 3px solid var(--red); background: linear-gradient(180deg, #1c1a19, #121111); text-decoration: none; transition: background .3s; }
+.progs a:hover { background: #241c1a; }
+.progs h3 { font: 400 clamp(20px, 1.8vw, 26px)/1 var(--f-anton); text-transform: uppercase; display: flex; justify-content: space-between; gap: 10px; }
+.progs h3 span { font: 500 11px/1.8 var(--f-mono); letter-spacing: .14em; color: var(--parch-55); }
+.progs p { margin-top: 8px; color: var(--parch-55); font-size: clamp(13px, 1.05vw, 15px); line-height: 1.4; }
+.sub-eyebrow { margin-top: clamp(22px, 4vh, 40px); }
+
+/* Brand logos */
+.logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(32px, 6vh, 64px); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.logos li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: clamp(32px, 7vh, 72px) 16px; text-align: center; }
+.logos li + li { border-left: 1px solid var(--rule); }
+.logos .lg { height: clamp(40px, 6vh, 60px); display: grid; place-items: center; }
+.logos img { width: auto; max-width: min(200px, 100%); }
+.logos .aesop img { height: clamp(26px, 3.4vw, 40px); }
+.logos .br img { height: clamp(20px, 2.4vw, 28px); }
+.logos .ec img { height: clamp(22px, 2.6vw, 32px); }
+.logos .fr .lg > span { font: 400 clamp(24px, 2.6vw, 36px)/1 var(--f-anton); text-transform: uppercase; letter-spacing: .14em; color: var(--parch); white-space: nowrap; }
+.logos .mono { font-size: 10px; }
+
+@media (max-width: 900px) {
+  .emails { --fh: 420px; grid-template-columns: 1fr; }
+  .socials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .incl, .plans, .progs { grid-template-columns: 1fr; }
+  .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logos li:nth-child(3) { border-left: 0; }
+  .logos li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 640px) {
+  .svc { grid-template-columns: 1fr; }
+  .svc li { min-height: 0; }
+  .proj { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .mail .frame img { animation: none; } .mail .frame { overflow-y: auto; } .mail .frame img { position: relative; inset: auto; margin-top: 22px; } }
+@media print { .mail .frame img { animation: none; transform: none; } }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="logo" href="https://reely.studio/" target="_blank" rel="noopener" aria-label="Reely Studio"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 36" fill="none"><path d="M117.52 0H132.246L136.236 9.35811H136.616C137.218 7.52132 137.614 6.39708 137.804 5.98539L140.369 0H155L142.744 20.3788V35.8173H130.013V20.3788L117.52 0Z" fill="currentColor"/><path d="M95.2381 35.8173V0H108.254V24.3216H119.18V35.8173H95.2381Z" fill="currentColor"/><path d="M65.4051 35.8173V0H89.4892V9.78564H78.516V13.2059H88.5391V22.5165H78.516V26.0317H89.8692V35.8173H65.4051Z" fill="currentColor"/><path d="M35.7621 35.8173V0H59.8461V9.78564H48.8729V13.2059H58.8961V22.5165H48.8729V26.0317H60.2262V35.8173H35.7621Z" fill="currentColor"/><path d="M0 35.8173V0H15.7235C20.1255 0 23.704 1.0134 26.4592 3.04019C29.2461 5.06699 30.6395 8.2022 30.6395 12.4458C30.6395 15.0743 30.1011 17.0853 29.0244 18.4787C27.9793 19.8405 26.2059 20.933 23.704 21.7564V22.0414C24.7491 22.8648 25.4775 23.5774 25.8892 24.1791L33.6797 35.8173H18.6687L12.9683 24.3216H12.7308V35.8173H0ZM12.7308 9.78564V15.866H13.6334C14.9635 15.866 16.0085 15.676 16.7686 15.296C17.5286 14.8843 17.9087 14.0767 17.9087 12.8733C17.9087 11.6066 17.5445 10.7832 16.8161 10.4032C16.0877 9.99148 15.0585 9.78564 13.7284 9.78564H12.7308Z" fill="currentColor"/></svg></a>
+  <p class="bar-title">Lead <b>×</b> Reely Studio · Design subscription</p>
+  <p class="count" aria-live="polite"><b id="cur">01</b> / <span id="tot">10</span></p>
+</header>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+<main class="deck" id="deck">
+
+  <!-- 01 COVER -->
+  <section class="slide cover glow" data-title="Cover" aria-label="Cover">
+    <div class="in">
+      <p class="eyebrow" data-r>Proposal · Design subscription</p>
+      <h1 class="h1" data-r style="--d:1"><span class="sr-only">Lead</span><span class="lead-mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="779" height="271" viewBox="0 0 779 271" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Vector">
+<path d="M674.412 270.837C636.754 270.224 603.941 248.262 589.543 213.138C577.999 184.981 578.248 153.656 589.177 125.407C603.638 89.8188 636.15 67.3863 674.463 66.9935C702.42 66.7073 727.43 77.9421 745.408 100.666L745.521 0.098622L778.979 0.121257L779 262.71L750.26 263.096L746.483 235.752C728.538 258.718 703.634 271.312 674.412 270.837ZM737.769 205.15C752.03 177.195 748.818 143.778 729.435 119.924C714.656 101.739 692.319 94.488 668.617 98.2809C626.851 104.963 603.176 154.494 620.054 198.735C629.391 223.214 651.092 238.914 676.066 240.539C701.488 242.191 725.422 229.351 737.769 205.15Z" fill="currentColor"/>
+<path d="M393.143 254.139C378.104 242.19 371.145 225.372 372.76 206.974C375.792 172.445 412.63 155.044 445.712 151.188L502.13 144.614C507.217 144.02 512.907 140.071 514.851 136.525C523.373 120.983 503.706 102.973 479.656 98.6398C447.606 92.8648 413.685 106.082 405.093 138.464L375.535 125.239C379.261 106.774 390.425 93.3045 406.189 83.5587C437.588 64.1463 478.597 61.1553 512.21 77.0901C532.903 86.8989 548.885 106.547 548.988 129.636L549.444 231.028C549.458 234.281 552.403 238.842 554.868 239.656C557.537 240.539 563.306 239.158 565.068 237.273L571.768 230.101L589.215 251.124C578.125 264.896 561.387 272.055 543.786 270.462C526.871 268.933 515.684 255.028 515.836 237.765C490.702 275.802 427.064 281.091 393.143 254.139ZM478.695 236.085C505.534 226.671 519.936 202.009 515.463 171.952L447.176 179.929C436.084 181.225 425.552 185.637 416.767 191.218C409.597 197.881 405.041 204.812 406.25 214.576C409.141 237.926 448.263 246.76 478.695 236.085Z" fill="currentColor"/>
+<path d="M238.872 234.8C271.195 248.193 312.419 238.617 329.373 207.389L358.265 219.12C344.646 252.042 309.983 268.996 274.332 270.68C210.229 273.708 163.094 229.152 163.656 165.333C164.193 104.444 209.585 62.5846 270.132 67.3928C327.639 71.9601 358.005 122.957 352.995 179.938H198.322C201.206 204.508 215.996 225.321 238.872 234.8ZM317.655 151.082C315.059 134.292 308.999 122.262 298.801 111.52C280.949 96.1435 256.14 92.8712 234.095 102.742C215.021 111.281 202.872 129.662 198.732 151.099L317.655 151.082Z" fill="currentColor"/>
+<path d="M161.652 231.293L161.597 263.027L0.0484078 263.085L0 0.245747L37.1062 0L37.1224 231.201L161.652 231.293Z" fill="currentColor"/>
+</g>
+</svg></span><span class="x">×</span>Reely</h1>
+      <p class="lede" data-r style="--d:2">Your own creative team for emails, social and video. Two projects a week, back in 24 to 48 hours, for one flat monthly price.</p>
+      <ul class="chips" data-r style="--d:3">
+        <li><b>$2,499</b>&nbsp;a month</li>
+        <li><b>2</b>&nbsp;projects a week</li>
+        <li><b>24–48 hr</b>&nbsp;turnaround</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 AGENDA -->
+  <section class="slide" data-title="Inside" aria-label="What's inside">
+    <div class="in split">
+      <div class="stack">
+        <p class="eyebrow" data-r>What&rsquo;s inside</p>
+        <h2 class="h2" data-r style="--d:1">Built for<br><span class="red">Lead.</span></h2>
+        <p class="lede" data-r style="--d:2">The work we&rsquo;ve already made for Lead, the subscription that keeps it coming, and everything else Reely can do. Tap any line to jump to it.</p>
+      </div>
+      <ol class="agenda" data-r style="--d:2">
+        <li><button data-go="3"><span class="n">03</span><span class="q">Email concepts we designed for Lead</span><span class="go">Go →</span></button></li>
+        <li><button data-go="4"><span class="n">04</span><span class="q">Social posts for applications and Redken Symposium</span><span class="go">Go →</span></button></li>
+        <li><button data-go="5"><span class="n">05</span><span class="q">The $2,499 design subscription</span><span class="go">Go →</span></button></li>
+        <li><button data-go="6"><span class="n">06</span><span class="q">What every plan includes</span><span class="go">Go →</span></button></li>
+        <li><button data-go="7"><span class="n">07</span><span class="q">The rest of our services and plans</span><span class="go">Go →</span></button></li>
+        <li><button data-go="9"><span class="n">09</span><span class="q">Beauty brands we&rsquo;ve worked with</span><span class="go">Go →</span></button></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 EMAILS -->
+  <section class="slide" data-title="Email concepts" aria-label="Email concepts for Lead">
+    <div class="in">
+      <p class="eyebrow" data-r>Made for Lead · Email</p>
+      <h2 class="h2" data-r style="--d:1">Three emails, <span class="red">three directions.</span></h2>
+      <div class="emails">
+        <figure class="card mail" data-r style="--d:2">
+          <div class="frame"><img src="email-1.webp" alt="Lead email concept 1: Where knowledge meets opportunity, with a Spring and Fall 2027 applications card" width="600" height="3336" style="--dur:24s"></div>
+          <figcaption class="card-meta"><h3>Concept 01</h3><span class="go">Clean &amp; editorial</span></figcaption>
+        </figure>
+        <figure class="card mail" data-r style="--d:3">
+          <div class="frame"><img src="email-2.webp" alt="Lead email concept 2: soft-focus hero, skills cards for business, science and creativity" width="600" height="4690" style="--dur:30s"></div>
+          <figcaption class="card-meta"><h3>Concept 02</h3><span class="go">Soft &amp; modern</span></figcaption>
+        </figure>
+        <figure class="card mail" data-r style="--d:4">
+          <div class="frame"><img src="email-3.webp" alt="Lead email concept 3: bold green and navy, Discover Lead and applications open" width="600" height="4878" style="--dur:32s"></div>
+          <figcaption class="card-meta"><h3>Concept 03</h3><span class="go">Bold &amp; loud</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SOCIAL -->
+  <section class="slide" data-title="Social posts" aria-label="Social posts for Lead">
+    <div class="in">
+      <p class="eyebrow" data-r>Made for Lead · Social</p>
+      <h2 class="h2" data-r style="--d:1">Apply now. <span class="red">Scroll stopped.</span></h2>
+      <div class="socials">
+        <figure data-r style="--d:2"><img src="social-1.webp" alt="Apply Now post, framed photo of a stylist with mannequin heads" width="720" height="900" loading="lazy"></figure>
+        <figure data-r style="--d:2"><img src="social-2.webp" alt="Apply Now post with the Lead wordmark behind three models" width="720" height="900" loading="lazy"></figure>
+        <figure data-r style="--d:3"><img src="social-3.webp" alt="Spring and Fall 2027 applications post in green and teal" width="720" height="900" loading="lazy"></figure>
+        <figure data-r style="--d:3"><img src="social-4.webp" alt="Black and white Apply Now post of a stylist at work" width="720" height="900" loading="lazy"></figure>
+        <figure data-r style="--d:4"><img src="social-5.webp" alt="Apply Now post with a brush painting colour onto hair" width="720" height="900" loading="lazy"></figure>
+        <figure data-r style="--d:4"><img src="social-6.webp" alt="Lead at Redken Symposium post, June 13 to 15" width="720" height="900" loading="lazy"></figure>
+        <figure data-r style="--d:5"><img src="social-7.webp" alt="Lead at Redken Symposium post in magenta" width="720" height="900" loading="lazy"></figure>
+        <figure data-r style="--d:5"><img src="social-8.webp" alt="Lead at Redken Symposium scholarship giveaway post" width="720" height="900" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 OFFER -->
+  <section class="slide offer" data-title="The offer" aria-label="Design subscription offer">
+    <div class="in month">
+      <div class="price-block">
+        <p class="eyebrow" data-r>The offer</p>
+        <h2 class="h2" data-r style="--d:1">Design<br><span class="red">subscription.</span></h2>
+        <div class="price" data-r style="--d:2"><strong>$2,499<small>/ month</small></strong><span class="tag hot">Sidekick plan</span></div>
+      </div>
+      <ol class="items">
+        <li data-r style="--d:2"><span class="n">01</span><h3>Two projects every week</h3><p>Send two requests a week, every week. Here&rsquo;s what one project can look like:</p>
+          <div class="proj"><span><b>3</b> emails</span><span><b>12</b> social posts</span><span><b>3</b> videos</span></div></li>
+        <li data-r style="--d:3"><span class="n">02</span><h3>24–48 hour turnaround</h3><p>Every request comes back in one to two days, with revisions usually the same day.</p></li>
+        <li data-r style="--d:4"><span class="n">03</span><h3>Everything Lead needs day to day</h3><p>Ads and social media, video editing, web and email design, presentation design and custom illustration.</p></li>
+        <li data-r style="--d:5"><span class="n">04</span><h3>Pause or cancel anytime</h3><p>Month to month. No notice period, no long-term contract.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 06 INCLUDED -->
+  <section class="slide" data-title="Included" aria-label="What every plan includes">
+    <div class="in">
+      <p class="eyebrow" data-r>Included in every plan</p>
+      <h2 class="h2" data-r style="--d:1">A team that feels <span class="red">like your own.</span></h2>
+      <div class="incl">
+        <div class="panel" data-r style="--d:2">
+          <p class="mono">Your team</p>
+          <h3>People, not a ticket queue</h3>
+          <ul class="checks">
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>A dedicated Creative Director</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>A dedicated account manager</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Specialized designers and video editors</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Unlimited revisions</span></li>
+          </ul>
+        </div>
+        <div class="panel" data-r style="--d:3">
+          <p class="mono">How it works</p>
+          <h3>Request it. Get it back.</h3>
+          <ul class="checks">
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>A live Slack channel with your team</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>A custom dashboard to submit, track and download</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Source files included, and every file is yours</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>One flat monthly price, pause anytime</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 SERVICES -->
+  <section class="slide" data-title="Services" aria-label="All services">
+    <div class="in">
+      <p class="eyebrow" data-r>Everything we do</p>
+      <h2 class="h2" data-r style="--d:1">One team. <span class="red">Every creative.</span></h2>
+      <ul class="svc">
+        <li class="on" data-r style="--d:2"><span class="n">01<i>Sidekick</i></span><div><h3>Digital ads &amp; social</h3><p>Ads and posts optimized for performance.</p></div></li>
+        <li class="on" data-r style="--d:2"><span class="n">02<i>Sidekick</i></span><div><h3>Web &amp; email design</h3><p>Emails, landing pages, sites and UI/UX.</p></div></li>
+        <li class="on" data-r style="--d:3"><span class="n">03<i>Sidekick</i></span><div><h3>Video editing</h3><p>Reels, cutdowns and edited video.</p></div></li>
+        <li class="on" data-r style="--d:3"><span class="n">04<i>Sidekick</i></span><div><h3>Presentations &amp; illustration</h3><p>Decks and custom illustration.</p></div></li>
+        <li data-r style="--d:4"><span class="n">05<i>Team</i></span><div><h3>Animation &amp; motion</h3><p>Motion graphics and animated video.</p></div></li>
+        <li data-r style="--d:4"><span class="n">06<i>Team</i></span><div><h3>AI video content</h3><p>Realistic UGC, product video and more.</p></div></li>
+        <li data-r style="--d:5"><span class="n">07<i>Powerhouse</i></span><div><h3>Brand identity</h3><p>Logos, guidelines and visual systems.</p></div></li>
+        <li data-r style="--d:5"><span class="n">08<i>Powerhouse</i></span><div><h3>Print &amp; packaging</h3><p>Retail-ready packaging, merch and brochures.</p></div></li>
+      </ul>
+      <p class="mono made" data-r style="--d:6">Highlighted: included in the $2,499 Sidekick plan · 3D &amp; rendering quoted on request</p>
+    </div>
+  </section>
+
+  <!-- 08 PLANS & PROGRAMS -->
+  <section class="slide" data-title="Plans" aria-label="Plans and programs">
+    <div class="in">
+      <p class="eyebrow" data-r>Room to grow</p>
+      <h2 class="h2" data-r style="--d:1">Start small. <span class="red">Scale anytime.</span></h2>
+      <div class="plans">
+        <article class="plat a" data-r style="--d:2">
+          <div class="plat-top"><span class="mono">Plan 01</span><span class="tag hot">This proposal</span></div>
+          <h3>Sidekick</h3><p class="amt">$2,499<small>/mo</small></p>
+          <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>2 projects a week</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Ads, social, video editing, web &amp; email</span></li></ul>
+        </article>
+        <article class="plat" data-r style="--d:3">
+          <div class="plat-top"><span class="mono">Plan 02</span><span class="tag">Popular</span></div>
+          <h3>Team</h3><p class="amt">$3,499<small>/mo</small></p>
+          <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>5 projects a week</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Adds animation, motion and AI video</span></li></ul>
+        </article>
+        <article class="plat" data-r style="--d:4">
+          <div class="plat-top"><span class="mono">Plan 03</span><span class="tag">Everything</span></div>
+          <h3>Powerhouse</h3><p class="amt">$5,499<small>/mo</small></p>
+          <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>10 projects a week</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Adds branding, packaging and consulting</span></li></ul>
+        </article>
+      </div>
+      <p class="eyebrow sub-eyebrow" data-r style="--d:5">Growth programs</p>
+      <div class="progs">
+        <a href="https://reely.studio/creative-ads/" target="_blank" rel="noopener" data-r style="--d:5"><h3>Creative Ads <span>From $3,499</span></h3><p>A creative strategist shipping 10 or 25 new Meta ad concepts a month.</p></a>
+        <a href="https://reely.studio/creator-army/" target="_blank" rel="noopener" data-r style="--d:6"><h3>Creator Army <span>From $3,499</span></h3><p>30+ creators posting about your brand every month, paid on commission.</p></a>
+        <a href="https://reely.studio/tiktok-shop/" target="_blank" rel="noopener" data-r style="--d:7"><h3>TikTok Shop <span>From $3,499</span></h3><p>Your shop set up, plus a coached army of affiliate creators.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 BEAUTY BRANDS -->
+  <section class="slide" data-title="Beauty brands" aria-label="Beauty brands we've worked with">
+    <div class="in">
+      <p class="eyebrow" data-r>Beauty, our home turf</p>
+      <h2 class="h2" data-r style="--d:1">Beauty brands <span class="red">we&rsquo;ve worked with.</span></h2>
+      <ul class="logos">
+        <li class="ec" data-r style="--d:2"><span class="lg"><img src="logo-eveline-charles.png" alt="Eveline Charles" width="232" height="35"></span><span class="mono">Salons, spas &amp; beauty</span></li>
+        <li class="aesop" data-r style="--d:3"><span class="lg"><img src="/assets/img/2ff0aed4da.svg" alt="Aesop" width="92" height="29"></span><span class="mono">Skin, hair &amp; body</span></li>
+        <li class="br" data-r style="--d:4"><span class="lg"><img src="/assets/img/dd20be9b60.svg" alt="Body Restore" width="184" height="30"></span><span class="mono">Shower steamers &amp; body care</span></li>
+        <li class="fr" data-r style="--d:5"><span class="lg"><span>Frankie Rose</span></span><span class="mono">Cosmetics</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10 CLOSE -->
+  <section class="slide close glow" data-title="Next steps" aria-label="Next steps">
+    <div class="in">
+      <p class="eyebrow" data-r>Next steps</p>
+      <h2 class="h1" data-r style="--d:1">Ready when<br><span class="red">you are.</span></h2>
+      <ol class="steps" data-r style="--d:2">
+        <li><span class="n">01</span><p>Pick your favourite email direction and we&rsquo;ll build the series.</p></li>
+        <li><span class="n">02</span><p>Start the $2,499 Sidekick plan and meet your Creative Director.</p></li>
+        <li><span class="n">03</span><p>Send your first two requests. They&rsquo;re back in 24 to 48 hours.</p></li>
+      </ol>
+      <div class="ctas" data-r style="--d:3">
+        <a class="btn btn-red" href="https://cal.com/micah-hancock/30-min-meeting-reely" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <a class="btn" href="mailto:micah@reely.studio?subject=Lead%20%C3%97%20Reely">Email Micah</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<p class="hint" id="hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> to navigate</p>
+<nav class="ctrl" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 8H3M7 4L3 8l4 4"/></svg></button>
+  <button id="next" aria-label="Next slide"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+</nav>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const total = slides.length;
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  $('tot').textContent = pad(total);
+  let i = -1;
+
+  function go(n, fromHash) {
+    n = Math.max(0, Math.min(total - 1, n));
+    if (n === i) return;
+    slides.forEach((s, k) => {
+      const on = k === n;
+      s.classList.toggle('is-active', on);
+      s.classList.toggle('is-prev', k < n);
+      s.toggleAttribute('inert', !on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    slides[n].scrollTop = 0;
+    i = n;
+    $('cur').textContent = pad(n + 1);
+    $('prog').style.width = ((n + 1) / total * 100) + '%';
+    $('prev').disabled = n === 0;
+    $('next').disabled = n === total - 1;
+    if (!fromHash) history.replaceState(null, '', '#' + (n + 1));
+    document.title = (n ? slides[n].dataset.title + ' · ' : '') + 'Lead × Reely Proposal';
+  }
+  const fromHash = () => { const h = parseInt(location.hash.slice(1), 10); return h > 0 ? h - 1 : 0; };
+  go(fromHash(), true);
+  addEventListener('hashchange', () => go(fromHash(), true));
+
+  $('prev').onclick = () => go(i - 1);
+  $('next').onclick = () => go(i + 1);
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go - 1));
+
+  let hinted = false;
+  const hide = () => { if (!hinted) { hinted = true; $('hint').classList.add('gone'); } };
+
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k) && !(k === 'Enter' && e.target.closest('a,button'))) { if (k === ' ' && e.target.closest('button')) return; e.preventDefault(); go(i + 1); hide(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); go(i - 1); hide(); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+    else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  });
+
+  // Swipe left / right on touch screens. Vertical drags still scroll a tall slide.
+  let sx = 0, sy = 0, st = 0;
+  addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+  addEventListener('touchend', e => {
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - st < 800) { go(i + (dx < 0 ? 1 : -1)); hide(); }
+  }, { passive: true });
+
+  // Trackpad / wheel: one step per gesture, only when the slide has nothing left to scroll.
+  let lock = 0;
+  addEventListener('wheel', e => {
+    const s = slides[i], d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Date.now() < lock) { lock = Date.now() + 280; return; }
+    if (Math.abs(d) < 24) return;
+    const atEnd = s.scrollTop + s.clientHeight >= s.scrollHeight - 2, atTop = s.scrollTop <= 0;
+    if (d > 0 && atEnd) { go(i + 1); lock = Date.now() + 900; hide(); }
+    else if (d < 0 && atTop) { go(i - 1); lock = Date.now() + 900; hide(); }
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
