@@ -501,6 +501,14 @@ ol, ul { padding: 0; list-style: none; }
 .plans .led { display: flex; gap: 3px; margin-top: 14px; }
 .plans .led i { flex: 1; height: 5px; background: var(--parch-16); }
 .plans .led i.on { background: var(--red); box-shadow: 0 0 8px #e2382b80; }
+.stepper { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.stepper button { flex: none; width: 44px; height: 44px; border: 1px solid var(--rule); background: #ffffff0a; font: 400 22px/1 var(--f-body); color: var(--ivory); transition: background-color .2s, border-color .2s; }
+.stepper button[data-build-more] { background: var(--red); border-color: var(--red); }
+.stepper button:hover:not(:disabled) { border-color: var(--ivory); }
+.stepper button:disabled { opacity: .35; cursor: not-allowed; }
+.stepper p { flex: 1; text-align: center; padding: 4px 6px; border: 1px solid var(--rule); background: #ffffff08; }
+.stepper b { display: block; font: 400 28px/1.1 var(--f-anton); color: var(--ivory); font-variant-numeric: tabular-nums; }
+.stepper span { font: 500 10px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); }
 .slide.tight > .in { max-width: 1280px; }
 .slide.tight { padding-top: calc(var(--bar) + clamp(20px, 4vh, 48px)); padding-bottom: calc(clamp(88px, 12vh, 112px) + env(safe-area-inset-bottom)); }
 .slide.tight .h2 { font-size: clamp(40px, 5vw, 72px); }
@@ -710,10 +718,15 @@ ol, ul { padding: 0; list-style: none; }
           <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>60 static ads</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>10 video ads</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>5 VSLs</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>5 hook variations per video</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>10 AI UGC and avatar videos</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Weekly strategy call</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>We upload and launch your ads</span></li></ul>
         </article>
         <article class="plat" data-r style="--d:4">
-          <div class="plat-top"><span class="mono">Plan 03</span><span class="tag">Built for you</span></div>
-          <h3>Enterprise</h3><p class="amt">Custom</p><p class="desc">A custom plan from the best of the best.</p>
-          <div class="led" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-          <p class="goal">Tailored to your growth goals. Our goal is to get you here, and wherever you start, we&rsquo;ll push for sustained growth and measurable results.</p>
+          <div class="plat-top"><span class="mono">Plan 03</span><span class="tag">Build your own</span></div>
+          <h3>Enterprise</h3><p class="amt" data-build-price>$4,999<small>/mo · +$200 a concept</small></p>
+          <div class="stepper" role="group" aria-label="Number of ad concepts">
+            <button type="button" data-build-less aria-label="Remove an ad concept" disabled>&minus;</button>
+            <p><b data-build-n>25</b><span>New concepts</span></p>
+            <button type="button" data-build-more aria-label="Add an ad concept">+</button>
+          </div>
+          <div class="how"><div><b data-build-ads>75</b>Ads a month</div><div><b>100</b>Concepts max</div></div>
+          <p class="goal">Everything in Scale, sized to your growth goals. Start at 25 concepts and add as many as you need.</p>
         </article>
       </div>
       <ul class="below" data-r style="--d:5"><li>Every plan: a dedicated strategist, research, every placement size and a monthly report</li><li>You pay your ad spend directly</li></ul>
@@ -854,6 +867,19 @@ ol, ul { padding: 0; list-style: none; }
     queueGlow();
   });
   cover.addEventListener('pointerleave', () => { inside = false; if (strength >= .004) queueGlow(); });
+
+  /* ---------- Enterprise: build your own, $200 per concept ---------- */
+  (() => {
+    const c = document.querySelector('.plans .plat:last-child'); if (!c) return;
+    const base = 4999, min = 25, max = 100, per = 200; let n = min;
+    const q = s => c.querySelector(s), fmt = v => '$' + v.toLocaleString('en-US');
+    const set = v => { n = Math.max(min, Math.min(max, v));
+      q('[data-build-price]').firstChild.textContent = fmt(base + (n - min) * per);
+      q('[data-build-n]').textContent = n; q('[data-build-ads]').textContent = n * 3;
+      q('[data-build-less]').disabled = n <= min; q('[data-build-more]').disabled = n >= max; };
+    q('[data-build-less]').onclick = () => set(n - 1);
+    q('[data-build-more]').onclick = () => set(n + 1);
+  })();
 
   /* ---------- Deck navigation ---------- */
   const slides = [...document.querySelectorAll('.slide')];
