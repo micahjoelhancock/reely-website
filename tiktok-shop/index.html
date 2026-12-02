@@ -5321,6 +5321,17 @@ li.is-on .s5-bar{opacity:1}
 @media (max-width:520px){.o3-long{display:none}}
 </style>
 <style id="rx-no-dock">.o3-dock{display:none!important}</style>
+<style id="rx-mobile-2">
+@media (max-width:700px){
+.ofr-hx-h1{font-size:min(43px,calc((100vw - 64px) / 10.8))!important;line-height:.95!important}
+.ofr-hx-h1 .dj-line{white-space:nowrap}
+.tt7-q{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-mask-image:none;mask-image:none;overscroll-behavior-x:contain}
+.tt7-q::-webkit-scrollbar{display:none}
+.tt7-q .tt7-qtrack{gap:12px;padding:4px 24px!important;transform:none!important}
+.tt7-q .ofr-quote{width:calc(100vw - 72px);scroll-snap-align:center}
+.tt7-q .ofr-quote[aria-hidden="true"]{display:none}
+}
+</style>
 </head><body class="pg-home"><script>window.REELY_ROUTE={}</script><script>!function(){var r=document.documentElement,d=function(){r.classList.remove("fw")};r.classList.add("fw");try{Promise.all(["400 1em Anton","400 1em Inter","500 1em \"IBM Plex Mono\"","800 1em Doto"].map(function(f){return document.fonts.load(f,"AZ09$")})).then(d,d)}catch(e){d()}setTimeout(d,900)}()</script>
 <div class="cursor" aria-hidden="true"><i></i></div>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -5334,6 +5345,7 @@ li.is-on .s5-bar{opacity:1}
     <ul>
       <li><a href="/creative-ads/">Creative Ads</a></li>
       <li><a href="/tiktok-shop/" aria-current="page">TikTok Shop</a></li>
+      <li><a href="/creator-army/">Creator Army</a></li>
       <li><a href="/">Design Subscription</a></li>
     </ul>
   </nav>
@@ -5871,6 +5883,7 @@ li.is-on .s5-bar{opacity:1}
     <ul class="menu-links">
       <li><a href="/creative-ads/">Creative Ads</a></li>
       <li><a href="/tiktok-shop/" aria-current="page">TikTok Shop</a></li>
+      <li><a href="/creator-army/">Creator Army</a></li>
       <li><a href="/">Design Subscription</a></li>
     </ul>
     <a class="cta" href="#contact">Get in touch <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
@@ -9781,5 +9794,21 @@ function set(v){if(v.dataset.poster){v.poster=v.dataset.poster;v.removeAttribute
 if(!('IntersectionObserver' in window)){vs.forEach(set);return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){set(e.target);io.unobserve(e.target)}})},{rootMargin:'120% 100%'});
 vs.forEach(function(v){io.observe(v)})})();
+</script>
+<script id="rx-quotes-mobile">
+(function(){if(!matchMedia('(max-width:700px)').matches)return;
+document.querySelectorAll('[data-tt7-quotes]').forEach(function(box){
+var track=box.querySelector('.tt7-qtrack');if(!track)return;
+if(track.getAnimations)track.getAnimations().forEach(function(a){a.cancel()});
+var cards=[].slice.call(track.querySelectorAll('.ofr-quote:not([aria-hidden="true"])'));if(cards.length<2)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var seen=false,hold=0,EVERY=4500;
+function cur(){var c=box.scrollLeft+box.clientWidth/2,k=0,b=1e9;cards.forEach(function(el,i){var d=Math.abs(el.offsetLeft+el.offsetWidth/2-c);if(d<b){b=d;k=i}});return k}
+function go(i){var el=cards[i];box.scrollTo({left:el.offsetLeft-(box.clientWidth-el.offsetWidth)/2,behavior:'smooth'})}
+['touchstart','pointerdown','focusin'].forEach(function(n){box.addEventListener(n,function(){hold=Date.now()+8000},{passive:true})});
+box.addEventListener('scroll',function(){if(hold>Date.now())hold=Math.max(hold,Date.now()+5000)},{passive:true});
+new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.5}).observe(box);
+setInterval(function(){if(!seen||document.hidden||hold>Date.now())return;var k=cur();go(k>=cards.length-1?0:k+1)},EVERY);
+});})();
 </script>
 </body></html>
