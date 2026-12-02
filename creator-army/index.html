@@ -5608,7 +5608,6 @@ main.dj > section#offer.rx-offer{background:#fff}
             <p class="rx-step-n"><b data-build-n>20</b><span>Creators a month</span></p>
             <button type="button" class="rx-step-b" data-build-more aria-label="Add a creator"><span aria-hidden="true">+</span></button>
           </div>
-          <p class="rx-build-math" data-build-math>Starts at 20 creators</p>
           <p class="rx-build-rule">$250 per creator added &middot; 20 minimum</p>
           <p class="rx-build-vid"><b data-build-videos>40</b><span>Videos posted a month</span></p>
         </div>
@@ -9711,7 +9710,7 @@ var radio=document.querySelector('input[name="pg-plan"][value="movement"]');
 var $=function(v){return '$'+v.toLocaleString('en-US')};
 function set(v){n=Math.max(min,Math.min(max,v));var extra=n-min,total=base+extra*per;
 price.textContent=$(total);nEl.textContent=n;vid.textContent=n*2;
-math.textContent=extra?(min+' creators + '+extra+' more \u00d7 '+$(per)+' = '+$(total)+' a month'):('Starts at '+min+' creators');
+if(math)math.textContent=extra?(min+' creators + '+extra+' more \u00d7 '+$(per)+' = '+$(total)+' a month'):('Starts at '+min+' creators');
 sr.textContent=$(total)+' a month for '+n+' creators, plus 15% commission to creators';
 less.disabled=n<=min;more.disabled=n>=max;
 if(radio){radio.dataset.videos=n*2;radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}))}}
