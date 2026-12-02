@@ -369,17 +369,12 @@ ol, ul { padding: 0; list-style: none; }
     linear-gradient(180deg, #151515, #120f0e);
 }
 .cover .reveal {
-  background:
-    radial-gradient(90% 80% at 85% 100%, #f04a3c 0%, transparent 60%),
-    radial-gradient(70% 70% at 10% 0%, #ae3e30 0%, transparent 65%),
-    linear-gradient(115deg, #291a17 0%, #6e211a 38%, #ae3e30 72%, #e2382b 100%);
-  -webkit-mask-image: radial-gradient(circle var(--rr) at var(--mx) var(--my), #000 0%, rgba(0,0,0,.9) 30%, rgba(0,0,0,.4) 62%, transparent 100%);
-          mask-image: radial-gradient(circle var(--rr) at var(--mx) var(--my), #000 0%, rgba(0,0,0,.9) 30%, rgba(0,0,0,.4) 62%, transparent 100%);
+  /* A full-bleed red gradient. The cursor sets which side it sweeps in from and how far it reaches. */
+  background: linear-gradient(var(--gang, 115deg), #291a17 0%, #6e211a 34%, #ae3e30 68%, #e2382b 100%);
+  -webkit-mask-image: linear-gradient(var(--ang, 0deg), #000 0%, #000 var(--a, 30%), rgba(0,0,0,.55) calc(var(--a, 30%) + 22%), transparent var(--b, 100%));
+          mask-image: linear-gradient(var(--ang, 0deg), #000 0%, #000 var(--a, 30%), rgba(0,0,0,.55) calc(var(--a, 30%) + 22%), transparent var(--b, 100%));
 }
-.cover .reveal-glow {
-  background: radial-gradient(circle calc(var(--rr) * .35) at var(--mx) var(--my), #ffb3a033, transparent 70%);
-  mix-blend-mode: screen;
-}
+.cover .reveal-glow { display: none; }
 .cover .reveal::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 180px; opacity: .14; mix-blend-mode: overlay; }
 .cover .h1 { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 .14em; }
 .cover .h1 .x { color: var(--parch); opacity: .7; vertical-align: 0; margin: 0 .04em; font-size: .5em; }
@@ -901,8 +896,15 @@ ol, ul { padding: 0; list-style: none; }
       tx = .5 + Math.sin(t * .45) * .3; ty = .62 + Math.sin(t * .7 + 1) * .22;
     }
     cx += (tx - cx) * .08; cy += (ty - cy) * .08;
-    cover.style.setProperty('--mx', (cx * 100).toFixed(2) + '%');
-    cover.style.setProperty('--my', (cy * 100).toFixed(2) + '%');
+    // Red sweeps in from the side the cursor is on and reaches further the closer it gets to that edge.
+    const dx = .5 - cx, dy = .5 - cy;
+    const ang = Math.atan2(dx, -dy) * 180 / Math.PI;            // CSS angle pointing away from the cursor
+    const edge = Math.min(1, Math.hypot(dx, dy) * 2);           // 0 at centre, 1 at an edge
+    const a = 28 + edge * 34;                                   // how far solid red reaches
+    cover.style.setProperty('--ang', ang.toFixed(1) + 'deg');
+    cover.style.setProperty('--gang', (ang + 180).toFixed(1) + 'deg');
+    cover.style.setProperty('--a', a.toFixed(1) + '%');
+    cover.style.setProperty('--b', Math.min(100, a + 55).toFixed(1) + '%');
   }
   if (!reduce) raf = requestAnimationFrame(tick);
 
