@@ -370,8 +370,8 @@ ol, ul { padding: 0; list-style: none; }
 }
 .cover .reveal {
   /* Same as the Creator Army hero: a red dot grid lights up around the cursor, with a softer trail behind it */
-  --dot-mask: radial-gradient(circle, #000 1.15px, transparent 1.65px); --dot-size: 6px 6px;
-  opacity: .3;
+  --dot-mask: radial-gradient(circle, #000 1.4px, transparent 1.9px); --dot-size: 6px 6px;
+  opacity: .8;
 }
 .cover .reveal::before, .cover .reveal::after {
   content: ""; position: absolute; inset: 0; background: #f04a3c;
@@ -850,7 +850,7 @@ ol, ul { padding: 0; list-style: none; }
     target.x = e.clientX; target.y = e.clientY;
     if (!inside && strength < .004) { Object.assign(light, target); Object.assign(trail, target); }
     inside = true;
-    radius = Math.max(100, Math.min(230, cover.clientWidth * .2));
+    radius = Math.max(140, Math.min(320, cover.clientWidth * .26));
     queueGlow();
   });
   cover.addEventListener('pointerleave', () => { inside = false; if (strength >= .004) queueGlow(); });
