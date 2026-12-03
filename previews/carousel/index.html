@@ -497,6 +497,9 @@ ol, ul { padding: 0; list-style: none; }
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(18px, 3vh, 32px); }
 .plans.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1000px; }
 .plan-sub { margin-top: clamp(8px, 1.4vh, 14px); }
+.plans .army-hook { margin-top: clamp(14px, 2.2vh, 22px); padding-top: clamp(12px, 2vh, 18px); border-top: 1px solid var(--rule); font: 500 clamp(12px, 1vw, 14px)/1.45 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ivory); }
+.plans .army .btn { margin-top: auto; align-self: flex-start; min-width: 0; height: 46px; }
+.plans .army .goal { margin-bottom: 18px; }
 .plans .plat { padding: clamp(16px, 2vw, 28px) clamp(18px, 2.2vw, 30px); display: flex; flex-direction: column; }
 .plans .plat h3 { margin-top: clamp(10px, 1.8vh, 20px); font-size: clamp(34px, 3.4vw, 52px); }
 .plans .desc { margin-top: 6px; color: var(--parch-55); font-size: clamp(13px, 1.05vw, 15px); }
@@ -688,7 +691,7 @@ ol, ul { padding: 0; list-style: none; }
       <p class="eyebrow" data-r>Proposal · 02 · Creative Ads</p>
       <h2 class="h2" data-r style="--d:1">Creative Ads <span class="red">for Meta.</span></h2>
       <p class="lede plan-sub" data-r style="--d:2">Our full-service creative offer, from creative strategy all the way through to delivery.</p>
-      <div class="plans two">
+      <div class="plans">
         <article class="plat" data-r style="--d:2">
           <div class="plat-top"><span class="mono">Plan 01</span><span class="tag">Start here</span></div>
           <h3>Growth</h3><p class="amt">$3,999<small>CAD/mo · $399 a concept</small></p>
@@ -700,6 +703,13 @@ ol, ul { padding: 0; list-style: none; }
           <h3>Scale</h3><p class="amt">$5,999<small>CAD/mo · $239 a concept</small></p>
           <div class="how"><div><b>25</b>New concepts</div><div><b>75</b>Ads a month</div></div>
           <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>60 static ads</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>10 video ads</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>5 VSLs</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>5 hook variations per video</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>10 AI UGC and avatar videos</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Weekly strategy call</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>We upload and launch your ads</span></li></ul>
+        </article>
+        <article class="plat army" data-r style="--d:4">
+          <div class="plat-top"><span class="mono">Also from Reely</span><span class="tag">New</span></div>
+          <h3>Creator Army</h3><p class="amt">$4,700<small>CAD/mo · from</small></p>
+          <p class="army-hook">30+ creators posting about your brand every month, all handled for one fee.</p>
+          <p class="goal">We recruit and manage an army of influencers, plan the content and edit the videos. Creators are paid only commission.</p>
+          <a class="btn" href="https://www.reely.studio/creator-army/" target="_blank" rel="noopener">Learn more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
         </article>
       </div>
       <ul class="below" data-r style="--d:5"><li>Every plan: a dedicated strategist, research, every placement size and a monthly report</li><li>You pay your ad spend directly</li><li>Prices in CAD</li></ul>
