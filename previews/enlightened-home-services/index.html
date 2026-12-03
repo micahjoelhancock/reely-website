@@ -541,7 +541,9 @@ ol, ul { padding: 0; list-style: none; }
 }
 
 /* ---------- Enlightened Home Services additions ---------- */
-.client img[src="logo-ehs.png"] { max-width: 5.2em; height: 100%; }
+.cover .h1 { font-size: clamp(48px, 8.6vw, 150px); flex-wrap: nowrap; }
+.client:has(img[src="logo-ehs.png"]) { height: .66em; }
+.client img[src="logo-ehs.png"] { max-width: none; height: 100%; }
 .notes-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .notes-6 h3 { margin-top: clamp(16px, 3vh, 32px); font-size: clamp(24px, 2.4vw, 34px); }
 .lede + .work, .lede + .reel { margin-top: clamp(20px, 3.5vh, 36px); }
@@ -561,7 +563,7 @@ figure.card { margin: 0; }
   .notes-6 { grid-template-columns: 1fr; }
   .frame.scroll { aspect-ratio: 16 / 12; }
 }
-@media (max-width: 640px) { .client img[src="logo-ehs.png"] { max-width: 88vw; height: auto; } .client:has(img[src="logo-ehs.png"]) { height: auto; } }
+@media (max-width: 640px) { .cover .h1 { flex-wrap: wrap; } .client:has(img[src="logo-ehs.png"]) { height: auto; } .client img[src="logo-ehs.png"] { width: 84vw; height: auto; } }
 @media print { .frame.scroll img { transform: none !important; } }
 </style>
 </head>
