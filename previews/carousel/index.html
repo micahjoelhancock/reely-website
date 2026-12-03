@@ -452,7 +452,9 @@ ol, ul { padding: 0; list-style: none; }
 .ai-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-top: clamp(10px, 1.6vh, 18px); }
 .ai-head .lede { margin: 0; max-width: 62ch; }
 .ai-head .btn { flex: none; }
-.reel.ai5 { grid-template-columns: 1fr 1fr 3.16fr 1fr 1fr; align-items: end; }
+.reel.ai5 { grid-template-columns: 1fr 1fr 3.16fr 1fr 1fr; align-items: start; }
+.reel.ai5 figcaption span { white-space: nowrap; }
+.reel.ai5 figcaption b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .reel .snd { position: absolute; z-index: 2; left: 8px; bottom: 8px; padding: 6px 9px; background: #0b0b0bcc; border: 1px solid var(--rule); font: 500 9px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-78); cursor: pointer; transition: background-color .25s, color .25s; }
 .reel .snd:hover, .reel .snd.on { background: var(--red); border-color: var(--red); color: var(--ivory); }
 .reel .m { position: relative; overflow: hidden; border: 1px solid var(--rule); background: #0b0b0b; aspect-ratio: var(--ar, 9 / 16); }
