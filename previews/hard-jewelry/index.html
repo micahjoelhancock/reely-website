@@ -594,9 +594,10 @@ ol, ul { padding: 0; list-style: none; }
 /* Hard Jewelry: square emblem logo, three plans, three videos */
 .cover .client { height: .95em; }
 .cover .client img { max-width: 1.2em; }
-.reel.ugc { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; }
-@media (min-width: 901px) { .reel.ugc { max-width: min(760px, calc((100vh - var(--bar) - 300px) * 1.69 + 28px)); } }
-@media (max-width: 900px) { .reel.ugc { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.reel.ugc { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1000px; }
+@media (min-width: 901px) { .reel.ugc { max-width: min(1000px, calc((100vh - var(--bar) - 300px) * 2.25 + 42px)); } }
+@media (max-width: 900px) { .reel.ugc { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .reel.ugc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .plans .plat.cur { background: linear-gradient(170deg, #1a1918, #0c0b0b); }
 .plans .plat.cur h3, .plans .plat.cur .amt { opacity: .8; }
 .plans .note { display: block; margin-top: 8px; font: 500 11px/1.3 var(--f-mono); letter-spacing: .1em; color: var(--red-text); }
@@ -686,6 +687,7 @@ ol, ul { padding: 0; list-style: none; }
       <p class="eyebrow" data-r>UGC examples</p>
       <h2 class="h2" data-r style="--d:1">Videos we&rsquo;ve <span class="red">made.</span></h2>
       <div class="reel ugc">
+        <figure data-r style="--d:2"><div class="m"><video class="ugcv" src="ugc-billo.mp4" poster="ugc-billo.webp" preload="none" playsinline aria-label="A creator holding a Billo rosary bracelet in her palm: not just on Sundays"></video><button type="button" class="play" aria-label="Play Billo video"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>Billo</b><span>UGC ad</span></figcaption></figure>
         <figure data-r style="--d:2"><div class="m"><video class="ugcv" src="ugc-body-restore.mp4" poster="ugc-body-restore.webp" preload="none" playsinline aria-label="A creator holding a Body Restore shower steamer"></video><button type="button" class="play" aria-label="Play Body Restore video"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>Body Restore</b><span>UGC ad</span></figcaption></figure>
         <figure data-r style="--d:3"><div class="m"><video class="ugcv" src="ugc-koi.mp4" poster="ugc-koi.webp" preload="none" playsinline aria-label="A creator talking to camera outdoors for Koi"></video><button type="button" class="play" aria-label="Play Koi video"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>Koi</b><span>UGC ad</span></figcaption></figure>
         <figure data-r style="--d:4"><div class="m"><video class="ugcv" src="ugc-ash-erie.mp4" poster="ugc-ash-erie.webp" preload="none" playsinline aria-label="A presenter on a couch: how to dress if you are 5 foot 9 and under"></video><button type="button" class="play" aria-label="Play Ash &amp; Erie video"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>Ash &amp; Erie</b><span>UGC ad</span></figcaption></figure>
