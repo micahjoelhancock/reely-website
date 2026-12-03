@@ -511,7 +511,8 @@ ol, ul { padding: 0; list-style: none; }
   .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quad { grid-template-columns: 1fr; }
   .reel.statics, .reel.ai { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reel.ai .stack { grid-column: 1 / -1; }
+  .reel.ai .stack { grid-column: 1 / -1; height: auto; min-height: 0; }
+  .reel.ai .stack .m { flex: none; aspect-ratio: 16 / 9; }
   .reel.videos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .work-split, .quotes, .plans { grid-template-columns: 1fr; }
   .work-split .reel { margin-top: 8px; }
@@ -555,7 +556,10 @@ figure.card { margin: 0; }
 .slide[data-title="Websites"] .work { align-items: start; }
 .card-meta .go { color: var(--red-text); }
 .reel .m.wide { --ar: 16 / 9; }
-.reel.ai .stack { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(8px, 1.1vw, 14px); min-width: 0; }
+.reel.ai .stack { display: grid; grid-template-rows: 1fr 1fr; gap: clamp(8px, 1.1vw, 14px); min-width: 0; height: 0; min-height: 100%; }
+.reel.ai .stack figure { display: flex; flex-direction: column; min-height: 0; }
+.reel.ai .stack .m { flex: 1; aspect-ratio: auto; min-height: 0; }
+.reel.ai .stack .m video { object-fit: cover; }
 .reel .m.wide video { object-fit: contain; }
 .reel .snd { position: absolute; z-index: 2; left: 8px; bottom: 8px; padding: 6px 9px; background: #0b0b0bcc; border: 1px solid var(--rule); font: 500 9px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-78); transition: background-color .25s, color .25s; }
 .reel .snd:hover, .reel .snd.on { background: var(--red); border-color: var(--red); color: var(--ivory); }
