@@ -449,6 +449,9 @@ ol, ul { padding: 0; list-style: none; }
 .reel.videos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .reel.ai { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .reel figure { min-width: 0; }
+.ai-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-top: clamp(10px, 1.6vh, 18px); }
+.ai-head .lede { margin: 0; max-width: 62ch; }
+.ai-head .btn { flex: none; }
 .reel.ai5 { grid-template-columns: 1fr 1fr 3.16fr 1fr 1fr; align-items: end; }
 .reel .snd { position: absolute; z-index: 2; left: 8px; bottom: 8px; padding: 6px 9px; background: #0b0b0bcc; border: 1px solid var(--rule); font: 500 9px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-78); cursor: pointer; transition: background-color .25s, color .25s; }
 .reel .snd:hover, .reel .snd.on { background: var(--red); border-color: var(--red); color: var(--ivory); }
@@ -670,7 +673,7 @@ ol, ul { padding: 0; list-style: none; }
     <div class="in">
       <p class="eyebrow" data-r>The work · 03</p>
       <h2 class="h2" data-r style="--d:1">AI Video. <span class="red">No shoot needed.</span></h2>
-      <p class="lede" data-r style="--d:2">Avatar creators, cinematic stories and animation, made without booking shoots or actors. Growth includes 4 a month, Scale includes 10.</p>
+      <div class="ai-head" data-r style="--d:2"><p class="lede">Avatar creators, cinematic stories and animation, made without booking shoots or actors. Growth includes 4 a month, Scale includes 10.</p><a class="btn" href="https://drive.google.com/drive/folders/11iR9egSwdeAdhIPnnzCPykkcclytilgo?usp=drive_link" target="_blank" rel="noopener">See more AI videos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
       <div class="reel ai5">
         <figure data-r style="--d:2"><div class="m"><video data-src="/assets/video/fb9a6a4f20.mp4" poster="/assets/img/bdeab835f9.webp" muted loop playsinline preload="none" aria-label="Ash and Erie AI UGC ad"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Ash &amp; Erie</b><span>AI UGC</span></figcaption></figure>
         <figure data-r style="--d:3"><div class="m"><video data-src="ai-peoplefinders.mp4" poster="ai-peoplefinders.webp" muted loop playsinline preload="none" aria-label="PeopleFinders AI UGC ad: when he says we have mutuals"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>PeopleFinders</b><span>AI UGC</span></figcaption></figure>
