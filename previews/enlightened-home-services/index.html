@@ -557,6 +557,8 @@ figure.card { margin: 0; }
 .card-meta .go { color: var(--red-text); }
 .reel .m.wide { --ar: 16 / 9; }
 .reel.ai .stack { display: grid; grid-template-rows: 1fr 1fr; gap: clamp(8px, 1.1vw, 14px); min-width: 0; height: 0; min-height: 100%; }
+.reel.ai figcaption { flex-direction: column; gap: 4px; }
+.reel.ai figcaption b, .reel.ai figcaption span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .reel.ai .stack figure { display: flex; flex-direction: column; min-height: 0; }
 .reel.ai .stack .m { flex: 1; aspect-ratio: auto; min-height: 0; }
 .reel.ai .stack .m video { object-fit: cover; }
