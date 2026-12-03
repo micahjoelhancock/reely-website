@@ -553,6 +553,10 @@ figure.card { margin: 0; }
 .slide[data-title="Websites"] { justify-content: flex-start; }
 .slide[data-title="Websites"] .work { align-items: start; }
 .card-meta .go { color: var(--red-text); }
+.reel .m.wide { background: #0b0b0b; }
+.reel .m.wide video { object-fit: contain; }
+.reel .snd { position: absolute; z-index: 2; left: 8px; bottom: 8px; padding: 6px 9px; background: #0b0b0bcc; border: 1px solid var(--rule); font: 500 9px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-78); transition: background-color .25s, color .25s; }
+.reel .snd:hover, .reel .snd.on { background: var(--red); border-color: var(--red); color: var(--ivory); }
 .reel .m.play { display: flex; flex-direction: column; justify-content: space-between; padding: 16px; text-decoration: none; color: var(--ivory); background: radial-gradient(ellipse at 50% 120%, #6e211a 0%, #291a17 45%, #0e0c0c 80%); transition: border-color .25s; }
 .reel .m.play:hover { border-color: var(--red); }
 .reel .pl { width: 56px; height: 56px; display: grid; place-items: center; background: var(--dock); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); margin: auto; transition: transform .4s var(--ease); }
@@ -661,10 +665,10 @@ figure.card { margin: 0; }
       <p class="eyebrow" data-r>The work · 02</p>
       <h2 class="h2" data-r style="--d:1">Video ads that <span class="red">book jobs.</span></h2>
       <div class="reel ai">
-        <figure data-r style="--d:2"><a class="m play" href="https://drive.google.com/file/d/1ZlAfHy3WM_eI351abnXDrtPxQmPuIXE6/view" target="_blank" rel="noopener" aria-label="Watch Shugarman's Bath video ad (opens in a new tab)"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pt">Shugarman's Bath video ad</span><span class="pw">Watch ↗</span></a><figcaption><b>Shugarman&rsquo;s Bath</b><span>Install video ad</span></figcaption></figure>
-        <figure data-r style="--d:3"><a class="m play" href="https://drive.google.com/file/d/1XM-qNShlpJQ0JwhPPvboCN3HLN9K6JnO/view" target="_blank" rel="noopener" aria-label="Watch Daytona Elevator video ad (opens in a new tab)"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pt">Daytona Elevator video ad</span><span class="pw">Watch ↗</span></a><figcaption><b>Daytona Elevator</b><span>Video ad</span></figcaption></figure>
-        <figure data-r style="--d:4"><a class="m play" href="https://drive.google.com/file/d/1bJXpURlEWynh0OShKDqyK1z3z7p5V9q7/view" target="_blank" rel="noopener" aria-label="Watch Service business UGC ad (opens in a new tab)"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pt">Service business UGC ad</span><span class="pw">Watch ↗</span></a><figcaption><b>Service business</b><span>UGC ad</span></figcaption></figure>
-        <figure data-r style="--d:5"><a class="m play" href="https://drive.google.com/file/d/1r6w0O7TiqrxJWsQh2VaWCOFgfgrKnr-0/view" target="_blank" rel="noopener" aria-label="Watch Hand-illustrated animation (opens in a new tab)"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pt">Hand-illustrated animation</span><span class="pw">Watch ↗</span></a><figcaption><b>Explainer</b><span>Hand-illustrated animation</span></figcaption></figure>
+        <figure data-r style="--d:2"><div class="m"><video data-src="video-shugarmans.mp4" poster="video-shugarmans.webp" muted loop playsinline preload="none" aria-label="A bathroom torn out and rebuilt, in a Shugarman&#39;s Bath install ad"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Shugarman&rsquo;s Bath</b><span>Install video ad</span></figcaption></figure>
+        <figure data-r style="--d:3"><div class="m"><video data-src="video-daytona.mp4" poster="video-daytona.webp" muted loop playsinline preload="none" aria-label="A Daytona Elevator video ad"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Daytona Elevator</b><span>Video ad</span></figcaption></figure>
+        <figure data-r style="--d:4"><div class="m"><video data-src="video-service-ugc.mp4" poster="video-service-ugc.webp" muted loop playsinline preload="none" aria-label="A creator talking to camera in a service business UGC ad"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Service business</b><span>UGC ad</span></figcaption></figure>
+        <figure data-r style="--d:5"><div class="m wide"><video data-src="video-animation.mp4" poster="video-animation.webp" muted loop playsinline preload="none" aria-label="A hand-illustrated animated explainer"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Explainer</b><span>Hand-illustrated animation</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -891,6 +895,15 @@ figure.card { margin: 0; }
 
   const sizeFrames = () => document.querySelectorAll('.frame.scroll').forEach(f => f.style.setProperty('--fh', f.clientHeight + 'px'));
   addEventListener('resize', sizeFrames);
+
+  // Sound toggle on each video: one at a time.
+  document.querySelectorAll('.reel .snd').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const v = b.parentElement.querySelector('video'), on = v.muted;
+    document.querySelectorAll('.reel video').forEach(o => { o.muted = true; });
+    document.querySelectorAll('.reel .snd').forEach(o => { o.classList.remove('on'); o.textContent = 'Sound off'; o.setAttribute('aria-label', 'Turn sound on'); });
+    if (on) { v.muted = false; v.play().catch(() => {}); b.classList.add('on'); b.textContent = 'Sound on'; b.setAttribute('aria-label', 'Turn sound off'); }
+  });
 
   function media(n) {
     requestAnimationFrame(sizeFrames);
