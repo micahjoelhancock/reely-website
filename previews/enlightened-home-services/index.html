@@ -548,9 +548,10 @@ ol, ul { padding: 0; list-style: none; }
 .notes-6 h3 { margin-top: clamp(16px, 3vh, 32px); font-size: clamp(24px, 2.4vw, 34px); }
 .lede + .work, .lede + .reel { margin-top: clamp(20px, 3.5vh, 36px); }
 figure.card { margin: 0; }
-.frame.scroll { aspect-ratio: 4 / 5; }
-.frame.scroll img { height: auto; min-height: calc(100% - 22px); object-fit: initial; transform: translateY(0); transition: transform 6s cubic-bezier(.45,.05,.35,1); }
-.card:hover .frame.scroll img, .card:focus-within .frame.scroll img { transform: translateY(calc(-100% + var(--fh, 360px) - 22px)); }
+.frame.scroll { aspect-ratio: auto; padding-top: 22px; }
+.frame.scroll img { position: static; width: 100%; height: auto; object-fit: initial; transform: none !important; }
+.slide[data-title="Websites"] { justify-content: flex-start; }
+.slide[data-title="Websites"] .work { align-items: start; }
 .card-meta .go { color: var(--red-text); }
 .reel .m.play { display: flex; flex-direction: column; justify-content: space-between; padding: 16px; text-decoration: none; color: var(--ivory); background: radial-gradient(ellipse at 50% 120%, #6e211a 0%, #291a17 45%, #0e0c0c 80%); transition: border-color .25s; }
 .reel .m.play:hover { border-color: var(--red); }
@@ -563,7 +564,6 @@ figure.card { margin: 0; }
 .notes.svc h3 { margin-top: clamp(10px, 2vh, 22px); }
 @media (max-width: 900px) {
   .notes-6 { grid-template-columns: 1fr; }
-  .frame.scroll { aspect-ratio: 16 / 12; }
 }
 @media (max-width: 640px) { .cover .h1 { flex-wrap: wrap; } .client:has(img[src="logo-ehs.png"]) { height: auto; } .client img[src="logo-ehs.png"] { width: 84vw; height: auto; } }
 @media print { .frame.scroll img { transform: none !important; } }
@@ -650,7 +650,7 @@ figure.card { margin: 0; }
     <div class="in">
       <p class="eyebrow" data-r>The work · 01</p>
       <h2 class="h2" data-r style="--d:1">Sites we&rsquo;ve <span class="red">designed.</span></h2>
-      <p class="lede" data-r style="--d:2;margin-top:16px">Hover a page to scroll it.</p>
+      <p class="lede" data-r style="--d:2;margin-top:16px">Full home pages, top to bottom. Scroll to see them all.</p>
       <div class="work">
         <figure class="card" data-r style="--d:3">
           <div class="frame scroll"><img src="work-maple-crest.webp" alt="Maple Crest Landscape website: create, build, enjoy" loading="lazy" width="1000" height="4910"></div>
@@ -697,24 +697,6 @@ figure.card { margin: 0; }
       </div>
     </div>
   </section>
-  <!-- 08 REQUESTS -->
-  <section class="slide" data-title="What fits" aria-label="What fits in one request">
-    <div class="in">
-      <p class="eyebrow" data-r>How requests work</p>
-      <h2 class="h2" data-r style="--d:1">What fits in <span class="red">one request.</span></h2>
-      <div class="ledger">
-        <div class="row" data-r style="--d:2"><span class="n">01</span><span class="what">Video<small>Optimized for performance</small></span><span class="amt">5–7</span></div>
-        <div class="row" data-r style="--d:3"><span class="n">02</span><span class="what">Static ads<small>A full batch of sizes and variations</small></span><span class="amt">20–30</span></div>
-        <div class="row" data-r style="--d:4"><span class="n">03</span><span class="what">Email<small>A welcome flow or campaign set</small></span><span class="amt">4–5</span></div>
-        <div class="row" data-r style="--d:5"><span class="n">04</span><span class="what">Web<small>Designed top to bottom</small></span><span class="amt">1 page</span></div>
-      </div>
-      <ul class="below" data-r style="--d:6">
-        <li>Back in 24–48 hours</li>
-        <li>Unlimited revisions</li>
-        <li>Mix and match week to week</li>
-      </ul>
-    </div>
-  </section>
   <!-- PLANS -->
   <section class="slide tight" data-title="Plans" aria-label="Plans and pricing">
     <div class="in">
@@ -741,6 +723,24 @@ figure.card { margin: 0; }
         </article>
       </div>
       <ul class="below" data-r style="--d:5"><li>Every plan: a dedicated Creative Director, a live Slack channel and source files</li><li>Pause or cancel anytime</li></ul>
+    </div>
+  </section>
+  <!-- 08 REQUESTS -->
+  <section class="slide" data-title="What fits" aria-label="What fits in one request">
+    <div class="in">
+      <p class="eyebrow" data-r>How requests work</p>
+      <h2 class="h2" data-r style="--d:1">What fits in <span class="red">one request.</span></h2>
+      <div class="ledger">
+        <div class="row" data-r style="--d:2"><span class="n">01</span><span class="what">Video<small>Optimized for performance</small></span><span class="amt">5–7</span></div>
+        <div class="row" data-r style="--d:3"><span class="n">02</span><span class="what">Static ads<small>A full batch of sizes and variations</small></span><span class="amt">20–30</span></div>
+        <div class="row" data-r style="--d:4"><span class="n">03</span><span class="what">Email<small>A welcome flow or campaign set</small></span><span class="amt">4–5</span></div>
+        <div class="row" data-r style="--d:5"><span class="n">04</span><span class="what">Web<small>Designed top to bottom</small></span><span class="amt">1 page</span></div>
+      </div>
+      <ul class="below" data-r style="--d:6">
+        <li>Back in 24–48 hours</li>
+        <li>Unlimited revisions</li>
+        <li>Mix and match week to week</li>
+      </ul>
     </div>
   </section>
   <!-- TESTIMONIALS -->
