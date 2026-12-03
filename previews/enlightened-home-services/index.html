@@ -446,7 +446,7 @@ ol, ul { padding: 0; list-style: none; }
 .reel { display: grid; gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(22px, 4vh, 40px); }
 .reel.statics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .reel.videos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.reel.ai { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.reel.ai { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr); }
 .reel figure { min-width: 0; }
 .reel .m { position: relative; overflow: hidden; border: 1px solid var(--rule); background: #0b0b0b; aspect-ratio: var(--ar, 9 / 16); }
 .reel img, .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -455,7 +455,7 @@ ol, ul { padding: 0; list-style: none; }
 @media (min-width: 901px) {
   .reel.statics { max-width: min(100%, calc((100vh - var(--bar) - 330px) * 3.2 + 42px)); }
   .reel.videos { max-width: min(100%, calc((100vh - var(--bar) - 330px) * 3.375 + 70px)); }
-  .reel.ai { max-width: min(100%, calc((100vh - var(--bar) - 300px) * 2.25 + 42px)); }
+  .reel.ai { max-width: min(100%, calc((100vh - var(--bar) - 300px) * 2.53 + 42px)); }
 }
 .work-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
 .work-split .reel { margin-top: 0; }
@@ -511,6 +511,7 @@ ol, ul { padding: 0; list-style: none; }
   .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quad { grid-template-columns: 1fr; }
   .reel.statics, .reel.ai { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reel.ai .stack { grid-column: 1 / -1; }
   .reel.videos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .work-split, .quotes, .plans { grid-template-columns: 1fr; }
   .work-split .reel { margin-top: 8px; }
@@ -553,7 +554,8 @@ figure.card { margin: 0; }
 .slide[data-title="Websites"] { justify-content: flex-start; }
 .slide[data-title="Websites"] .work { align-items: start; }
 .card-meta .go { color: var(--red-text); }
-.reel .m.wide { background: #0b0b0b; }
+.reel .m.wide { --ar: 16 / 9; }
+.reel.ai .stack { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(8px, 1.1vw, 14px); min-width: 0; }
 .reel .m.wide video { object-fit: contain; }
 .reel .snd { position: absolute; z-index: 2; left: 8px; bottom: 8px; padding: 6px 9px; background: #0b0b0bcc; border: 1px solid var(--rule); font: 500 9px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-78); transition: background-color .25s, color .25s; }
 .reel .snd:hover, .reel .snd.on { background: var(--red); border-color: var(--red); color: var(--ivory); }
@@ -668,7 +670,10 @@ figure.card { margin: 0; }
         <figure data-r style="--d:2"><div class="m"><video data-src="video-shugarmans.mp4" poster="video-shugarmans.webp" muted loop playsinline preload="none" aria-label="A bathroom torn out and rebuilt, in a Shugarman&#39;s Bath install ad"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Shugarman&rsquo;s Bath</b><span>Install video ad</span></figcaption></figure>
         <figure data-r style="--d:3"><div class="m"><video data-src="video-daytona.mp4" poster="video-daytona.webp" muted loop playsinline preload="none" aria-label="A Daytona Elevator video ad"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Daytona Elevator</b><span>Video ad</span></figcaption></figure>
         <figure data-r style="--d:4"><div class="m"><video data-src="video-service-ugc.mp4" poster="video-service-ugc.webp" muted loop playsinline preload="none" aria-label="A creator talking to camera in a service business UGC ad"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Service business</b><span>UGC ad</span></figcaption></figure>
-        <figure data-r style="--d:5"><div class="m wide"><video data-src="video-animation.mp4" poster="video-animation.webp" muted loop playsinline preload="none" aria-label="A hand-illustrated animated explainer"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Explainer</b><span>Hand-illustrated animation</span></figcaption></figure>
+        <div class="stack">
+          <figure data-r style="--d:5"><div class="m wide"><video data-src="video-animation.mp4" poster="video-animation.webp" muted loop playsinline preload="none" aria-label="A hand-illustrated animated explainer"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Explainer</b><span>Hand-illustrated animation</span></figcaption></figure>
+          <figure data-r style="--d:6"><div class="m wide"><video data-src="video-brand-story.mp4" poster="video-brand-story.webp" muted loop playsinline preload="none" aria-label="A filmed brand story moving through a warehouse"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Brand story</b><span>Film &amp; editing</span></figcaption></figure>
+        </div>
       </div>
     </div>
   </section>
