@@ -357,69 +357,237 @@ ol, ul { padding: 0; list-style: none; }
   .slide [data-r], .tl-row .span { opacity: 1; transform: none; transition: none; }
 }
 
-/* ---------- Enlightened additions ---------- */
-.cover .h1.h1-long { font-size: clamp(52px, 10.5vw, 168px); }
-.stack + .items { margin-top: 0; }
+/* ================= Creative Ads deck additions ================= */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Cover: red gradient revealed by the cursor ---------- */
+.cover { background: #120f0e; --mx: 50%; --my: 70%; --rr: clamp(260px, 40vw, 640px); }
+.cover .base, .cover .reveal, .cover .reveal-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.cover .base {
+  background:
+    radial-gradient(120% 70% at 50% 120%, #6e211a40, transparent 70%),
+    linear-gradient(180deg, #151515, #120f0e);
+}
+.cover .reveal {
+  /* Same as the Creator Army hero: a red dot grid lights up around the cursor, with a softer trail behind it */
+  --dot-mask: radial-gradient(circle, #000 1.4px, transparent 1.9px); --dot-size: 6px 6px;
+  opacity: .8;
+}
+.cover .reveal::before, .cover .reveal::after {
+  content: ""; position: absolute; inset: 0; background: #f04a3c;
+  -webkit-mask-image: radial-gradient(circle var(--radius, 0px) at var(--x, 50%) var(--y, 50%), #000, #000c 35%, transparent 100%), var(--dot-mask);
+          mask-image: radial-gradient(circle var(--radius, 0px) at var(--x, 50%) var(--y, 50%), #000, #000c 35%, transparent 100%), var(--dot-mask);
+  -webkit-mask-size: auto, var(--dot-size); mask-size: auto, var(--dot-size);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  opacity: var(--glow, 0);
+}
+.cover .reveal::after { --radius: var(--trail-radius); --x: var(--trail-x); --y: var(--trail-y); opacity: calc(var(--glow, 0) * .55); }
+.cover .reveal-glow { display: none; }
+.cover .h1 { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 .14em; }
+.cover .h1 .x { color: var(--parch); opacity: .7; vertical-align: 0; margin: 0 .04em; font-size: .5em; }
+.reely-mark { display: inline-block; height: .8em; color: var(--ivory); }
+.reely-mark svg { display: block; height: 100%; width: auto; }
+.client { display: inline-flex; align-items: center; justify-content: center; height: .8em; }
+.client img { height: 100%; width: auto; max-width: 3.4em; object-fit: contain; }
+.client img.white { filter: brightness(0) invert(1); }
+.client .name { font: inherit; color: var(--ivory); line-height: 1; white-space: nowrap; font-size: var(--nf, 1em); }
+.client-ph { display: inline-flex; align-items: center; justify-content: center; height: .8em; width: 2em; border: 2px dashed rgba(242,232,216,.5); background: #ffffff0a; }
+.client-ph span { font: 500 clamp(11px, 1.05vw, 15px)/1 var(--f-mono); letter-spacing: .2em; color: var(--parch-78); white-space: nowrap; text-transform: uppercase; }
+.prep { margin-top: clamp(18px, 3vh, 30px); font: 500 clamp(12px, 1.1vw, 14px)/1.4 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--parch-78); }
+.prep b { color: var(--ivory); font-weight: 500; }
+.ph { padding: 2px 8px; border: 1px dashed rgba(242,232,216,.5); background: #ffffff08; }
+.cover .chips { border-top-color: rgba(244,241,234,.22); }
+
+/* Setup panel: only with ?setup */
+.setup { position: fixed; z-index: 50; left: var(--pad-x); bottom: calc(clamp(16px, 3.5vh, 32px) + env(safe-area-inset-bottom)); width: min(360px, calc(100vw - 2 * var(--pad-x))); padding: 18px; border: 1px solid var(--rule); background: #0b0b0bf2; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.setup[hidden] { display: none; }
+.setup .mono { color: var(--red-text); margin-bottom: 12px; }
+.setup label { display: block; margin-top: 10px; font: 500 10px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--parch-55); }
+.setup input[type=text], .setup input[type=url] { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--rule); background: #151515; color: var(--ivory); font: 400 14px/1.2 var(--f-body); }
+.setup .row { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--parch-78); }
+.setup .acts { display: flex; gap: 8px; margin-top: 14px; }
+.setup .acts button { flex: 1; height: 40px; border: 1px solid var(--rule); font: 500 10px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; }
+.setup .acts .go { background: var(--red); border-color: var(--red); }
+.setup .out { margin-top: 10px; font: 400 11px/1.4 var(--f-mono); color: var(--parch-55); word-break: break-all; }
+
+/* ---------- Brands ---------- */
+.brandgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: clamp(24px, 4.5vh, 48px); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.brandgrid li { display: grid; place-items: center; height: clamp(72px, 11vh, 112px); padding: 0 16px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.brandgrid img { width: auto; height: auto; max-height: clamp(22px, 3.4vh, 34px); max-width: min(var(--w, 140px), 100%); filter: brightness(0) invert(.93); opacity: .82; transition: opacity .3s; }
+.brandgrid li:hover img { opacity: 1; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(18px, 3vh, 30px); }
+.stats div { padding-top: 14px; border-top: 3px solid var(--red); }
+.stats b { display: block; font: 400 clamp(40px, 4.6vw, 68px)/1 var(--f-anton); color: var(--ivory); }
+.stats b small { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; color: var(--parch-55); margin-right: 8px; vertical-align: .9em; text-transform: uppercase; }
+.stats span { display: block; margin-top: 8px; font: 500 11px/1.4 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-78); }
+.foot { margin-top: clamp(12px, 2vh, 18px); }
+
+/* ---------- Problem ---------- */
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(28px, 5vh, 52px); }
+.four li { position: relative; padding: clamp(18px, 2.2vw, 28px); border-top: 3px solid var(--parch-16); background: linear-gradient(180deg, #1c1a19, #121111); }
+.four li.fix { border-top-color: var(--red); background: linear-gradient(160deg, #2a1916 0%, #1a1312 45%, #0e0c0c 100%); }
+.four .mono { color: var(--parch-55); }
+.four li.fix .mono { color: var(--red-text); }
+.four h3 { margin-top: clamp(24px, 5vh, 56px); font: 400 clamp(26px, 2.6vw, 38px)/.98 var(--f-anton); text-transform: uppercase; }
+.four h3 em { font-style: normal; color: var(--red); }
+.four p { margin-top: 12px; color: var(--parch-55); font-size: clamp(14px, 1.15vw, 16px); }
+.four .meter { display: flex; gap: 3px; margin-top: 18px; }
+.four .meter i { flex: 1; height: 6px; background: var(--parch-16); }
+.four .meter i.on { background: var(--red); }
+
+/* ---------- Service tiles ---------- */
+.quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
+.quad .tile { min-height: clamp(150px, 22vh, 220px); }
+.tile h3 em { font-style: normal; color: var(--red); }
+.formats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(18px, 3vh, 28px); }
+.formats span { padding: 8px 12px; border: 1px solid var(--rule); background: #ffffff08; font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-78); }
+
+/* ---------- Work ---------- */
+.reel { display: grid; gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(22px, 4vh, 40px); }
+.reel.statics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.reel.videos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.reel.ai { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.reel figure { min-width: 0; }
+.reel .m { position: relative; overflow: hidden; border: 1px solid var(--rule); background: #0b0b0b; aspect-ratio: var(--ar, 9 / 16); }
+.reel img, .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel figcaption { display: flex; justify-content: space-between; gap: 8px; padding-top: 10px; font: 500 10px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); }
+.reel figcaption b { color: var(--parch); font-weight: 500; }
+@media (min-width: 901px) {
+  .reel.statics { max-width: min(100%, calc((100vh - var(--bar) - 330px) * 3.2 + 42px)); }
+  .reel.videos { max-width: min(100%, calc((100vh - var(--bar) - 330px) * 3.375 + 70px)); }
+  .reel.ai { max-width: min(100%, calc((100vh - var(--bar) - 300px) * 2.25 + 42px)); }
+}
+.work-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.work-split .reel { margin-top: 0; }
+
+/* ---------- Includes table ---------- */
+.cmp { margin-top: clamp(18px, 3vh, 36px); border-top: 1px solid var(--rule); }
+.cmp-head, .cmp-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; }
+.cmp-head { padding: 12px 0; font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); }
+.cmp-head .us { color: var(--red-text); }
+.cmp-row { padding: clamp(6px, 1vh, 11px) 0; border-top: 1px solid var(--rule); font-size: clamp(14px, 1.2vw, 17px); }
+.cmp-row .g { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--red-text); }
+.cmp-row .was { color: var(--parch-55); text-decoration: line-through; text-decoration-color: #e2382b99; }
+.cmp-row .is { display: flex; gap: 10px; align-items: center; color: var(--ivory); }
+.cmp-row .is svg { width: 15px; height: 15px; color: var(--red); flex: none; }
+.cmp-row.first-of-group { border-top-color: rgba(244,241,234,.32); }
+
+/* ---------- Testimonials ---------- */
+.quotes { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(24px, 4.5vh, 48px); }
+.qt { position: relative; padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--rule); background: linear-gradient(170deg, #1e1c1b, #0d0c0c); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+.qt.big { background: linear-gradient(160deg, #2a1916 0%, #1a1312 45%, #0e0c0c 100%); border-color: #e2382b55; }
+.qt blockquote { margin: 0; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.45; color: var(--parch); }
+.qt.big blockquote { font: 400 clamp(28px, 2.8vw, 44px)/1.04 var(--f-anton); text-transform: uppercase; color: var(--ivory); }
+.qt .stars { display: flex; gap: 4px; color: var(--red); }
+.qt .stars svg { width: 14px; height: 14px; }
+.qt figcaption { font: 500 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--parch-55); }
+.qt figcaption b { color: var(--ivory); font-weight: 500; }
+.qcol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+.qcol .qt:first-child { grid-column: 1 / -1; }
+
+/* ---------- Pricing ---------- */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(18px, 3vh, 32px); }
+.plans .plat { padding: clamp(16px, 2vw, 28px) clamp(18px, 2.2vw, 30px); display: flex; flex-direction: column; }
+.plans .plat h3 { margin-top: clamp(10px, 1.8vh, 20px); font-size: clamp(34px, 3.4vw, 52px); }
+.plans .desc { margin-top: 6px; color: var(--parch-55); font-size: clamp(13px, 1.05vw, 15px); }
+.plans .amt { margin-top: 10px; font: 400 clamp(32px, 3vw, 46px)/1 var(--f-anton); color: var(--red); }
+.plans .amt small { font: 500 12px/1 var(--f-mono); letter-spacing: .14em; color: var(--parch-55); margin-left: 4px; }
+.plans .how { display: flex; gap: 20px; margin-top: 12px; padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.plans .how div { font: 500 10px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); }
+.plans .how b { display: block; margin-bottom: 4px; font: 400 26px/1 var(--f-anton); color: var(--ivory); letter-spacing: 0; }
+.plans .checks { margin-top: 6px; }
+.plans .checks li { font-size: clamp(13px, 1.05vw, 15px); padding: clamp(3px, .6vh, 6px) 0; }
+.plans .goal { margin-top: 14px; color: var(--parch-55); font-size: clamp(13px, 1.05vw, 15px); }
+.plans .led { display: flex; gap: 3px; margin-top: 14px; }
+.plans .led i { flex: 1; height: 5px; background: var(--parch-16); }
+.plans .led i.on { background: var(--red); box-shadow: 0 0 8px #e2382b80; }
+.slide.tight > .in { max-width: 1280px; }
+.slide.tight { padding-top: calc(var(--bar) + clamp(20px, 4vh, 48px)); padding-bottom: calc(clamp(88px, 12vh, 112px) + env(safe-area-inset-bottom)); }
+.slide.tight .h2 { font-size: clamp(40px, 5vw, 72px); }
+.slide.tight .below { margin-top: clamp(12px, 2vh, 20px); }
+
+@media (max-width: 900px) {
+  .brandgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quad { grid-template-columns: 1fr; }
+  .reel.statics, .reel.ai { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reel.videos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .work-split, .quotes, .plans { grid-template-columns: 1fr; }
+  .work-split .reel { margin-top: 8px; }
+}
+@media (max-width: 640px) {
+  .cover .h1 { flex-direction: column; }
+  .cover .h1 .x { display: block; margin: .06em 0; }
+  .client-ph { width: 3.2em; }
+  .brandgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brandgrid li { height: 72px; }
+  .stats { grid-template-columns: 1fr; }
+  .four { grid-template-columns: 1fr; }
+  .four h3 { margin-top: 18px; }
+  .reel.videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qcol { grid-template-columns: 1fr; }
+  .cmp-head { display: none; }
+  .cmp-row { grid-template-columns: 1fr; gap: 4px; }
+  .cmp-row .g:empty { display: none; }
+  .setup { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover .reveal { display: none; }
+  .cover .reveal-glow { display: none; }
+}
+@media print {
+  .setup { display: none !important; }
+  .cover .reveal { display: none; }
+}
+
+/* ---------- Enlightened Home Services additions ---------- */
+.client img[src="logo-ehs.png"] { max-width: 5.2em; height: 100%; }
 .notes-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .notes-6 h3 { margin-top: clamp(16px, 3vh, 32px); font-size: clamp(24px, 2.4vw, 34px); }
-.notes h3.q { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.05; }
 .lede + .work, .lede + .reel { margin-top: clamp(20px, 3.5vh, 36px); }
 figure.card { margin: 0; }
 .frame.scroll { aspect-ratio: 4 / 5; }
 .frame.scroll img { height: auto; min-height: calc(100% - 22px); object-fit: initial; transform: translateY(0); transition: transform 6s cubic-bezier(.45,.05,.35,1); }
 .card:hover .frame.scroll img, .card:focus-within .frame.scroll img { transform: translateY(calc(-100% + var(--fh, 360px) - 22px)); }
 .card-meta .go { color: var(--red-text); }
-.reel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(28px, 5vh, 52px); max-width: min(100%, calc((100vh - var(--bar) - 330px) * 2.25 + 60px)); }
-.reel.statics { max-width: min(100%, calc((100vh - var(--bar) - 360px) * 3.2 + 60px)); }
-.reel figure { margin: 0; }
-.reel .m { position: relative; aspect-ratio: 9 / 16; border: 1px solid var(--rule); background: radial-gradient(ellipse at 50% 120%, #6e211a 0%, #291a17 45%, #0e0c0c 80%); overflow: hidden; }
-.reel.statics .m { aspect-ratio: 4 / 5; }
-.reel .m img, .reel .m iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
-.reel .m.play { display: flex; flex-direction: column; justify-content: space-between; padding: 16px; text-decoration: none; color: var(--ivory); transition: border-color .25s; }
+.reel .m.play { display: flex; flex-direction: column; justify-content: space-between; padding: 16px; text-decoration: none; color: var(--ivory); background: radial-gradient(ellipse at 50% 120%, #6e211a 0%, #291a17 45%, #0e0c0c 80%); transition: border-color .25s; }
 .reel .m.play:hover { border-color: var(--red); }
 .reel .pl { width: 56px; height: 56px; display: grid; place-items: center; background: var(--dock); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); margin: auto; transition: transform .4s var(--ease); }
 .reel .m.play:hover .pl { transform: scale(1.1); }
 .reel .pl svg { width: 24px; height: 24px; }
 .reel .pt { font: 400 clamp(20px, 1.8vw, 28px)/1 var(--f-anton); text-transform: uppercase; }
 .reel .pw { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); margin-top: 8px; }
-.reel figcaption { display: flex; justify-content: space-between; gap: 10px; padding-top: 12px; font: 500 11px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); }
-.reel figcaption b { color: var(--ivory); font-weight: 500; }
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(28px, 5vh, 52px); }
-.plans .plat h3 { display: none; }
-.plan-price { margin-top: clamp(22px, 4vh, 44px); font: 400 clamp(48px, 5.2vw, 80px)/.9 var(--f-anton); color: var(--ivory); }
-.plat.a .plan-price { color: var(--red); }
-.plan-price small { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; color: var(--parch-55); margin-left: 6px; }
-.plan-price .from { display: block; margin-bottom: 8px; font: 500 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--parch-55); }
 @media (max-width: 900px) {
-  .notes-6, .plans { grid-template-columns: 1fr; }
-  .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
-  .reel.statics { max-width: none; }
+  .notes-6 { grid-template-columns: 1fr; }
   .frame.scroll { aspect-ratio: 16 / 12; }
 }
-@media print {
-  .frame.scroll img { transform: none !important; }
-}
+@media (max-width: 640px) { .client img[src="logo-ehs.png"] { max-width: 88vw; height: auto; } .client:has(img[src="logo-ehs.png"]) { height: auto; } }
+@media print { .frame.scroll img { transform: none !important; } }
 </style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 
 <header class="bar">
-  <a class="logo" href="https://reely.studio/" target="_blank" rel="noopener" aria-label="Reely Studio"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 36" fill="none"><path d="M117.52 0H132.246L136.236 9.35811H136.616C137.218 7.52132 137.614 6.39708 137.804 5.98539L140.369 0H155L142.744 20.3788V35.8173H130.013V20.3788L117.52 0Z" fill="currentColor"/><path d="M95.2381 35.8173V0H108.254V24.3216H119.18V35.8173H95.2381Z" fill="currentColor"/><path d="M65.4051 35.8173V0H89.4892V9.78564H78.516V13.2059H88.5391V22.5165H78.516V26.0317H89.8692V35.8173H65.4051Z" fill="currentColor"/><path d="M35.7621 35.8173V0H59.8461V9.78564H48.8729V13.2059H58.8961V22.5165H48.8729V26.0317H60.2262V35.8173H35.7621Z" fill="currentColor"/><path d="M0 35.8173V0H15.7235C20.1255 0 23.704 1.0134 26.4592 3.04019C29.2461 5.06699 30.6395 8.2022 30.6395 12.4458C30.6395 15.0743 30.1011 17.0853 29.0244 18.4787C27.9793 19.8405 26.2059 20.933 23.704 21.7564V22.0414C24.7491 22.8648 25.4775 23.5774 25.8892 24.1791L33.6797 35.8173H18.6687L12.9683 24.3216H12.7308V35.8173H0ZM12.7308 9.78564V15.866H13.6334C14.9635 15.866 16.0085 15.676 16.7686 15.296C17.5286 14.8843 17.9087 14.0767 17.9087 12.8733C17.9087 11.6066 17.5445 10.7832 16.8161 10.4032C16.0877 9.99148 15.0585 9.78564 13.7284 9.78564H12.7308Z" fill="currentColor"/></svg></a>
-  <p class="bar-title">Enlightened Home Services <b>×</b> Reely Studio · Proposal</p>
-  <p class="count" aria-live="polite"><b id="cur">01</b> / <span id="tot">11</span></p>
+  <a class="logo" href="https://reely.studio/" target="_blank" rel="noopener" aria-label="Reely Studio"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 36" fill="none"><path d="M117.52 0H132.246L136.236 9.35811H136.616C137.218 7.52132 137.614 6.39708 137.804 5.98539L140.369 0H155L142.744 20.3788V35.8173H130.013V20.3788L117.52 0Z" fill="currentColor"/><path d="M95.2381 35.8173V0H108.254V24.3216H119.18V35.8173H95.2381Z" fill="currentColor"/><path d="M65.4051 35.8173V0H89.4892V9.78564H78.516V13.2059H88.5391V22.5165H78.516V26.0317H89.8692V35.8173H65.4051Z" fill="currentColor"/><path d="M35.7621 35.8173V0H59.8461V9.78564H48.8729V13.2059H58.8961V22.5165H48.8729V26.0317H60.2262V35.8173H35.7621Z" fill="currentColor"/><path d="M0 35.8173V0H15.7235C20.1255 0 23.704 1.0134 26.4592 3.04019C29.2461 5.06699 30.6395 8.2022 30.6395 12.4458C30.6395 15.0743 30.1011 17.0853 29.0244 18.4787C27.9793 19.8405 26.2059 20.933 23.704 21.7564V22.0414C24.7491 22.8648 25.4775 23.5774 25.8892 24.1791L33.6797 35.8173H18.6687L12.9683 24.3216H12.7308V35.8173H0ZM12.7308 9.78564V15.866H13.6334C14.9635 15.866 16.0085 15.676 16.7686 15.296C17.5286 14.8843 17.9087 14.0767 17.9087 12.8733C17.9087 11.6066 17.5445 10.7832 16.8161 10.4032C16.0877 9.99148 15.0585 9.78564 13.7284 9.78564H12.7308Z" fill="currentColor"/></svg></a>
+  <p class="bar-title"><span data-f="client-bar">Client</span> <b>×</b> Reely Studio · Proposal</p>
+  <p class="count" aria-live="polite"><b id="cur">01</b> / <span id="tot">10</span></p>
 </header>
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 
 <main class="deck" id="deck">
 
   <!-- 01 COVER -->
-  <section class="slide cover glow" data-title="Cover" aria-label="Cover">
+  <section class="slide cover" data-title="Cover" aria-label="Cover" id="cover">
+    <div class="base" aria-hidden="true"></div>
+    <div class="reveal" aria-hidden="true"></div>
+    <div class="reveal-glow" aria-hidden="true"></div>
     <div class="in">
-      <p class="eyebrow" data-r>Prepared for Enlightened Home Services</p>
-      <h1 class="h1 h1-long" data-r style="--d:1">Enlightened<span class="x">×</span>Reely</h1>
-      <p class="lede" data-r style="--d:2">Your own creative department for heating, cooling and water. A new website, video ads and static ads that make Ontario homeowners call you first.</p>
-      <ul class="chips" data-r style="--d:3">
+      <p class="eyebrow" data-r>Proposal · Web, video &amp; ads</p>
+      <h1 class="h1" data-r style="--d:1"><span class="client" id="client-slot"><img src="logo-ehs.png" alt="Enlightened Home Services"></span><span class="x" aria-hidden="true">×</span><span class="sr-only">Reely</span><span class="reely-mark" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 36" fill="none"><path d="M117.52 0H132.246L136.236 9.35811H136.616C137.218 7.52132 137.614 6.39708 137.804 5.98539L140.369 0H155L142.744 20.3788V35.8173H130.013V20.3788L117.52 0Z" fill="currentColor"/><path d="M95.2381 35.8173V0H108.254V24.3216H119.18V35.8173H95.2381Z" fill="currentColor"/><path d="M65.4051 35.8173V0H89.4892V9.78564H78.516V13.2059H88.5391V22.5165H78.516V26.0317H89.8692V35.8173H65.4051Z" fill="currentColor"/><path d="M35.7621 35.8173V0H59.8461V9.78564H48.8729V13.2059H58.8961V22.5165H48.8729V26.0317H60.2262V35.8173H35.7621Z" fill="currentColor"/><path d="M0 35.8173V0H15.7235C20.1255 0 23.704 1.0134 26.4592 3.04019C29.2461 5.06699 30.6395 8.2022 30.6395 12.4458C30.6395 15.0743 30.1011 17.0853 29.0244 18.4787C27.9793 19.8405 26.2059 20.933 23.704 21.7564V22.0414C24.7491 22.8648 25.4775 23.5774 25.8892 24.1791L33.6797 35.8173H18.6687L12.9683 24.3216H12.7308V35.8173H0ZM12.7308 9.78564V15.866H13.6334C14.9635 15.866 16.0085 15.676 16.7686 15.296C17.5286 14.8843 17.9087 14.0767 17.9087 12.8733C17.9087 11.6066 17.5445 10.7832 16.8161 10.4032C16.0877 9.99148 15.0585 9.78564 13.7284 9.78564H12.7308Z" fill="currentColor"/></svg></span></h1>
+      <p class="prep" data-r style="--d:2">Prepared for: <b data-f="for">The Enlightened Home Services team</b></p>
+      <p class="lede" data-r style="--d:3">Your own creative department for heating, cooling and water. A new website, video ads and static ads that make Ontario homeowners call you first.</p>
+      <ul class="chips" data-r style="--d:4">
         <li><b>24–48 hr</b>&nbsp;turnaround</li>
         <li><b>1</b>&nbsp;dedicated Creative Director</li>
         <li><b>Pause</b>&nbsp;anytime</li>
@@ -442,7 +610,6 @@ figure.card { margin: 0; }
       </ol>
     </div>
   </section>
-
   <!-- 03 WHY REELY -->
   <section class="slide" data-title="Why Reely" aria-label="Why Reely">
     <div class="in">
@@ -456,7 +623,6 @@ figure.card { margin: 0; }
       </ul>
     </div>
   </section>
-
   <!-- 04 WHAT WE'D MAKE -->
   <section class="slide" data-title="What we'd make" aria-label="What we'd make for you">
     <div class="in">
@@ -472,11 +638,10 @@ figure.card { margin: 0; }
       </ul>
     </div>
   </section>
-
   <!-- 05 WEBSITES -->
   <section class="slide" data-title="Websites" aria-label="Websites we've designed">
     <div class="in">
-      <p class="eyebrow" data-r>Selected work · Web</p>
+      <p class="eyebrow" data-r>The work · 01</p>
       <h2 class="h2" data-r style="--d:1">Sites we&rsquo;ve <span class="red">designed.</span></h2>
       <p class="lede" data-r style="--d:2;margin-top:16px">Hover a page to scroll it.</p>
       <div class="work">
@@ -498,13 +663,12 @@ figure.card { margin: 0; }
       </div>
     </div>
   </section>
-
   <!-- 06 VIDEO ADS -->
   <section class="slide" data-title="Video ads" aria-label="Video ads we've made">
     <div class="in">
-      <p class="eyebrow" data-r>Selected work · Video</p>
+      <p class="eyebrow" data-r>The work · 02</p>
       <h2 class="h2" data-r style="--d:1">Video ads that <span class="red">book jobs.</span></h2>
-      <div class="reel">
+      <div class="reel ai">
         <figure data-r style="--d:2"><a class="m play" href="https://drive.google.com/file/d/1ZlAfHy3WM_eI351abnXDrtPxQmPuIXE6/view" target="_blank" rel="noopener" aria-label="Watch Shugarman's Bath video ad (opens in a new tab)"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pt">Shugarman's Bath video ad</span><span class="pw">Watch ↗</span></a><figcaption><b>Shugarman&rsquo;s Bath</b><span>Install video ad</span></figcaption></figure>
         <figure data-r style="--d:3"><a class="m play" href="https://drive.google.com/file/d/1XM-qNShlpJQ0JwhPPvboCN3HLN9K6JnO/view" target="_blank" rel="noopener" aria-label="Watch Daytona Elevator video ad (opens in a new tab)"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pt">Daytona Elevator video ad</span><span class="pw">Watch ↗</span></a><figcaption><b>Daytona Elevator</b><span>Video ad</span></figcaption></figure>
         <figure data-r style="--d:4"><a class="m play" href="https://drive.google.com/file/d/1bJXpURlEWynh0OShKDqyK1z3z7p5V9q7/view" target="_blank" rel="noopener" aria-label="Watch Service business UGC ad (opens in a new tab)"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pt">Service business UGC ad</span><span class="pw">Watch ↗</span></a><figcaption><b>Service business</b><span>UGC ad</span></figcaption></figure>
@@ -512,22 +676,20 @@ figure.card { margin: 0; }
       </div>
     </div>
   </section>
-
   <!-- 07 STATIC ADS -->
   <section class="slide" data-title="Static ads" aria-label="Static ads we've made">
     <div class="in">
-      <p class="eyebrow" data-r>Selected work · Static</p>
+      <p class="eyebrow" data-r>The work · 03</p>
       <h2 class="h2" data-r style="--d:1">Static ads that <span class="red">start conversations.</span></h2>
       <p class="lede" data-r style="--d:2;margin-top:16px">A service business campaign for Ready Set Collect, built to drive consultations. One request gets you 20 to 30 of these.</p>
       <div class="reel statics">
-        <figure data-r style="--d:3"><div class="m"><img src="static-cash-flow.webp" alt="Ready Set Collect static ad: see cash flow improve in 30 to 45 days" loading="lazy" width="720" height="900"></div><figcaption><b>Ready Set Collect</b><span>Offer</span></figcaption></figure>
-        <figure data-r style="--d:4"><div class="m"><img src="static-turnaround.webp" alt="Ready Set Collect static ad: they were about to close, we saved them" loading="lazy" width="720" height="900"></div><figcaption><b>Ready Set Collect</b><span>Testimonial</span></figcaption></figure>
-        <figure data-r style="--d:5"><div class="m"><img src="static-untrained.webp" alt="Ready Set Collect static ad: your collectors aren't lazy, they're untrained" loading="lazy" width="720" height="900"></div><figcaption><b>Ready Set Collect</b><span>Problem / solution</span></figcaption></figure>
-        <figure data-r style="--d:6"><div class="m"><img src="static-collectors.webp" alt="Ready Set Collect static ad: you train your salespeople, why not your collectors" loading="lazy" width="720" height="900"></div><figcaption><b>Ready Set Collect</b><span>Before / after</span></figcaption></figure>
+        <figure data-r style="--d:3"><div class="m" style="--ar:4/5"><img src="static-cash-flow.webp" alt="Ready Set Collect static ad: see cash flow improve in 30 to 45 days" loading="lazy" width="720" height="900"></div><figcaption><b>Ready Set Collect</b><span>Offer</span></figcaption></figure>
+        <figure data-r style="--d:4"><div class="m" style="--ar:4/5"><img src="static-turnaround.webp" alt="Ready Set Collect static ad: they were about to close, we saved them" loading="lazy" width="720" height="900"></div><figcaption><b>Ready Set Collect</b><span>Testimonial</span></figcaption></figure>
+        <figure data-r style="--d:5"><div class="m" style="--ar:4/5"><img src="static-untrained.webp" alt="Ready Set Collect static ad: your collectors aren't lazy, they're untrained" loading="lazy" width="720" height="900"></div><figcaption><b>Ready Set Collect</b><span>Problem / solution</span></figcaption></figure>
+        <figure data-r style="--d:6"><div class="m" style="--ar:4/5"><img src="static-collectors.webp" alt="Ready Set Collect static ad: you train your salespeople, why not your collectors" loading="lazy" width="720" height="900"></div><figcaption><b>Ready Set Collect</b><span>Before / after</span></figcaption></figure>
       </div>
     </div>
   </section>
-
   <!-- 08 REQUESTS -->
   <section class="slide" data-title="What fits" aria-label="What fits in one request">
     <div class="in">
@@ -546,64 +708,49 @@ figure.card { margin: 0; }
       </ul>
     </div>
   </section>
-
-  <!-- 09 PLANS -->
-  <section class="slide" data-title="Plans" aria-label="Plans">
+  <!-- PLANS -->
+  <section class="slide tight" data-title="Plans" aria-label="Plans and pricing">
     <div class="in">
-      <p class="eyebrow" data-r>Plans</p>
+      <p class="eyebrow" data-r>Plans &amp; pricing</p>
       <h2 class="h2" data-r style="--d:1">Choose <span class="red">your plan.</span></h2>
       <div class="plans">
         <article class="plat" data-r style="--d:2">
-          <div class="plat-top"><span class="mono">Sidekick</span><span class="tag">2 projects / wk</span></div>
-          <p class="plan-price">$2,499<small>/mo</small></p>
-          <ul class="checks">
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Ads &amp; social media</span></li>
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Video editing</span></li>
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Web &amp; email design</span></li>
-          </ul>
+          <div class="plat-top"><span class="mono">Plan 01</span><span class="tag">Start here</span></div>
+          <h3>Sidekick</h3><p class="amt">$2,499<small>/mo</small></p>
+          <div class="how"><div><b>2</b>Projects a week</div><div><b>24–48</b>Hour turnaround</div></div>
+          <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Ads &amp; social media</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Video editing</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Web &amp; email design</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Presentation design</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Custom illustration</span></li></ul>
         </article>
         <article class="plat a" data-r style="--d:3">
-          <div class="plat-top"><span class="mono">Team</span><span class="tag hot">Recommended</span></div>
-          <p class="plan-price"><span class="from">from</span>$3,499<small>/mo</small></p>
-          <ul class="checks">
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>5 projects a week</span></li>
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Everything in Sidekick</span></li>
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Animation &amp; motion graphics</span></li>
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>AI video content</span></li>
-          </ul>
+          <div class="plat-top"><span class="mono">Plan 02</span><span class="tag hot">Recommended</span></div>
+          <h3>Team</h3><p class="amt">$3,499<small>/mo · from</small></p>
+          <div class="how"><div><b>5</b>Projects a week</div><div><b>24–48</b>Hour turnaround</div></div>
+          <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Everything in Sidekick</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Animation &amp; motion graphics</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>AI video content</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Higher volume: website, video and ads in the same month</span></li></ul>
         </article>
         <article class="plat" data-r style="--d:4">
-          <div class="plat-top"><span class="mono">Powerhouse</span><span class="tag">10 projects / wk</span></div>
-          <p class="plan-price"><span class="from">from</span>$5,499<small>/mo</small></p>
-          <ul class="checks">
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Everything in Team</span></li>
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Branding &amp; visual identity</span></li>
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Creative consultation</span></li>
-          </ul>
+          <div class="plat-top"><span class="mono">Plan 03</span><span class="tag">Nothing left out</span></div>
+          <h3>Powerhouse</h3><p class="amt">$5,499<small>/mo · from</small></p>
+          <div class="how"><div><b>10</b>Projects a week</div><div><b>24–48</b>Hour turnaround</div></div>
+          <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Everything in Team</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Branding &amp; visual identity</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Print &amp; packaging design</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Creative consultation</span></li></ul>
         </article>
       </div>
-      <ul class="below" data-r style="--d:5">
-        <li>Dedicated Creative Director</li>
-        <li>Live Slack channel</li>
-        <li>Source files included</li>
-        <li>Pause or cancel anytime</li>
-      </ul>
+      <ul class="below" data-r style="--d:5"><li>Every plan: a dedicated Creative Director, a live Slack channel and source files</li><li>Pause or cancel anytime</li></ul>
     </div>
   </section>
-
-  <!-- 10 CLIENTS SAY -->
-  <section class="slide" data-title="Clients" aria-label="What clients say">
+  <!-- TESTIMONIALS -->
+  <section class="slide" data-title="Testimonials" aria-label="What clients say">
     <div class="in">
       <p class="eyebrow" data-r>What clients say</p>
-      <h2 class="h2" data-r style="--d:1">Partners, <span class="red">not vendors.</span></h2>
-      <ul class="notes">
-        <li data-r style="--d:2"><p class="mono">Clark Builders</p><h3 class="q">&ldquo;They did a great job consulting and editing for our video project.&rdquo;</h3><p>We are very happy with the results.</p></li>
-        <li data-r style="--d:3"><p class="mono">Perrill</p><h3 class="q">&ldquo;We&rsquo;ve enjoyed working with Reely more than any other design partner.&rdquo;</h3><p>Our team has been very impressed.</p></li>
-        <li data-r style="--d:4"><p class="mono">Nonstop</p><h3 class="q">&ldquo;We&rsquo;ve been working with Reely for years.&rdquo;</h3><p>They still go above and beyond.</p></li>
-      </ul>
+      <h2 class="h2" data-r style="--d:1">Don&rsquo;t take <span class="red">our word for it.</span></h2>
+      <div class="quotes">
+        <figure class="qt big" data-r style="--d:2"><div class="stars" aria-label="5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.645 6.359 6.866.551-5.231 4.481 1.598 6.7L10 14.5l-5.878 3.59 1.598-6.7L.49 6.91l6.865-.551z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.645 6.359 6.866.551-5.231 4.481 1.598 6.7L10 14.5l-5.878 3.59 1.598-6.7L.49 6.91l6.865-.551z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.645 6.359 6.866.551-5.231 4.481 1.598 6.7L10 14.5l-5.878 3.59 1.598-6.7L.49 6.91l6.865-.551z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.645 6.359 6.866.551-5.231 4.481 1.598 6.7L10 14.5l-5.878 3.59 1.598-6.7L.49 6.91l6.865-.551z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.645 6.359 6.866.551-5.231 4.481 1.598 6.7L10 14.5l-5.878 3.59 1.598-6.7L.49 6.91l6.865-.551z"/></svg></div><blockquote>&ldquo;They did a great job consulting and editing for our video project. We are very happy with the results!&rdquo;</blockquote><figcaption><b>Clark Builders</b></figcaption></figure>
+        <div class="qcol">
+          <figure class="qt" data-r style="--d:3"><div class="stars" aria-label="5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.645 6.359 6.866.551-5.231 4.481 1.598 6.7L10 14.5l-5.878 3.59 1.598-6.7L.49 6.91l6.865-.551z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.645 6.359 6.866.551-5.231 4.481 1.598 6.7L10 14.5l-5.878 3.59 1.598-6.7L.49 6.91l6.865-.551z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.645 6.359 6.866.551-5.231 4.481 1.598 6.7L10 14.5l-5.878 3.59 1.598-6.7L.49 6.91l6.865-.551z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.645 6.359 6.866.551-5.231 4.481 1.598 6.7L10 14.5l-5.878 3.59 1.598-6.7L.49 6.91l6.865-.551z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.645 6.359 6.866.551-5.231 4.481 1.598 6.7L10 14.5l-5.878 3.59 1.598-6.7L.49 6.91l6.865-.551z"/></svg></div><blockquote>&ldquo;Our team has been very impressed! We&rsquo;ve enjoyed working with Reely much more than any other design partners.&rdquo;</blockquote><figcaption><b>Perrill</b></figcaption></figure>
+          <figure class="qt" data-r style="--d:4"><blockquote>&ldquo;We&rsquo;ve been working with Reely for years. They still go above and beyond.&rdquo;</blockquote><figcaption><b>Nonstop</b></figcaption></figure>
+          <figure class="qt" data-r style="--d:5"><blockquote>&ldquo;Looking forward to our deepening partnership this year.&rdquo;</blockquote><figcaption><b>People Finders</b></figcaption></figure>
+        </div>
+      </div>
     </div>
   </section>
-
   <!-- 11 CLOSE -->
   <section class="slide close glow" data-title="Next steps" aria-label="Next steps">
     <div class="in">
@@ -616,11 +763,22 @@ figure.card { margin: 0; }
       </ol>
       <div class="ctas" data-r style="--d:3">
         <a class="btn btn-red" href="https://cal.com/micah-hancock/30-min-meeting-reely" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-        <a class="btn" href="mailto:micah@reely.studio?subject=Enlightened%20Home%20Services%20%C3%97%20Reely">Email Micah</a>
+        <a class="btn" id="mail" href="mailto:micah@reely.studio?subject=Enlightened%20Home%20Services%20%C3%97%20Reely">Email Micah</a>
       </div>
     </div>
   </section>
+
 </main>
+
+<form class="setup" id="setup" hidden autocomplete="off">
+  <p class="mono">Personalize this deck</p>
+  <label>Client name<input type="text" name="client" placeholder="Acme Co."></label>
+  <label>Client logo URL<input type="url" name="logo" placeholder="https://… .svg or .png"></label>
+  <div class="row"><input type="checkbox" name="white" id="w"><label for="w" style="margin:0">Show logo in white</label></div>
+  <label>Prepared for<input type="text" name="for" placeholder="Jane Smith, Head of Growth"></label>
+  <div class="acts"><button type="button" id="copy" class="go">Copy client link</button><button type="button" id="open">Open</button></div>
+  <p class="out" id="out"></p>
+</form>
 
 <p class="hint" id="hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> to navigate</p>
 <nav class="ctrl" aria-label="Slide controls">
@@ -630,18 +788,122 @@ figure.card { margin: 0; }
 
 <script>
 (() => {
+  const $ = id => document.getElementById(id);
+
+  /* ---------- Personalization from the URL ----------
+     ?client=Acme&for=Jane%20Smith&logo=https://…/logo.svg&white=1
+     Add &setup to show the form that builds the link. */
+  const P = new URLSearchParams(location.search);
+  const val = k => (P.get(k) || '').trim();
+  const D = { client: val('client') || 'Enlightened Home Services', for: val('for') || val('name') || 'The Enlightened Home Services team', logo: P.has('logo') ? val('logo') : 'logo-ehs.png', white: /^(1|true|yes)$/i.test(val('white')) };
+  const TITLE = (D.client || 'Enlightened Home Services') + ' × Reely Proposal';
+
+  let render = function (d) {
+    const slot = $('client-slot');
+    slot.textContent = '';
+    if (d.logo) {
+      const img = new Image();
+      img.src = d.logo; img.alt = d.client || 'Client logo';
+      if (d.white) img.className = 'white';
+      img.onerror = () => { slot.textContent = ''; slot.append(nameOrPh(d)); };
+      slot.append(img);
+    } else slot.append(nameOrPh(d));
+    document.querySelectorAll('[data-f="client-bar"]').forEach(e => e.textContent = d.client || 'Client');
+    const f = document.querySelector('[data-f="for"]');
+    f.textContent = d.for || '[Name]';
+    f.classList.toggle('ph', !d.for);
+    $('mail').href = 'mailto:micah@reely.studio?subject=' + encodeURIComponent((d.client || 'Enlightened Home Services') + ' × Reely');
+  };
+  function nameOrPh(d) {
+    const s = document.createElement('span');
+    if (d.client) { s.className = 'name'; s.textContent = d.client; }
+    else { s.className = 'client-ph'; s.innerHTML = '<span>[ Client logo ]</span>'; }
+    return s;
+  }
+  render(D);
+  // Keep a typed client name on one line with the Reely mark (desktop and tablet).
+  function fit() {
+    const n = document.querySelector('.client .name'); if (!n) return;
+    n.style.setProperty('--nf', '1em');
+    if (innerWidth <= 640) return;
+    const mark = document.querySelector('.cover .reely-mark');
+    let f = 1;
+    const mid = e => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; };
+    while (f > .18 && Math.abs(mid(n) - mid(mark)) > 20) { f -= .05; n.style.setProperty('--nf', f + 'em'); }
+  }
+  const _render = render; render = d => { _render(d); fit(); };
+  fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+
+  if (P.has('setup')) {
+    const form = $('setup'); form.hidden = false;
+    form.client.value = D.client; form.logo.value = D.logo; form.for.value = D.for; form.white.checked = D.white;
+    const link = () => {
+      const q = new URLSearchParams();
+      if (form.client.value.trim()) q.set('client', form.client.value.trim());
+      if (form.for.value.trim()) q.set('for', form.for.value.trim());
+      if (form.logo.value.trim()) q.set('logo', form.logo.value.trim());
+      if (form.white.checked) q.set('white', '1');
+      const s = q.toString();
+      return location.origin + location.pathname + (s ? '?' + s : '');
+    };
+    const upd = () => { render({ client: form.client.value.trim(), for: form.for.value.trim(), logo: form.logo.value.trim(), white: form.white.checked }); $('out').textContent = link(); };
+    form.addEventListener('input', upd); upd();
+    $('copy').onclick = async () => { try { await navigator.clipboard.writeText(link()); $('copy').textContent = 'Copied'; setTimeout(() => $('copy').textContent = 'Copy client link', 1600); } catch { $('out').focus?.(); } };
+    $('open').onclick = () => window.open(link(), '_blank', 'noopener');
+    form.addEventListener('keydown', e => e.stopPropagation());
+  }
+
+  /* ---------- Cover: red dot grid lights up around the cursor (as on the Creator Army hero) ---------- */
+  const cover = $('cover'), glow = cover.querySelector('.reveal');
+  const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)'), hoverMQ = matchMedia('(hover: hover) and (pointer: fine)');
+  const target = { x: 0, y: 0 }, light = { x: 0, y: 0 }, trail = { x: 0, y: 0 };
+  let inside = false, strength = 0, frame = 0, radius = 0;
+  function renderGlow() {
+    frame = 0;
+    if (reduceMQ.matches || !hoverMQ.matches) { inside = false; strength = 0; glow.style.setProperty('--glow', '0'); return; }
+    light.x += (target.x - light.x) * .3; light.y += (target.y - light.y) * .3;
+    trail.x += (light.x - trail.x) * .07; trail.y += (light.y - trail.y) * .07;
+    strength += (Number(inside) - strength) * (inside ? .16 : .09);
+    const b = glow.getBoundingClientRect(); if (!b.width) return;
+    glow.style.setProperty('--x', (light.x - b.left).toFixed(1) + 'px');
+    glow.style.setProperty('--y', (light.y - b.top).toFixed(1) + 'px');
+    glow.style.setProperty('--trail-x', (trail.x - b.left).toFixed(1) + 'px');
+    glow.style.setProperty('--trail-y', (trail.y - b.top).toFixed(1) + 'px');
+    glow.style.setProperty('--radius', radius + 'px');
+    glow.style.setProperty('--trail-radius', radius * .8 + 'px');
+    glow.style.setProperty('--glow', strength < .004 ? '0' : strength.toFixed(3));
+    const moving = Math.hypot(target.x - trail.x, target.y - trail.y) > .5;
+    if (inside ? moving || strength < .996 : strength >= .004) queueGlow();
+  }
+  const queueGlow = () => { if (!frame) frame = requestAnimationFrame(renderGlow); };
+  cover.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || !hoverMQ.matches || reduceMQ.matches) return;
+    target.x = e.clientX; target.y = e.clientY;
+    if (!inside && strength < .004) { Object.assign(light, target); Object.assign(trail, target); }
+    inside = true;
+    radius = Math.max(140, Math.min(320, cover.clientWidth * .26));
+    queueGlow();
+  });
+  cover.addEventListener('pointerleave', () => { inside = false; if (strength >= .004) queueGlow(); });
+
+  /* ---------- Deck navigation ---------- */
   const slides = [...document.querySelectorAll('.slide')];
   const total = slides.length;
-  const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
   $('tot').textContent = pad(total);
   let i = -1;
 
-  // Load Drive video players only once their slide is shown.
-  const loadMedia = s => s.querySelectorAll('iframe[data-src]').forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); });
-  // Hover-scroll distance for the website previews.
   const sizeFrames = () => document.querySelectorAll('.frame.scroll').forEach(f => f.style.setProperty('--fh', f.clientHeight + 'px'));
   addEventListener('resize', sizeFrames);
+
+  function media(n) {
+    requestAnimationFrame(sizeFrames);
+    document.querySelectorAll('video').forEach(v => { if (!slides[n].contains(v)) v.pause(); });
+    slides[n].querySelectorAll('video').forEach(v => {
+      if (!v.src && v.dataset.src) v.src = v.dataset.src;
+      const p = v.play(); if (p) p.catch(() => {});
+    });
+  }
 
   function go(n, fromHash) {
     n = Math.max(0, Math.min(total - 1, n));
@@ -654,14 +916,14 @@ figure.card { margin: 0; }
       s.setAttribute('aria-hidden', on ? 'false' : 'true');
     });
     slides[n].scrollTop = 0;
-    loadMedia(slides[n]); requestAnimationFrame(sizeFrames);
     i = n;
     $('cur').textContent = pad(n + 1);
     $('prog').style.width = ((n + 1) / total * 100) + '%';
     $('prev').disabled = n === 0;
     $('next').disabled = n === total - 1;
-    if (!fromHash) history.replaceState(null, '', '#' + (n + 1));
-    document.title = (n ? slides[n].dataset.title + ' · ' : '') + 'Enlightened Home Services × Reely Proposal';
+    if (!fromHash) history.replaceState(null, '', location.search + '#' + (n + 1));
+    document.title = (n ? slides[n].dataset.title + ' · ' : '') + TITLE;
+    media(n);
   }
   const fromHash = () => { const h = parseInt(location.hash.slice(1), 10); return h > 0 ? h - 1 : 0; };
   go(fromHash(), true);
@@ -684,15 +946,14 @@ figure.card { margin: 0; }
     else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
   });
 
-  // Swipe left / right on touch screens. Vertical drags still scroll a tall slide.
   let sx = 0, sy = 0, st = 0;
   addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
   addEventListener('touchend', e => {
+    if (e.target.closest('.setup')) return;
     const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - st < 800) { go(i + (dx < 0 ? 1 : -1)); hide(); }
   }, { passive: true });
 
-  // Trackpad / wheel: one step per gesture, only when the slide has nothing left to scroll.
   let lock = 0;
   addEventListener('wheel', e => {
     const s = slides[i], d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
