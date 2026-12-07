@@ -449,6 +449,11 @@ ol, ul { padding: 0; list-style: none; }
 .reel.videos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .reel.ai { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .reel figure { min-width: 0; }
+.play-split { align-items: center; }
+.play-split .stack .btn { margin-top: clamp(16px, 3vh, 28px); align-self: flex-start; }
+.phone { justify-self: center; position: relative; height: min(calc(100vh - var(--bar) - 150px), 760px); aspect-ratio: 9 / 16; border: 1px solid var(--rule); border-radius: 28px; padding: 10px; background: #0b0b0b; box-shadow: 0 30px 80px -30px #000, 0 0 0 1px #ffffff10 inset; }
+.phone iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 20px; background: #000; }
+@media (max-width: 760px) { .phone { height: 70vh; } }
 .reel.games { grid-template-columns: 1fr 1fr 2.133fr; align-items: start; }
 .reel.games .sgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); }
 .reel.games figcaption span, .reel.games figcaption b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -655,6 +660,20 @@ ol, ul { padding: 0; list-style: none; }
           <figure data-r style="--d:6"><div class="m" style="--ar:4/5"><img src="ad-royal-flood-move.webp" alt="Royal Flood static ad: One move left, play free" loading="lazy"></div><figcaption><b>Royal Flood</b><span>Last move</span></figcaption></figure>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- PLAYABLE -->
+  <section class="slide" data-title="Playable ad" aria-label="Interactive playable ad">
+    <div class="in split play-split">
+      <div class="stack">
+        <p class="eyebrow" data-r>The work · Playable ads</p>
+        <h2 class="h2" data-r style="--d:1">Don&rsquo;t watch it.<br><span class="red">Play it.</span></h2>
+        <p class="lede" data-r style="--d:2">A playable ad we built for Royal Flood, a match-3 puzzle game. Drain the water and save the Queen before the flood rises. Tap the board to try it.</p>
+        <div class="formats" data-r style="--d:3"><span>Playable ads</span><span>HTML5</span><span>Video intros</span><span>Win &amp; fail endings</span><span>9:16</span></div>
+        <a class="btn" data-r style="--d:4" href="https://nimble-prairie-iq6g84w.tmp.now/" target="_blank" rel="noopener">Open full screen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="phone" data-r style="--d:3"><iframe data-src="https://nimble-prairie-iq6g84w.tmp.now/" title="Royal Flood playable ad" allow="autoplay; fullscreen" loading="lazy"></iframe></div>
     </div>
   </section>
 
@@ -875,6 +894,7 @@ ol, ul { padding: 0; list-style: none; }
 
   function media(n) {
     document.querySelectorAll('video').forEach(v => { if (!slides[n].contains(v)) v.pause(); });
+    [n - 1, n, n + 1].forEach(k => slides[k] && slides[k].querySelectorAll('iframe[data-src]').forEach(f => { if (!f.src) f.src = f.dataset.src; }));
     slides[n].querySelectorAll('video').forEach(v => {
       if (!v.src && v.dataset.src) v.src = v.dataset.src;
       const p = v.play(); if (p) p.catch(() => {});
@@ -939,6 +959,7 @@ ol, ul { padding: 0; list-style: none; }
     if (d > 0 && atEnd) { go(i + 1); lock = Date.now() + 900; hide(); }
     else if (d < 0 && atTop) { go(i - 1); lock = Date.now() + 900; hide(); }
   }, { passive: true });
+
 })();
 </script>
 </body>
