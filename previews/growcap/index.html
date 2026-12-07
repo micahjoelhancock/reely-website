@@ -449,6 +449,10 @@ ol, ul { padding: 0; list-style: none; }
 .reel.videos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .reel.ai { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .reel figure { min-width: 0; }
+.reel.anim5 { grid-template-columns: 1fr 1.422fr 1fr 1fr 1fr; align-items: end; }
+.reel.anim5 figcaption b, .reel.anim5 figcaption span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 761px) { .reel.anim5 { max-width: min(100%, calc((100vh - var(--bar) - 360px) * 3.05 + 56px)); } }
+@media (max-width: 760px) { .reel.anim5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .play-split { align-items: center; }
 .play-split .stack .btn { margin-top: clamp(16px, 3vh, 28px); align-self: flex-start; }
 .phone { justify-self: center; position: relative; height: min(calc(100vh - var(--bar) - 150px), 760px); aspect-ratio: 9 / 16; border: 1px solid var(--rule); border-radius: 28px; padding: 10px; background: #0b0b0b; box-shadow: 0 30px 80px -30px #000, 0 0 0 1px #ffffff10 inset; }
@@ -681,18 +685,18 @@ ol, ul { padding: 0; list-style: none; }
     </div>
   </section>
 
-  <!-- 09 AI UGC -->
-  <section class="slide" data-title="AI UGC" aria-label="AI video ads we've made">
+  <!-- ANIMATED ADS -->
+  <section class="slide" data-title="Animated ads" aria-label="Animated ads we've made">
     <div class="in">
-      <p class="eyebrow" data-r>The work</p>
-      <h2 class="h2" data-r style="--d:1">AI Video. <span class="red">No shoot needed.</span></h2>
-      <div class="ai-head" data-r style="--d:2"><p class="lede">Avatar creators, cinematic stories and animation.</p><a class="btn" href="https://drive.google.com/drive/folders/11iR9egSwdeAdhIPnnzCPykkcclytilgo?usp=drive_link" target="_blank" rel="noopener">See more AI videos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
-      <div class="reel ai5">
-        <figure data-r style="--d:2"><div class="m"><video data-src="/assets/video/fb9a6a4f20.mp4" poster="/assets/img/bdeab835f9.webp" muted loop playsinline preload="none" aria-label="Ash and Erie AI UGC ad"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Ash &amp; Erie</b><span>AI UGC</span></figcaption></figure>
-        <figure data-r style="--d:3"><div class="m"><video data-src="/previews/carousel/ai-peoplefinders.mp4" poster="/previews/carousel/ai-peoplefinders.webp" muted loop playsinline preload="none" aria-label="PeopleFinders AI UGC ad: when he says we have mutuals"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>PeopleFinders</b><span>AI UGC</span></figcaption></figure>
-        <figure class="wide" data-r style="--d:4"><div class="m" style="--ar:16/9"><video data-src="/previews/carousel/ai-ash-erie-narrative.mp4" poster="/previews/carousel/ai-ash-erie-narrative.webp" muted loop playsinline preload="none" aria-label="Ash and Erie AI narrative ad set in a sunlit kitchen"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Ash &amp; Erie</b><span>AI narrative</span></figcaption></figure>
-        <figure data-r style="--d:5"><div class="m"><video data-src="/previews/carousel/ai-sa-rosaries.mp4" poster="/previews/carousel/ai-sa-rosaries.webp" muted loop playsinline preload="none" aria-label="SA Handmade Rosaries animated AI ad with music"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>SA Rosaries</b><span>AI animation</span></figcaption></figure>
-        <figure data-r style="--d:6"><div class="m"><video data-src="/assets/video/b054c18877.mp4" poster="/assets/img/b47c385a94.webp" muted loop playsinline preload="none" aria-label="The Good Plates AI animation"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Good Plates</b><span>AI animation</span></figcaption></figure>
+      <p class="eyebrow" data-r>The work · Animation</p>
+      <h2 class="h2" data-r style="--d:1">Animated ads. <span class="red">No shoot needed.</span></h2>
+      <p class="lede" data-r style="--d:2;max-width:none">Motion graphics, kinetic type and 3D animation for any product, on any channel.</p>
+      <div class="reel anim5">
+        <figure data-r style="--d:2"><div class="m"><video data-src="/assets/video/d2ea49f31e.mp4" poster="/assets/img/830246239a.webp" muted loop playsinline preload="none" aria-label="Love Pretty animated ad for false lashes on a pink background"></video></div><figcaption><b>Love Pretty</b><span>Kinetic type</span></figcaption></figure>
+        <figure data-r style="--d:3"><div class="m" style="--ar:4/5"><video data-src="/assets/video/446c964c4f.mp4" poster="/assets/img/85d1bbc408.webp" muted loop playsinline preload="none" aria-label="Flat motion graphics animation of a man and a computer screen"></video></div><figcaption><b>Reely</b><span>Motion graphics</span></figcaption></figure>
+        <figure data-r style="--d:4"><div class="m"><video data-src="/assets/video/ebca4f579a.mp4" poster="/assets/img/31fb5f8152.webp" muted loop playsinline preload="none" aria-label="3D animated room with a framed anniversary photo"></video></div><figcaption><b>Anniversary</b><span>3D animation</span></figcaption></figure>
+        <figure data-r style="--d:5"><div class="m"><video data-src="/assets/video/b054c18877.mp4" poster="/assets/img/b47c385a94.webp" muted loop playsinline preload="none" aria-label="3D animated scene with a china cabinet, from The Good Plates"></video></div><figcaption><b>Good Plates</b><span>3D animation</span></figcaption></figure>
+        <figure data-r style="--d:6"><div class="m"><video data-src="/previews/carousel/ai-sa-rosaries.mp4" poster="/previews/carousel/ai-sa-rosaries.webp" muted loop playsinline preload="none" aria-label="SA Handmade Rosaries animated ad with music"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>SA Rosaries</b><span>Animation</span></figcaption></figure>
       </div>
     </div>
   </section>
