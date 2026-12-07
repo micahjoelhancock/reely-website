@@ -1452,7 +1452,7 @@ html:not(.js) .cal-stage, .cal-panel.cal-failed .cal-stage { min-height: 320px; 
       <label>Company<input name="company" type="text" autocomplete="organization"></label>
       <label>Plan<select name="plan"><option value="Not sure yet">Not sure yet</option><option>Sidekick</option><option>Team</option><option>Powerhouse</option><option value="Single project">A single project</option></select></label>
       <label class="full">What do you need help with?<textarea name="message" required placeholder="Ads, video, web, brand, packaging, 3D…"></textarea></label>
-      <label class="ct-hp" aria-hidden="true">Leave this empty<input name="_gotcha" type="text" tabindex="-1" autocomplete="off"></label>
+      <label class="ct-hp" aria-hidden="true">Leave this empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label>
       <div class="ct-foot full">
         <p class="ct-status" id="ct-status" role="status" aria-live="polite"></p>
         <button class="cta" type="submit">Send message <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
@@ -1975,10 +1975,11 @@ void main(){
   $('.menu-btn').addEventListener('click', e => openDialog($('#menu'), e.currentTarget));
 
   /* ---------- Contact form ----------
-     FORM_ENDPOINT: paste a Formspree form URL here (https://formspree.io/f/xxxxxxx) to send messages straight to the inbox.
-     Until it is set, "Send message" opens the visitor's email app with the message filled in. */
+     Messages go through FormSubmit (formsubmit.co) to the address in FORM_ENDPOINT. The very first message sends
+     an activation email to that inbox; click the link in it once and every message after that arrives as a normal email.
+     If sending fails, the visitor is offered the plain email address instead. */
   (() => {
-    const FORM_ENDPOINT = '';
+    const FORM_ENDPOINT = 'https://formsubmit.co/ajax/micah@reely.studio';
     const dlg = $('#ct-dialog'), form = $('#ct-form'), done = $('#ct-done'), status = $('#ct-status');
     if (!dlg) return;
     const TO = $('a[href^="mailto:"]', form).getAttribute('href').slice(7);
@@ -1994,18 +1995,16 @@ void main(){
       const bad = $$('[required]', form).find(f => !f.value.trim() || (f.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim())));
       if (bad) { status.textContent = bad.name === 'email' && bad.value.trim() ? 'Please enter a valid email address.' : 'Please fill in your name, email and message.'; status.classList.add('err'); bad.focus(); return; }
       const d = Object.fromEntries(new FormData(form));
-      if (d._gotcha) return;
-      if (!FORM_ENDPOINT) {
-        const body = `${d.message}\n\n${d.name}${d.company ? ', ' + d.company : ''}\nPlan: ${d.plan}\nReply to: ${d.email}`;
-        location.href = `mailto:${TO}?subject=${encodeURIComponent('New enquiry from ' + d.name)}&body=${encodeURIComponent(body)}`;
-        status.textContent = 'Your email app should open with the message ready to send.';
-        return;
-      }
+      if (d._honey) return;
       const btn = $('button[type="submit"]', form);
       btn.disabled = true; status.textContent = 'Sending…';
       try {
-        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-        if (!r.ok) throw new Error(r.status);
+        const fd = new FormData(form);
+        fd.append('_subject', `New enquiry from ${d.name}${d.company ? ' (' + d.company + ')' : ''}`);
+        fd.append('_template', 'table'); fd.append('_captcha', 'false'); fd.append('page', location.pathname);
+        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
         form.reset(); form.hidden = true; done.hidden = false;
       } catch (err) {
         status.innerHTML = `Something went wrong. Please email <a href="mailto:${TO}">${TO}</a> instead.`; status.classList.add('err');

@@ -3829,6 +3829,29 @@ footer.site-foot { display: grid; grid-template-columns: auto minmax(0, 1fr) aut
 .menu { width: min(420px, calc(100vw - 24px)); margin: 12px 12px auto auto; }
 .menu-links { margin: 12px 0 24px; padding: 0; list-style: none; }
 .menu-links a { display: block; padding: 14px 0; border-bottom: 1px solid rgba(244, 241, 234, .22); font: 400 40px/1 "Anton", Impact, "Haettenschweiler", sans-serif; text-transform: uppercase; text-decoration: none; color: #f2e8d8; }
+.contact-sheet .sheet-top h2 { margin: 0; font: 500 11px/14px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red-text); }
+.contact-sheet { width: min(640px, calc(100vw - 32px)); --ivory: #f4f1ea; --parch: #f2e8d8; --parch-78: rgba(242, 232, 216, .78); --grey: #9a968f; --rule: rgba(244, 241, 234, .22); --red-text: #f05a4c; }
+.ct-title { margin-top: 6px; font: 400 clamp(40px, 6vw, 64px)/.95 var(--f-display); text-transform: uppercase; color: var(--parch); }
+.ct-lead { margin-top: 12px; font: 400 16px/1.55 var(--f-body); color: var(--parch-78); }
+.ct-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+.ct-form .full { grid-column: 1 / -1; }
+.ct-form label { display: grid; gap: 6px; font: 500 11px/14px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+.ct-form input, .ct-form select, .ct-form textarea { width: 100%; min-height: 48px; padding: 12px 14px; background: #0b0b0b; border: 1px solid var(--rule); border-radius: 4px; font: 400 16px/1.4 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--ivory); transition: border-color .2s, box-shadow .2s; }
+.ct-form textarea { min-height: 128px; resize: vertical; }
+.ct-form select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--grey) 50%), linear-gradient(135deg, var(--grey) 50%, transparent 50%); background-position: calc(100% - 20px) 21px, calc(100% - 15px) 21px; background-size: 5px 5px; background-repeat: no-repeat; }
+.ct-form input::placeholder, .ct-form textarea::placeholder { color: #6b6964; }
+.ct-form :is(input, select, textarea):focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 1px var(--red), 0 0 14px rgba(226, 56, 43, .35); }
+.ct-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ct-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 6px; }
+.ct-foot .cta { min-height: 48px; cursor: pointer; border: 0; }
+.ct-note { font: 400 14px/1.5 var(--f-body); color: var(--grey); }
+.ct-note a { color: var(--parch-78); }
+.ct-status { min-height: 20px; font: 400 15px/1.5 var(--f-body); color: var(--parch-78); }
+.ct-status.err { color: var(--red-text); }
+.ct-status a { color: inherit; }
+.ct-done { margin-top: 24px; }
+.ct-done[hidden], .ct-form[hidden] { display: none; }
+@media (max-width: 560px) { .ct-form { grid-template-columns: 1fr; } .ct-foot .cta { flex: 1 1 100%; justify-content: center; } }
 
 @media (max-width: 1180px) {
   .site-head { padding: 0 28px; }
@@ -5835,7 +5858,7 @@ li.is-on .s5-bar{opacity:1}
         <p class="contact-intro">Schedule a short chat with our Director to see if Reely is a good fit for your company.</p>
         <hr class="contact-rule">
         <p class="contact-family">Tell us about your product and who buys it. We'll show you the creators we'd recruit, what they'd post and what your first month would look like.</p>
-        <p class="rx-mail"><a class="btn btn-red rx-cta" href="mailto:micah@reely.studio" data-magnet><span class="btn-label"><span class="span-wrapper"><span class="span-text">EMAIL OUR DIRECTOR</span></span></span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        <p class="rx-mail"><a class="btn btn-red rx-cta" href="mailto:micah@reely.studio" data-magnet data-contact aria-haspopup="dialog"><span class="btn-label"><span class="span-wrapper"><span class="span-text">EMAIL OUR DIRECTOR</span></span></span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
       </div>
 
       <div class="rx-cal" id="book" tabindex="-1" role="group" aria-label="Book a 30 minute call">
@@ -5887,6 +5910,31 @@ li.is-on .s5-bar{opacity:1}
       <li><a href="/">Design Subscription</a></li>
     </ul>
     <a class="cta" href="#contact">Get in touch <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+  </div>
+</dialog>
+
+<dialog class="sheet contact-sheet" id="ct-dialog" aria-labelledby="ct-t">
+  <div class="sheet-in">
+    <div class="sheet-top"><h2>Email our director</h2><button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <p class="ct-title" id="ct-t">Tell us what you need</p>
+    <p class="ct-lead">Our Creative Director reads every message and gets back to you within one business day.</p>
+    <form class="ct-form" id="ct-form" novalidate>
+      <label>Name<input name="name" type="text" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Company<input name="company" type="text" autocomplete="organization"></label>
+      <label>Interested in<select name="interest"><option>Creative Ads</option><option selected>TikTok Shop</option><option>Creator Army</option><option>Design subscription</option><option>Not sure yet</option></select></label>
+      <label class="full">What do you need help with?<textarea name="message" required placeholder="Ads, video, web, brand, packaging, 3D…"></textarea></label>
+      <label class="ct-hp" aria-hidden="true">Leave this empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label>
+      <div class="ct-foot full">
+        <p class="ct-status" id="ct-status" role="status" aria-live="polite"></p>
+        <button class="cta" type="submit">Send message <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+      </div>
+      <p class="ct-note full">Prefer email? Write to <a href="mailto:micah@reely.studio">micah@reely.studio</a>.</p>
+    </form>
+    <div class="ct-done" id="ct-done" hidden>
+      <p class="ct-lead">Thanks, your message is on its way. We’ll get back to you within one business day.</p>
+      <div class="ct-foot"><button class="cta" type="button" data-close>Close <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></div>
+    </div>
   </div>
 </dialog>
 
@@ -8971,6 +9019,53 @@ void main(){
     btn.addEventListener('click', function () { if (!d.open) d.showModal(); });
     d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-close], a')) close(); });
     d.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+  })();
+
+  /* ---------- Contact form pop-up ("Email Our Director") ----------
+     Same form as the home page. Messages go through FormSubmit (formsubmit.co) to the address in FORM_ENDPOINT. The very
+     first message sends an activation email to that inbox; click the link in it once and later messages arrive as normal emails.
+     If sending fails, the visitor is offered the plain email address instead. */
+  (function () {
+    var FORM_ENDPOINT = 'https://formsubmit.co/ajax/micah@reely.studio';
+    var d = $('#ct-dialog'), form = $('#ct-form'), done = $('#ct-done'), status = $('#ct-status');
+    if (!d || !d.showModal || !window.fetch || !window.FormData) return;
+    var TO = $('a[href^="mailto:"]', form).getAttribute('href').slice(7);
+    var close = function () {
+      if (!d.open || d._ct) return;
+      if (still()) { d.close(); return; }
+      d.classList.add('closing');
+      d._ct = setTimeout(function () { d._ct = 0; d.classList.remove('closing'); d.close(); }, 180);
+    };
+    var down = false;
+    d.addEventListener('pointerdown', function (e) { down = e.target === d; });
+    d.addEventListener('click', function (e) { if ((e.target === d && down) || e.target.closest('[data-close]')) close(); });
+    d.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+    $$('[data-contact]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        form.hidden = false; done.hidden = true; status.textContent = ''; status.classList.remove('err');
+        if (d._ct) { clearTimeout(d._ct); d._ct = 0; d.classList.remove('closing'); }
+        if (!d.open) d.showModal();
+        setTimeout(function () { var f = $('input[name="name"]', form); if (f) f.focus(); }, 60);
+      });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.classList.remove('err');
+      var bad = $$('[required]', form).filter(function (f) { return !f.value.trim() || (f.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim())); })[0];
+      if (bad) { status.textContent = bad.name === 'email' && bad.value.trim() ? 'Please enter a valid email address.' : 'Please fill in your name, email and message.'; status.classList.add('err'); bad.focus(); return; }
+      if (form.elements._honey.value) return;
+      var fd = new FormData(form), name = fd.get('name'), co = fd.get('company');
+      fd.append('_subject', 'New enquiry from ' + name + (co ? ' (' + co + ')' : ''));
+      fd.append('_template', 'table'); fd.append('_captcha', 'false'); fd.append('page', location.pathname);
+      var btn = $('button[type="submit"]', form);
+      btn.disabled = true; status.textContent = 'Sending…';
+      fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: fd })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status); }); })
+        .then(function () { form.reset(); form.hidden = true; done.hidden = false; })
+        .catch(function () { status.innerHTML = 'Something went wrong. Please email <a href="mailto:' + TO + '">' + TO + '</a> instead.'; status.classList.add('err'); })
+        .then(function () { btn.disabled = false; });
+    });
   })();
 
   /* ---------- Footer (from the home page): LEDs near the pointer light up red, with a short trail; a sweep runs once on arrival ---------- */
