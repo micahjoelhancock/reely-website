@@ -578,6 +578,15 @@ ol, ul { padding: 0; list-style: none; }
 /* Reagan Gold: three subscription plans */
 .plans .plan-k { margin-top: 10px; font: 500 10px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); }
 .plans .plat .desc { min-height: 2.9em; }
+/* Reagan Gold: jewelry work rows, all items share one height */
+.reel.jv { grid-template-columns: .5625fr 1.778fr 1.778fr .5625fr; align-items: start; }
+.reel.js { grid-template-columns: .8fr .708fr .5625fr .5625fr; align-items: start; }
+.reel.jv figcaption span, .reel.js figcaption span { white-space: nowrap; }
+@media (min-width: 901px) {
+  .reel.jv { max-width: min(100%, calc((100vh - var(--bar) - 340px) * 4.68 + 42px)); }
+  .reel.js { max-width: min(100%, calc((100vh - var(--bar) - 340px) * 2.633 + 42px)); }
+}
+@media (max-width: 900px) { .reel.jv, .reel.js { grid-template-columns: repeat(2, minmax(0, 1fr)); } .reel.jv .m, .reel.js .m { aspect-ratio: 4 / 5; } }
 </style>
 </head>
 <body>
@@ -671,20 +680,36 @@ ol, ul { padding: 0; list-style: none; }
     </div>
   </section>
 
-  <!-- UGC EXAMPLES -->
-  <section class="slide" data-title="UGC examples" aria-label="UGC video examples">
+  <!-- WORK: JEWELRY & PRODUCT VIDEO -->
+  <section class="slide" data-title="Product video" aria-label="Jewelry and product videos we've made">
     <div class="in">
-      <p class="eyebrow" data-r>The work · UGC</p>
-      <h2 class="h2" data-r style="--d:1">Videos we&rsquo;ve <span class="red">made.</span></h2>
-      <div class="reel ugc">
-        <figure data-r style="--d:2"><div class="m"><video class="ugcv" src="ugc-billo.mp4" poster="ugc-billo.webp" preload="none" playsinline aria-label="A creator holding a Billo rosary bracelet in her palm: not just on Sundays"></video><button type="button" class="play" aria-label="Play Billo video"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>Billo</b><span>UGC ad</span></figcaption></figure>
-        <figure data-r style="--d:2"><div class="m"><video class="ugcv" src="ugc-body-restore.mp4" poster="ugc-body-restore.webp" preload="none" playsinline aria-label="A creator holding a Body Restore shower steamer"></video><button type="button" class="play" aria-label="Play Body Restore video"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>Body Restore</b><span>UGC ad</span></figcaption></figure>
-        <figure data-r style="--d:3"><div class="m"><video class="ugcv" src="ugc-koi.mp4" poster="ugc-koi.webp" preload="none" playsinline aria-label="A creator talking to camera outdoors for Koi"></video><button type="button" class="play" aria-label="Play Koi video"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>Koi</b><span>UGC ad</span></figcaption></figure>
-        <figure data-r style="--d:4"><div class="m"><video class="ugcv" src="ugc-ash-erie.mp4" poster="ugc-ash-erie.webp" preload="none" playsinline aria-label="A presenter on a couch: how to dress if you are 5 foot 9 and under"></video><button type="button" class="play" aria-label="Play Ash &amp; Erie video"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>Ash &amp; Erie</b><span>UGC ad</span></figcaption></figure>
-        <figure data-r style="--d:5"><div class="m"><video class="ugcv" src="ugc-roxy.mp4" poster="ugc-roxy.webp" preload="none" playsinline aria-label="A creator in pink talking to camera with a Roxy cat calming diffuser kit"></video><button type="button" class="play" aria-label="Play Roxy video"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>Roxy</b><span>UGC ad</span></figcaption></figure>
+      <p class="eyebrow" data-r>The work · Jewelry &amp; luxury</p>
+      <h2 class="h2" data-r style="--d:1">Product video. <span class="red">Made to shine.</span></h2>
+      <p class="lede" data-r style="--d:2;max-width:none">Product films, animated ads and AI video for jewelry and luxury goods.</p>
+      <div class="reel jv">
+        <figure data-r style="--d:2"><div class="m" style="--ar:9/16"><video data-src="ex-ai-pendant.mp4" poster="ex-ai-pendant.webp" muted loop playsinline preload="none" aria-label="AI product video of a silver pendant held up on a chain"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Pendant</b><span>AI video</span></figcaption></figure>
+        <figure data-r style="--d:3"><div class="m" style="--ar:16/9"><video data-src="ex-jewelry-box.mp4" poster="ex-jewelry-box.webp" muted loop playsinline preload="none" aria-label="Product video of personalized travel jewelry boxes"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Jewelry box</b><span>Product video</span></figcaption></figure>
+        <figure data-r style="--d:4"><div class="m" style="--ar:16/9"><video data-src="ex-kings-loot.mp4" poster="ex-kings-loot.webp" muted loop playsinline preload="none" aria-label="Product video of a Kings Loot wallet with cards and cash"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Kings Loot</b><span>Product video</span></figcaption></figure>
+        <figure data-r style="--d:5"><div class="m" style="--ar:9/16"><video data-src="ex-jewelry-gif.mp4" poster="ex-jewelry-gif.webp" muted loop playsinline preload="none" aria-label="Animated jewelry ad"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Jewelry</b><span>GIF ad</span></figcaption></figure>
       </div>
     </div>
   </section>
+
+  <!-- WORK: JEWELRY STATICS -->
+  <section class="slide" data-title="Jewelry statics" aria-label="Jewelry static ads and product images we've made">
+    <div class="in">
+      <p class="eyebrow" data-r>The work · Jewelry &amp; luxury</p>
+      <h2 class="h2" data-r style="--d:1">Statics. <span class="red">Built to sell.</span></h2>
+      <p class="lede" data-r style="--d:2;max-width:none">Product photography, 3D renders and promo ads that make precious metal look its best.</p>
+      <div class="reel js">
+        <figure data-r style="--d:2"><div class="m" style="--ar:2312/2892"><img src="ex-jewelry-box-photo.webp" alt="Hands placing gold earrings into an open jewelry box" loading="lazy"></div><figcaption><b>Jewelry box</b><span>Product photo</span></figcaption></figure>
+        <figure data-r style="--d:3"><div class="m" style="--ar:597/843"><img src="ex-gold-pendant.webp" alt="A gold oval pendant with a raised figure, rendered in 3D" loading="lazy"></div><figcaption><b>Gold pendant</b><span>3D render</span></figcaption></figure>
+        <figure data-r style="--d:4"><div class="m" style="--ar:9/16"><img src="ex-hj-bf-1.webp" alt="Hard Jewelry Black Friday static ad: up to 50% off, sign up for VIP" loading="lazy"></div><figcaption><b>Hard Jewelry</b><span>Static ad</span></figcaption></figure>
+        <figure data-r style="--d:5"><div class="m" style="--ar:9/16"><img src="ex-hj-bf-2.webp" alt="Hard Jewelry Black Friday static ad with a silver and pink stone ring" loading="lazy"></div><figcaption><b>Hard Jewelry</b><span>Static ad</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
 
   <!-- 09 AI UGC -->
   <section class="slide" data-title="AI UGC" aria-label="AI video ads we've made">
