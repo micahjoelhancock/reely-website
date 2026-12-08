@@ -589,7 +589,8 @@ ol, ul { padding: 0; list-style: none; }
 /* Scorability: work rows. Both rows share one width; items in a row share one height */
 .reel.jv { grid-template-columns: 1fr 1fr; align-items: start; }
 .reel.js { grid-template-columns: .5625fr 1.071fr 2.134fr 2.134fr 1.071fr .5625fr; align-items: start; }
-.reel.jv figcaption span, .reel.js figcaption span, .reel.jv figcaption b, .reel.js figcaption b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.reel.jv figcaption b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.reel.js figcaption b { display: block; line-height: 1.35; }
 @media (min-width: 901px) {
   .reel.jv, .reel.js { max-width: min(100%, calc((100vh - var(--bar) - 340px) * 2.415 + 70px)); }
   .reel.jv + .reel.js { margin-top: clamp(12px, 2vh, 20px); }
