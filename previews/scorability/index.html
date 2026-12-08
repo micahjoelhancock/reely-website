@@ -599,6 +599,10 @@ ol, ul { padding: 0; list-style: none; }
   .reel.mxb { max-width: min(100%, calc((100vh - var(--bar) - 260px) * 2.26 + 30px)); }
 }
 @media (max-width: 900px) { .reel.mxa, .reel.mxb { grid-template-columns: 1fr; } }
+/* Scorability: one-time setup card */
+.plat.onetime { border-style: dashed; background: linear-gradient(170deg, #191817, #0b0b0b); }
+.plat.onetime .checks { margin-top: clamp(16px, 3vh, 28px); }
+.plat.onetime .setup-note { margin-top: clamp(14px, 2.4vh, 22px); text-transform: none; letter-spacing: .04em; font-size: 11px; line-height: 1.45; }
 /* What fits in one request */
 .fits-head { display: flex; justify-content: space-between; align-items: flex-end; gap: clamp(24px, 5vw, 80px); }
 .fits-head .lede { max-width: 420px; }
@@ -741,23 +745,23 @@ ol, ul { padding: 0; list-style: none; }
       <h2 class="h2" data-r style="--d:1">Month-to-month <span class="red">Subscription.</span></h2>
       <p class="lede plan-sub" data-r style="--d:2">Your own team of specialized designers, video editors and a dedicated Creative Director, for one flat monthly price.</p>
       <div class="plans">
-        <article class="plat" data-r style="--d:2">
+        <article class="plat onetime" data-r style="--d:2">
+          <div class="plat-top"><span class="mono">Setup</span><span class="tag">One-time</span></div>
+          <h3>Brand System</h3><p class="desc">AI Visual Brand System, built once and used by your whole team.</p><p class="amt">$1,499<small> one-time</small></p>
+          <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>3 main template designs</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>3 unique Claude skills + 1 brand skill</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Labeled &amp; organized brand database</span></li></ul>
+          <p class="plan-k setup-note">Additional skills and improvements added with ongoing plan</p>
+        </article>
+        <article class="plat" data-r style="--d:3">
           <div class="plat-top"><span class="mono">Plan 01</span><span class="tag">Start here</span></div>
           <h3>Sidekick</h3><p class="desc">Increase your output with specialized designers and video editors.</p><p class="amt">$2,499<small>/mo</small></p>
           <div class="how"><div><b>2</b>Projects a week</div><div><b>24–48</b>Hour turnaround</div></div>
           <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Ads &amp; social media</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Video editing</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Web &amp; email design</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Presentation design</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Custom illustration</span></li></ul>
         </article>
-        <article class="plat a" data-r style="--d:3">
+        <article class="plat a" data-r style="--d:4">
           <div class="plat-top"><span class="mono">Plan 02</span><span class="tag hot">Popular</span></div>
           <h3>Team</h3><p class="desc">Get a full-service design and video editing team available on a daily basis.</p><p class="amt">$3,499<small>/mo</small></p>
           <div class="how"><div><b>5</b>Projects a week</div><div><b>24–48</b>Hour turnaround</div></div>
           <p class="plan-k">Everything in Sidekick, plus</p><ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Animation &amp; motion graphics</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>AI video content</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Higher volume</span></li></ul>
-        </article>
-        <article class="plat" data-r style="--d:4">
-          <div class="plat-top"><span class="mono">Plan 03</span></div>
-          <h3>Powerhouse</h3><p class="desc">Nothing left on the table. Get everything you need, done fast.</p><p class="amt">$5,499<small>/mo</small></p>
-          <div class="how"><div><b>10</b>Projects a week</div><div><b>24–48</b>Hour turnaround</div></div>
-          <p class="plan-k">Everything in Team, plus</p><ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Branding &amp; visual identity</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Retail-ready packaging design</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Creative consultation</span></li></ul>
         </article>
       </div>
       <ul class="below" data-r style="--d:5"><li>Every plan: a dedicated Creative Director, custom dashboard, live Slack channel and source files</li><li>Pause, upgrade or downgrade anytime</li><li>Prices in USD</li></ul>
