@@ -588,12 +588,12 @@ ol, ul { padding: 0; list-style: none; }
 .plans .plat .desc { min-height: 2.9em; }
 /* Scorability: work slides */
 .reel.jv1 { grid-template-columns: 1fr 1fr; align-items: start; }
-.reel.cs1 { grid-template-columns: 1fr 1fr; align-items: start; }
+.reel.cs1 { grid-template-columns: 1.784fr 2.134fr 2.134fr; align-items: start; }
 .reel.cs2 { grid-template-columns: .5625fr 1.071fr 1.071fr .5625fr; align-items: start; }
 .reel.jv1 figcaption b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 @media (min-width: 901px) {
   .reel.jv1 { max-width: min(100%, calc((100vh - var(--bar) - 280px) * 3.556 + 20px)); }
-  .reel.cs1, .reel.cs2 { max-width: min(100%, calc((100vh - var(--bar) - 330px) * 1.85 + 40px)); }
+  .reel.cs1, .reel.cs2 { max-width: min(100%, calc((100vh - var(--bar) - 330px) * 2.12 + 40px)); }
   .reel.cs1 + .reel.cs2 { margin-top: clamp(12px, 2vh, 20px); }
 }
 @media (max-width: 900px) { .reel.jv1 { grid-template-columns: 1fr; } .reel.cs1 { grid-template-columns: 1fr; } .reel.cs2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -724,11 +724,12 @@ ol, ul { padding: 0; list-style: none; }
 
 
   <!-- WORK: STATICS -->
-  <section class="slide tight" data-title="Examples: statics" aria-label="Static ads we've made">
+  <section class="slide tight" data-title="Examples: statics" aria-label="Static work we've made">
     <div class="in">
       <p class="eyebrow" data-r>The work · Statics</p>
       <h2 class="h2" data-r style="--d:1">More of <span class="red">our work.</span></h2>
       <div class="reel cs1">
+        <figure data-r style="--d:2"><div class="m" style="--ar:2112/1184"><img src="ex-red-bull.webp" alt="Red Bull Lot Legends experiential marketing proposal cover: friends playing cornhole at a tailgate" loading="lazy"></div><figcaption><b>Red Bull</b></figcaption></figure>
         <figure data-r style="--d:2"><div class="m" style="--ar:2000/937"><img src="ex-cn-banner-2.webp" alt="College Nation desktop banner: League, your go-to classics" loading="lazy"></div><figcaption><b>College Nation</b></figcaption></figure>
         <figure data-r style="--d:3"><div class="m" style="--ar:2000/937"><img src="ex-cn-banner-3.webp" alt="College Nation desktop banner: the lineup levels up, with college team patches" loading="lazy"></div><figcaption><b>College Nation</b></figcaption></figure>
       </div>
