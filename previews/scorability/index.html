@@ -587,20 +587,18 @@ ol, ul { padding: 0; list-style: none; }
 /* Scorability: three subscription plans */
 .plans .plan-k { margin-top: 10px; font: 500 10px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); }
 .plans .plat .desc { min-height: 2.9em; }
-/* Scorability: work slides, each with one video */
-.mixa { grid-template-columns: 1.1fr 1fr; align-items: center; }
-.mixa-side { display: grid; gap: inherit; }
-.mixa-side .mr1, .mixa-side .mr2 { display: grid; gap: inherit; align-items: start; }
-.mixa-side .mr1 { grid-template-columns: .5625fr 1.071fr; }
-.mixa-side .mr2 { grid-template-columns: 1.071fr .5625fr; }
-.mixb1 { grid-template-columns: 1.778fr 1.784fr; align-items: start; }
-.mixb2 { grid-template-columns: 1fr 1fr; align-items: start; }
+/* Scorability: work slides mix a video, banners and ads. A stack of wide pieces sits beside an ad + pop-up pair at full height */
+.mx { align-items: center; }
+.mx .stk, .mx .pair { display: grid; gap: inherit; align-items: start; }
+.mxa { grid-template-columns: 1fr 1.685fr; }
+.mxb { grid-template-columns: 2.6fr 1fr; }
+.mx .pa { grid-template-columns: .5625fr 1.071fr; }
+.mx .pb { grid-template-columns: 1.071fr .5625fr; }
 @media (min-width: 901px) {
-  .reel.mixa { max-width: min(100%, calc((100vh - var(--bar) - 260px) * 1.716 + 30px)); }
-  .reel.mixb1, .reel.mixb2 { max-width: min(100%, calc((100vh - var(--bar) - 320px) * 1.94 + 20px)); }
-  .reel.mixb1 + .reel.mixb2 { margin-top: clamp(8px, 1.1vw, 14px); }
+  .reel.mxa { max-width: min(100%, calc((100vh - var(--bar) - 260px) * 2.6 + 30px)); }
+  .reel.mxb { max-width: min(100%, calc((100vh - var(--bar) - 260px) * 2.26 + 30px)); }
 }
-@media (max-width: 900px) { .reel.mixa, .reel.mixb1, .reel.mixb2 { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .reel.mxa, .reel.mxb { grid-template-columns: 1fr; } }
 /* What fits in one request */
 .fits-head { display: flex; justify-content: space-between; align-items: flex-end; gap: clamp(24px, 5vw, 80px); }
 .fits-head .lede { max-width: 420px; }
@@ -701,17 +699,14 @@ ol, ul { padding: 0; list-style: none; }
     <div class="in">
       <p class="eyebrow" data-r>The work</p>
       <h2 class="h2" data-r style="--d:1">A bit of <span class="red">our work.</span></h2>
-      <div class="reel mixa">
-        <figure data-r style="--d:2"><div class="m" style="--ar:16/9"><video data-src="ex-macewan-sa.mp4" poster="ex-macewan-sa.webp" muted loop playsinline preload="none" aria-label="Event video for the MacEwan University Students&rsquo; Association"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div></figure>
-        <div class="mixa-side">
-          <div class="mr1">
-        <figure data-r style="--d:3"><div class="m" style="--ar:9/16"><img src="ex-cn-ad-1.webp" alt="College Nation app ad: your gear, your app" loading="lazy"></div></figure>
-        <figure data-r style="--d:3"><div class="m" style="--ar:15/14"><img src="ex-cn-popup-1.webp" alt="College Nation Full-Court Frenzy sale pop-up with a Villanova player" loading="lazy"></div></figure>
-          </div>
-          <div class="mr2">
-        <figure data-r style="--d:4"><div class="m" style="--ar:15/14"><img src="ex-cn-popup-4.webp" alt="College Nation Full-Court Frenzy sale pop-up: buy 1 get 1 50% off" loading="lazy"></div></figure>
-        <figure data-r style="--d:4"><div class="m" style="--ar:9/16"><img src="ex-cn-ad-2.webp" alt="College Nation app ad: college gear in one tap" loading="lazy"></div></figure>
-          </div>
+      <div class="reel mx mxa">
+        <div class="stk">
+          <figure data-r style="--d:2"><div class="m" style="--ar:16/9"><video data-src="ex-macewan-sa.mp4" poster="ex-macewan-sa.webp" muted loop playsinline preload="none" aria-label="Event video for the MacEwan University Students&rsquo; Association"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div></figure>
+          <figure data-r style="--d:3"><div class="m" style="--ar:2000/937"><img src="ex-cn-banner-2.webp" alt="College Nation desktop banner: League, your go-to classics" loading="lazy"></div></figure>
+        </div>
+        <div class="pair pa">
+          <figure data-r style="--d:3"><div class="m" style="--ar:9/16"><img src="ex-cn-ad-1.webp" alt="College Nation app ad: your gear, your app" loading="lazy"></div></figure>
+          <figure data-r style="--d:4"><div class="m" style="--ar:15/14"><img src="ex-cn-popup-1.webp" alt="College Nation Full-Court Frenzy sale pop-up with a Villanova player" loading="lazy"></div></figure>
         </div>
       </div>
     </div>
@@ -723,13 +718,16 @@ ol, ul { padding: 0; list-style: none; }
     <div class="in">
       <p class="eyebrow" data-r>The work</p>
       <h2 class="h2" data-r style="--d:1">More of <span class="red">our work.</span></h2>
-      <div class="reel mixb1">
-        <figure data-r style="--d:2"><div class="m" style="--ar:16/9"><video data-src="ex-amta.mp4" poster="ex-amta.webp" muted loop playsinline preload="none" aria-label="Animated explainer for the Alberta Motor and Transit Association"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div></figure>
-        <figure data-r style="--d:3"><div class="m" style="--ar:2112/1184"><img src="ex-red-bull.webp" alt="Red Bull Lot Legends experiential marketing proposal cover: friends playing cornhole at a tailgate" loading="lazy"></div></figure>
-      </div>
-      <div class="reel mixb2">
-        <figure data-r style="--d:4"><div class="m" style="--ar:2000/937"><img src="ex-cn-banner-2.webp" alt="College Nation desktop banner: League, your go-to classics" loading="lazy"></div></figure>
-        <figure data-r style="--d:5"><div class="m" style="--ar:2000/937"><img src="ex-cn-banner-3.webp" alt="College Nation desktop banner: the lineup levels up, with college team patches" loading="lazy"></div></figure>
+      <div class="reel mx mxb">
+        <div class="pair pb">
+          <figure data-r style="--d:2"><div class="m" style="--ar:15/14"><img src="ex-cn-popup-4.webp" alt="College Nation Full-Court Frenzy sale pop-up: buy 1 get 1 50% off" loading="lazy"></div></figure>
+          <figure data-r style="--d:3"><div class="m" style="--ar:9/16"><img src="ex-cn-ad-2.webp" alt="College Nation app ad: college gear in one tap" loading="lazy"></div></figure>
+        </div>
+        <div class="stk">
+          <figure data-r style="--d:3"><div class="m" style="--ar:16/9"><video data-src="ex-amta.mp4" poster="ex-amta.webp" muted loop playsinline preload="none" aria-label="Animated explainer for the Alberta Motor and Transit Association"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div></figure>
+          <figure data-r style="--d:4"><div class="m" style="--ar:2000/937"><img src="ex-cn-banner-3.webp" alt="College Nation desktop banner: the lineup levels up, with college team patches" loading="lazy"></div></figure>
+          <figure data-r style="--d:5"><div class="m" style="--ar:2112/1184"><img src="ex-red-bull.webp" alt="Red Bull Lot Legends experiential marketing proposal cover: friends playing cornhole at a tailgate" loading="lazy"></div></figure>
+        </div>
       </div>
     </div>
   </section>
