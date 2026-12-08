@@ -584,8 +584,9 @@ ol, ul { padding: 0; list-style: none; }
 .reel.js { grid-template-columns: .8fr .708fr .5625fr .5625fr; align-items: start; }
 .reel.jv figcaption span, .reel.js figcaption span { white-space: nowrap; }
 @media (min-width: 901px) {
-  .reel.jv { max-width: min(100%, calc((100vh - var(--bar) - 340px) * 4.68 + 42px)); }
-  .reel.js { max-width: min(100%, calc((100vh - var(--bar) - 340px) * 2.633 + 42px)); }
+  .reel.jv { max-width: min(100%, calc((100vh - var(--bar) - 390px) / 2 * 4.68 + 42px)); }
+  .reel.js { max-width: min(100%, calc((100vh - var(--bar) - 390px) / 2 * 2.633 + 42px)); }
+  .reel.jv + .reel.js { margin-top: clamp(12px, 2vh, 20px); }
 }
 @media (max-width: 900px) { .reel.jv, .reel.js { grid-template-columns: repeat(2, minmax(0, 1fr)); } .reel.jv .m, .reel.js .m { aspect-ratio: 4 / 5; } }
 </style>
@@ -681,27 +682,18 @@ ol, ul { padding: 0; list-style: none; }
     </div>
   </section>
 
-  <!-- WORK: JEWELRY & PRODUCT VIDEO -->
-  <section class="slide" data-title="Product video" aria-label="Jewelry and product videos we've made">
+  <!-- WORK: JEWELRY EXAMPLES -->
+  <section class="slide tight" data-title="Examples" aria-label="Jewelry and product work we've made">
     <div class="in">
-      <p class="eyebrow" data-r>The work · Jewelry &amp; luxury</p>
-      <h2 class="h2" data-r style="--d:1">Product video. <span class="red">Made to shine.</span></h2>
-      <p class="lede" data-r style="--d:2;max-width:none">Product films, animated ads and AI video for jewelry and luxury goods.</p>
+      <p class="eyebrow" data-r>The work</p>
+      <h2 class="h2" data-r style="--d:1">Jewelry &amp; luxury. <span class="red">Made to shine.</span></h2>
+      <p class="lede" data-r style="--d:2;max-width:none">Product video, AI video, 3D renders and static ads for jewelry and luxury brands.</p>
       <div class="reel jv">
         <figure data-r style="--d:2"><div class="m" style="--ar:9/16"><video data-src="ex-ai-pendant.mp4" poster="ex-ai-pendant.webp" muted loop playsinline preload="none" aria-label="AI product video of a silver pendant held up on a chain"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Pendant</b><span>AI video</span></figcaption></figure>
         <figure data-r style="--d:3"><div class="m" style="--ar:16/9"><video data-src="ex-jewelry-box.mp4" poster="ex-jewelry-box.webp" muted loop playsinline preload="none" aria-label="Product video of personalized travel jewelry boxes"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Jewelry box</b><span>Product video</span></figcaption></figure>
         <figure data-r style="--d:4"><div class="m" style="--ar:16/9"><video data-src="ex-kings-loot.mp4" poster="ex-kings-loot.webp" muted loop playsinline preload="none" aria-label="Product video of a Kings Loot wallet with cards and cash"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Kings Loot</b><span>Product video</span></figcaption></figure>
         <figure data-r style="--d:5"><div class="m" style="--ar:9/16"><video data-src="ex-jewelry-gif.mp4" poster="ex-jewelry-gif.webp" muted loop playsinline preload="none" aria-label="Animated jewelry ad"></video><button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div><figcaption><b>Jewelry</b><span>GIF ad</span></figcaption></figure>
       </div>
-    </div>
-  </section>
-
-  <!-- WORK: JEWELRY STATICS -->
-  <section class="slide" data-title="Jewelry statics" aria-label="Jewelry static ads and product images we've made">
-    <div class="in">
-      <p class="eyebrow" data-r>The work · Jewelry &amp; luxury</p>
-      <h2 class="h2" data-r style="--d:1">Statics. <span class="red">Built to sell.</span></h2>
-      <p class="lede" data-r style="--d:2;max-width:none">Product photography, 3D renders and promo ads that make precious metal look its best.</p>
       <div class="reel js">
         <figure data-r style="--d:2"><div class="m" style="--ar:2312/2892"><img src="ex-jewelry-box-photo.webp" alt="Hands placing gold earrings into an open jewelry box" loading="lazy"></div><figcaption><b>Jewelry box</b><span>Product photo</span></figcaption></figure>
         <figure data-r style="--d:3"><div class="m" style="--ar:597/843"><img src="ex-gold-pendant.webp" alt="A gold oval pendant with a raised figure, rendered in 3D" loading="lazy"></div><figcaption><b>Gold pendant</b><span>3D render</span></figcaption></figure>
