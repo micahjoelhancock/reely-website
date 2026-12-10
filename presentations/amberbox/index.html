@@ -582,8 +582,13 @@ ol, ul { padding: 0; list-style: none; }
 .brandgrid li.cap span { font: 500 10px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--parch-78); }
 @media (min-width: 901px) { .brandgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 /* bigger client logo on the cover */
-.cover .client { height: 1.25em; }
-.cover .client img { max-width: 5.2em; }
+.cover .client { height: 1.1em; }
+.cover .client img { max-width: 4.6em; }
+/* AmberBox: size the lockup so logo + × + Reely always fit the 1240px column; Reely never shrinks */
+.cover .reely-mark { flex: none; }
+.cover .client { flex: 0 1 auto; min-width: 0; }
+.cover .client img { max-width: min(4.6em, 100%); }
+@media (min-width: 641px) { .cover .h1 { font-size: min(140px, 9.2vw); } }
 /* three subscription plans */
 .plans .plan-k { margin-top: 10px; font: 500 10px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); }
 .plans .plat .desc { min-height: 2.9em; }
