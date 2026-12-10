@@ -98,7 +98,7 @@
       ]
     },
     {
-      "source": "/previews/(.*)",
+      "source": "/presentations/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
