@@ -2,6 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "amberbox.reely.studio"
+        }
+      ],
+      "destination": "/previews/amberbox/",
+      "permanent": false
+    },
+    {
       "source": "/home-2{/}?",
       "destination": "/",
       "permanent": true
