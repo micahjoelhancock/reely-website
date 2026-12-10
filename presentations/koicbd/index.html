@@ -545,11 +545,9 @@ ol, ul { padding: 0; list-style: none; }
 .reel.ugc .m { cursor: pointer; }
 .reel.ugc .play { position: absolute; left: 10px; bottom: 10px; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 0; background: var(--red); border-radius: 4px; color: #0b0b0b; cursor: pointer; transition: transform .2s var(--ease), background .2s; }
 .reel.ugc .m:hover .play, .reel.ugc .play:focus-visible { background: var(--red-hi); transform: scale(1.06); }
-.reel.ugc .play svg { width: 12px; height: 12px; }
+.reel.ugc .play svg { width: 18px; height: 18px; }
 .reel.ugc .play .i-pause, .reel.ugc .m.playing .play .i-play { display: none; }
 .reel.ugc .m.playing .play .i-pause { display: block; }
-.reel.ugc .m.playing .play { opacity: 0; }
-.reel.ugc .m.playing:hover .play { opacity: 1; }
 .contact { display: grid; grid-template-columns: auto 1fr; gap: clamp(16px, 2.4vw, 32px); align-items: center; margin-top: clamp(18px, 3.4vh, 34px); padding: clamp(14px, 2vh, 22px) clamp(16px, 2vw, 28px); border: 1px solid #e2382b55; background: linear-gradient(160deg, #2a1916 0%, #1a1312 50%, #0e0c0c 100%); }
 .contact .n { font: 400 clamp(44px, 4.6vw, 68px)/.9 var(--f-anton); color: var(--red); }
 .contact p { color: var(--parch); font-size: clamp(15px, 1.35vw, 19px); line-height: 1.45; }
@@ -648,11 +646,11 @@ ol, ul { padding: 0; list-style: none; }
       <p class="eyebrow" data-r>UGC examples</p>
       <h2 class="h2" data-r style="--d:1">A bit of <span class="red">our work.</span></h2>
       <div class="reel ugc">
-        <figure data-r style="--d:2"><div class="m"><video class="ugcv" src="/assets/video/fb9a6a4f20.mp4" poster="/assets/img/bdeab835f9.webp" preload="none" playsinline aria-label="A presenter on a couch, captioned how to dress if you are 5 foot 9 and under, for Ash &amp; Erie"></video><button type="button" class="play" aria-label="Play video 1"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>01</b><span>Ash &amp; Erie</span></figcaption></figure>
-        <figure data-r style="--d:2"><div class="m"><video class="ugcv" src="/assets/video/8ac2206f9a.mp4" poster="/assets/img/853872f070.webp" preload="none" playsinline aria-label="A TikTok creator wiping her dog&rsquo;s teeth with a Roofus wipe"></video><button type="button" class="play" aria-label="Play video 2"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>02</b><span>Roofus</span></figcaption></figure>
-        <figure data-r style="--d:3"><div class="m"><video class="ugcv" src="/assets/video/ba0fd6f4d0.mp4" poster="/assets/img/ca98068a95.webp" preload="none" playsinline aria-label="A creator holding a Body Restore shower steamer"></video><button type="button" class="play" aria-label="Play video 3"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>03</b><span>Body Restore</span></figcaption></figure>
-        <figure data-r style="--d:3"><div class="m"><video class="ugcv" src="/assets/video/da89e3348e.mp4" poster="/assets/img/dcca684d75.webp" preload="none" playsinline aria-label="A creator talking to camera with a Roxy diffuser kit"></video><button type="button" class="play" aria-label="Play video 4"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>04</b><span>Roxy</span></figcaption></figure>
-        <figure data-r style="--d:4"><div class="m"><video class="ugcv" src="/assets/video/c1bfd83253.mp4" poster="/assets/img/f24738f113.webp" preload="none" playsinline aria-label="A creator showing the pocket on Bluffworks travel pants"></video><button type="button" class="play" aria-label="Play video 5"><svg class="i-play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div><figcaption><b>05</b><span>Bluffworks</span></figcaption></figure>
+        <figure data-r style="--d:2"><div class="m"><video class="ugcv" src="/assets/video/fb9a6a4f20.mp4" poster="/assets/img/bdeab835f9.webp" muted loop preload="none" playsinline aria-label="A presenter on a couch, captioned how to dress if you are 5 foot 9 and under, for Ash &amp; Erie"></video><button type="button" class="play" aria-label="Turn on sound for video 1"><svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></div><figcaption><b>01</b><span>Ash &amp; Erie</span></figcaption></figure>
+        <figure data-r style="--d:2"><div class="m"><video class="ugcv" src="/assets/video/8ac2206f9a.mp4" poster="/assets/img/853872f070.webp" muted loop preload="none" playsinline aria-label="A TikTok creator wiping her dog&rsquo;s teeth with a Roofus wipe"></video><button type="button" class="play" aria-label="Turn on sound for video 2"><svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></div><figcaption><b>02</b><span>Roofus</span></figcaption></figure>
+        <figure data-r style="--d:3"><div class="m"><video class="ugcv" src="/assets/video/ba0fd6f4d0.mp4" poster="/assets/img/ca98068a95.webp" muted loop preload="none" playsinline aria-label="A creator holding a Body Restore shower steamer"></video><button type="button" class="play" aria-label="Turn on sound for video 3"><svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></div><figcaption><b>03</b><span>Body Restore</span></figcaption></figure>
+        <figure data-r style="--d:3"><div class="m"><video class="ugcv" src="/assets/video/da89e3348e.mp4" poster="/assets/img/dcca684d75.webp" muted loop preload="none" playsinline aria-label="A creator talking to camera with a Roxy diffuser kit"></video><button type="button" class="play" aria-label="Turn on sound for video 4"><svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></div><figcaption><b>04</b><span>Roxy</span></figcaption></figure>
+        <figure data-r style="--d:4"><div class="m"><video class="ugcv" src="/assets/video/c1bfd83253.mp4" poster="/assets/img/f24738f113.webp" muted loop preload="none" playsinline aria-label="A creator showing the pocket on Bluffworks travel pants"></video><button type="button" class="play" aria-label="Turn on sound for video 5"><svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></div><figcaption><b>05</b><span>Bluffworks</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -855,7 +853,7 @@ ol, ul { padding: 0; list-style: none; }
 
   function media(n) {
     document.querySelectorAll('video').forEach(v => { if (!slides[n].contains(v)) v.pause(); });
-    slides[n].querySelectorAll('video:not(.ugcv)').forEach(v => {
+    slides[n].querySelectorAll('video').forEach(v => {
       if (!v.src && v.dataset.src) v.src = v.dataset.src;
       const p = v.play(); if (p) p.catch(() => {});
     });
@@ -921,22 +919,22 @@ ol, ul { padding: 0; list-style: none; }
   }, { passive: true });
 })();
 
-/* Click a creator video to play it with sound; one at a time */
+/* Creator videos autoplay muted on their slide; click one to hear it (one at a time) */
 (() => {
   const vids = [...document.querySelectorAll('.ugcv')];
-  const stop = v => { v.pause(); v.parentElement.classList.remove('playing'); };
+  const mute = v => { v.muted = true; const m = v.parentElement; m.classList.remove('playing'); const b = m.querySelector('.play'); b.setAttribute('aria-label', b.getAttribute('aria-label').replace('Turn off', 'Turn on')); };
   vids.forEach(v => {
     const m = v.parentElement, b = m.querySelector('.play');
-    const toggle = e => {
+    m.addEventListener('click', e => {
       e.preventDefault(); e.stopPropagation();
-      if (v.paused) { vids.forEach(o => o !== v && stop(o)); v.muted = false; v.play(); m.classList.add('playing'); b.setAttribute('aria-label', b.getAttribute('aria-label').replace('Play', 'Pause')); }
-      else { stop(v); b.setAttribute('aria-label', b.getAttribute('aria-label').replace('Pause', 'Play')); }
-    };
-    m.addEventListener('click', toggle);
-    v.addEventListener('pause', () => m.classList.remove('playing'));
-    v.addEventListener('ended', () => { stop(v); v.currentTime = 0; });
+      if (v.muted) {
+        vids.forEach(o => o !== v && mute(o));
+        v.muted = false; v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {});
+        m.classList.add('playing'); b.setAttribute('aria-label', b.getAttribute('aria-label').replace('Turn on', 'Turn off'));
+      } else mute(v);
+    });
   });
-  addEventListener('hashchange', () => vids.forEach(stop));
+  addEventListener('hashchange', () => vids.forEach(mute));
 })();
 </script>
 </body>
