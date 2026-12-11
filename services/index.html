@@ -869,8 +869,9 @@ html:not(.js) .cal-stage, .cal-panel.cal-failed .cal-stage { min-height: 320px; 
 .rg-key p b { display: block; font: 500 10px/14px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
 
 /* Category cards */
-.rg-cats { columns: 2; column-gap: 9px; margin-top: 9px; }
-.rg-cat { break-inside: avoid; display: block; margin-bottom: 9px; background: #fff; border: 1px solid var(--hair); border-radius: 6px; box-shadow: 0 8px 12px rgba(20, 20, 20, .06); }
+.rg-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 9px; }
+.rg-cat { display: block; background: #fff; border: 1px solid var(--hair); border-radius: 6px; box-shadow: 0 8px 12px rgba(20, 20, 20, .06); }
+.rg-cat:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .rg-cat-x { border-color: var(--red); }
 .rg-cat-top { display: flex; align-items: center; justify-content: space-between; height: 32px; padding: 0 13px; border-bottom: 1px solid var(--hair); font: 500 10px/14px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
 .rg-cat-tag { margin-top: -1px; align-self: flex-start; padding: 5px 12px 4px; background: var(--red); color: var(--panel); border-radius: 0 0 4px 4px; font: 500 10px/14px var(--f-mono); letter-spacing: .14em; }
@@ -913,7 +914,7 @@ html:not(.js) .cal-stage, .cal-panel.cal-failed .cal-stage { min-height: 320px; 
   .rg-key li:nth-child(n+4) { border-top: 1px solid var(--hair); }
 }
 @media (max-width: 960px) {
-  .rg-cats { columns: 1; }
+  .rg-cats { grid-template-columns: minmax(0, 1fr); }
   .rg-hero { padding: calc(var(--head-h) + 64px) 0 64px; }
   .rg-strip { margin-top: 48px; }
 }
