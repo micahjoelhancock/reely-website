@@ -622,9 +622,8 @@ ol, ul { padding: 0; list-style: none; }
 .fits-foot { margin-top: clamp(16px, 3vh, 28px); text-align: center; font: 500 11px/1.4 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--parch-55); }
 @media (max-width: 900px) { .fits { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fits-head { flex-direction: column; align-items: flex-start; } }
 @media (max-width: 520px) { .fits { grid-template-columns: 1fr; } }
-.vers-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.vers-2 .ver b { font-size: clamp(56px, 7.4vw, 124px); }
-@media (max-width: 900px) { .vers-2 { grid-template-columns: 1fr; } .vers-2 .ver b { font-size: 48px; } }
+.vers-txt .ver b { font-size: clamp(48px, 5.6vw, 96px); }
+@media (max-width: 900px) { .vers-txt .ver b { font-size: 40px; } }
 </style>
 </head>
 <body>
@@ -708,10 +707,11 @@ ol, ul { padding: 0; list-style: none; }
     <div class="in">
       <p class="eyebrow" data-r>Our work</p>
       <h2 class="h2" data-r style="--d:1">Built <span class="red">for Elevate.</span></h2>
-      <p class="lede ver-sub" data-r style="--d:2">We prototyped a new homepage for elevatedds.com, and our portfolio shows the websites and landing pages we design. Click through and see how they feel.</p>
-      <div class="vers vers-2">
-        <a class="ver" href="https://elevatedds-website-prototype4.vercel.app/" target="_blank" rel="noopener" data-r style="--d:2"><span class="ver-k">Website prototype</span><b>Elevate</b><span class="ver-go">View live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></span></a>
-        <a class="ver" href="https://www.figma.com/design/dZuDXjv4iLlKKEv12CagIu/Websites---Landing-Pages?node-id=0-1&amp;t=yc5XRwKzz1UvDCUO-1" target="_blank" rel="noopener" data-r style="--d:3"><span class="ver-k">Websites &amp; landing pages</span><b>Portfolio</b><span class="ver-go">Open in Figma <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></span></a>
+      <p class="lede ver-sub" data-r style="--d:2">We prototyped and designed a refreshed elevatedds.com, and our portfolio shows more of the websites and landing pages we design. Click through and see how they feel.</p>
+      <div class="vers vers-txt">
+        <a class="ver" href="https://elevatedds-website-prototype.vercel.app/" target="_blank" rel="noopener" data-r style="--d:2"><span class="ver-k">Elevate website prototype</span><b>Live site</b><span class="ver-go">View live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></span></a>
+        <a class="ver" href="https://www.figma.com/design/888xRtoJWW7vySl4lDc2Xf/ElevateDDS_Website-Refresh--Client-View-?node-id=0-1&amp;t=GbPnJY9HUlLPCNLI-1" target="_blank" rel="noopener" data-r style="--d:3"><span class="ver-k">Elevate website design</span><b>Figma</b><span class="ver-go">Open in Figma <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></span></a>
+        <a class="ver" href="https://www.figma.com/design/dZuDXjv4iLlKKEv12CagIu/Websites---Landing-Pages?node-id=0-1&amp;t=yc5XRwKzz1UvDCUO-1" target="_blank" rel="noopener" data-r style="--d:4"><span class="ver-k">Websites &amp; landing pages</span><b>Portfolio</b><span class="ver-go">Open in Figma <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></span></a>
       </div>
     </div>
   </section>
