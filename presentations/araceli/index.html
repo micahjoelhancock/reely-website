@@ -491,6 +491,12 @@ ol, ul { padding: 0; list-style: none; }
 .plans .plat h3 { margin-top: clamp(10px, 1.8vh, 20px); font-size: clamp(34px, 3.4vw, 52px); }
 .plans .desc { margin-top: 6px; color: var(--parch-55); font-size: clamp(13px, 1.05vw, 15px); }
 .plans .amt { margin-top: 10px; font: 400 clamp(32px, 3vw, 46px)/1 var(--f-anton); color: var(--red); }
+.plans .plat.boost { background: #ee8a2a; border-color: #ee8a2a; color: #1b1714; justify-content: flex-start; }
+.plans .plat.boost .mono { color: #1b1714; opacity: .75; }
+.plans .plat.boost h3 { font: 600 clamp(28px, 2.6vw, 40px)/1.05 var(--f-body); letter-spacing: -.02em; text-transform: none; color: #1b1714; }
+.plans .plat.boost .boost-p { margin-top: 12px; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.45; color: #1b1714cc; }
+.plans .plat.boost .boost-btn { margin-top: auto; align-self: stretch; background: #1b1714; border-color: #1b1714; color: #f2e8d8; box-shadow: 0 12px 28px -12px #0009; }
+.plans .plat.boost .boost-btn:hover { color: #1b1714; }
 .plans .amt .from { font: 500 12px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--parch-55); margin-right: 6px; vertical-align: .6em; }
 .plans .amt small { font: 500 12px/1 var(--f-mono); letter-spacing: .14em; color: var(--parch-55); margin-left: 4px; }
 .plans .how { display: flex; gap: 20px; margin-top: 12px; padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -738,15 +744,14 @@ ol, ul { padding: 0; list-style: none; }
           <div class="how"><div><b>20</b>Creators</div><div><b>40</b>Videos a month</div></div>
           <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Everything in Squad</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Repeat-creator ambassador bench</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Bi-weekly calls and customer tracking</span></li></ul>
         </article>
-        <article class="plat" data-r style="--d:4">
-          <div class="plat-top"><span class="mono">Plan 03</span><span class="tag">Build your own</span></div>
-          <h3>Movement</h3><p class="amt"><span class="from">From</span> $4,999<small>/mo</small></p>
-          <p class="comm">+ 15% commission on sales, paid to creators</p>
-          <div class="how"><div><b>20&ndash;100</b>Creators</div><div><b>2</b>Videos per creator</div></div>
-          <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Everything in Army</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>$250 a month per creator added</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Separate armies by product or market</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Dedicated strategist</span></li></ul>
+        <article class="plat boost" data-r style="--d:4">
+          <div class="plat-top"><span class="mono">Add-on</span></div>
+          <h3>Boost with paid media</h3>
+          <p class="boost-p">We take your winning creatives and amplify across paid channels.</p>
+          <a class="btn boost-btn" href="https://reely.studio/creative-ads/" target="_blank" rel="noopener">Time to amplify <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
         </article>
       </div>
-      <ul class="below" data-r style="--d:5"><li>3-month minimum on every plan</li><li>Creators are paid only on commission</li><li>Add-on: boost the best posts with paid media</li></ul>
+      <ul class="below" data-r style="--d:5"><li>3-month minimum on every plan</li><li>Creators are paid only on commission</li></ul>
     </div>
   </section>
 
@@ -756,7 +761,7 @@ ol, ul { padding: 0; list-style: none; }
       <p class="eyebrow" data-r>Next steps</p>
       <h2 class="h1" data-r style="--d:1">Let&rsquo;s make it<br><span class="red">muy viral.</span></h2>
       <ol class="steps" data-r style="--d:2">
-        <li><span class="n">01</span><p>Book a 30-minute call and pick Squad, Army or Movement.</p></li>
+        <li><span class="n">01</span><p>Book a 30-minute call and pick Squad or Army.</p></li>
         <li><span class="n">02</span><p>We shortlist creators in your niche and lock in your first roster.</p></li>
         <li><span class="n">03</span><p>Creators start posting, and you get one report a month on every post.</p></li>
       </ol>
