@@ -4,7 +4,9 @@ Static site built from `reely-figma-motion-v3.2.html`. The original was one 16.5
 font, image and video embedded inline. Here those are split into `assets/` so the page itself is
 ~150 KB and media loads only when it is needed, and can be cached.
 
-- `index.html`: the page (markup, styles, motion scripts)
+- `index.html`: the home page, Creator Army (moved from `/creator-army`, which now redirects here)
+- `design-subscription/index.html`: the design subscription page (the old home page)
+- `creative-ads/`, `tiktok-shop/`, `project-requests/`: the other service pages
 - `assets/fonts`, `assets/img`, `assets/video`: content-hashed files, safe to cache forever
 - `_headers`: cache rules for Netlify / Cloudflare Pages
 
