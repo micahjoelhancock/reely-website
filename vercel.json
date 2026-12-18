@@ -2,33 +2,38 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/creator-army{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/home-2{/}?",
       "destination": "/",
       "permanent": true
     },
     {
       "source": "/case-studies{/}?",
-      "destination": "/#work",
+      "destination": "/design-subscription/#work",
       "permanent": true
     },
     {
       "source": "/case-studies/:slug*",
-      "destination": "/#work",
+      "destination": "/design-subscription/#work",
       "permanent": true
     },
     {
       "source": "/privacy-policy{/}?",
-      "destination": "/#privacy-policy",
+      "destination": "/design-subscription/#privacy-policy",
       "permanent": true
     },
     {
       "source": "/the-fine-print{/}?",
-      "destination": "/#the-fine-print",
+      "destination": "/design-subscription/#the-fine-print",
       "permanent": true
     },
     {
       "source": "/creative-subscription-vs-traditional-video-agency{/}?",
-      "destination": "/#compare",
+      "destination": "/design-subscription/#compare",
       "permanent": true
     },
     {
