@@ -2,11 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/creator-army{/}?",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/home-2{/}?",
       "destination": "/",
       "permanent": true
