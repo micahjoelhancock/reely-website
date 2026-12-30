@@ -599,6 +599,9 @@ ol, ul { padding: 0; list-style: none; }
 .slide.light { background: #f4f1ea; color: #141414; }
 .slide.light .tile { background: #fffdf9; }
 .slide.light .tile .ico svg { color: #fff; }
+.slide.light .plat { background: #fffdf9; }
+.slide.light .tag.hot { background: var(--red); color: #fff; box-shadow: none; }
+.slide.light .plat.a { background: linear-gradient(160deg, #fbe3dc 0%, #fdf3ee 45%, #fffdf9 100%); border-color: #d92f2266; }
 .slide.light .formats span { background: #fffdf9; }
 .bar, .ctrl button { transition: background-color .4s, border-color .25s, opacity .25s; }
 body:has(.slide.light.is-active) .bar { background: #f4f1eaf2; }
@@ -700,7 +703,7 @@ body:has(.slide.light.is-active) .ctrl button:hover { background: var(--red); co
   </section>
 
   <!-- 05 PROPOSAL -->
-  <section class="slide tight" data-title="Proposal" aria-label="Proposal and pricing">
+  <section class="slide tight light" data-title="Proposal" aria-label="Proposal and pricing">
     <div class="in">
       <p class="eyebrow" data-r>Proposal</p>
       <h2 class="h2" data-r style="--d:1">Existing services <span class="red">+ Creator Army.</span></h2>
