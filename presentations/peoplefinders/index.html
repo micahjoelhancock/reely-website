@@ -590,6 +590,21 @@ ol, ul { padding: 0; list-style: none; }
 @media (max-width: 640px) { .cs-card { grid-template-columns: 1fr; } .cs-phone { width: 60%; justify-self: center; } }
 /* tiles: headlines line up across cards */
 .quad .tile { justify-content: flex-start; }
+/* ---------- Light slide: add class "light" to any slide; bar and controls follow ---------- */
+.slide.light, body:has(.slide.light.is-active) :is(.bar, .ctrl, .hint) {
+  --ivory: #141414; --parch: #141414;
+  --parch-78: rgba(20, 20, 20, .8); --parch-55: rgba(20, 20, 20, .66); --parch-16: rgba(20, 20, 20, .16);
+  --rule: rgba(20, 20, 20, .16); --red: #d92f22; --red-text: #c4281c;
+}
+.slide.light { background: #f4f1ea; color: #141414; }
+.slide.light .tile { background: #fffdf9; }
+.slide.light .tile .ico svg { color: #fff; }
+.slide.light .formats span { background: #fffdf9; }
+.bar, .ctrl button { transition: background-color .4s, border-color .25s, opacity .25s; }
+body:has(.slide.light.is-active) .bar { background: #f4f1eaf2; }
+body:has(.slide.light.is-active) .ctrl button { background: #fffdf9e6; }
+body:has(.slide.light.is-active) .ctrl button:hover { background: var(--red); color: #fff; }
+@media (max-width: 640px) { .deck:has(.slide.light.is-active)::after { background: linear-gradient(180deg, transparent, #f4f1ea 70%); } }
 </style>
 </head>
 <body>
@@ -623,7 +638,7 @@ ol, ul { padding: 0; list-style: none; }
   </section>
 
   <!-- 02 CREATOR ARMY -->
-  <section class="slide" data-title="Creator Army" aria-label="What Creator Army is">
+  <section class="slide light" data-title="Creator Army" aria-label="What Creator Army is">
     <div class="in split">
       <div class="stack">
         <p class="eyebrow" data-r>The service</p>
